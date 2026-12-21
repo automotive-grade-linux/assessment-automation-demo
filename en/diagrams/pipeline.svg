@@ -1,0 +1,174 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="800" viewBox="0 0 1080 800" font-family="sans-serif">
+  <title>The pipeline and the division at registration</title>
+  <desc>The stages from build to report. Registration is the freeze and the trigger, and only the left of it needs a build directory.</desc>
+
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#555"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2d5f3e"/>
+    </marker>
+    <marker id="arrowRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#8a2b2b"/>
+    </marker>
+  </defs>
+
+  <rect width="1080" height="800" fill="#ffffff"/>
+
+  <text x="30" y="36" font-size="20" font-weight="bold" fill="#111">The pipeline and the division at registration</text>
+  <text x="30" y="58" font-size="12.5" fill="#444">The stages from the build to the report, and the artefact each one writes.</text>
+  <text x="30" y="76" font-size="12.5" fill="#444">Registration is both the freeze and the trigger. Only the left of it reads a build directory.</text>
+
+  <!-- division at registration -->
+  <line x1="540" y1="94" x2="540" y2="748" stroke="#8a2b2b" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="534" y="90" font-size="11.5" font-weight="bold" fill="#8a2b2b" text-anchor="end">registration</text>
+
+  <text x="40" y="98" font-size="12.5" font-weight="bold" fill="#1f4e79">needs the build directory</text>
+  <text x="580" y="98" font-size="12.5" font-weight="bold" fill="#1f4e79">needs only the registry</text>
+
+  <!-- ============ left column: build side ============ -->
+  <g font-size="12">
+    <rect x="40" y="104" width="440" height="30" rx="4" fill="#f5f5f5" stroke="#666"/>
+    <text x="52" y="117" font-weight="bold">bitbake</text>
+    <text x="52" y="129" font-size="10.5" fill="#555">core-image-full-cmdline, two passes. SPDX_INCLUDE_SOURCES = "0"</text>
+
+    <rect x="40" y="146" width="440" height="30" rx="4" fill="#eaf1f8" stroke="#1f4e79"/>
+    <text x="52" y="159" font-weight="bold">tools.yocto.select_recipes capture</text>
+    <text x="52" y="171" font-size="10.5" fill="#555">conf/aaa-compiled-recipes.inc → enabled.json</text>
+    <rect x="418" y="150" width="56" height="14" rx="3" fill="#1f4e79"/>
+    <text x="446" y="161" font-size="9.5" fill="#fff" text-anchor="middle">bitbake</text>
+
+    <rect x="40" y="188" width="440" height="30" rx="4" fill="#eaf1f8" stroke="#1f4e79"/>
+    <text x="52" y="201" font-weight="bold">tools.yocto.extract</text>
+    <text x="52" y="213" font-size="10.5" fill="#555">→ extraction.json, *.rootfs.vex.json and *.yocto.json copied in</text>
+    <rect x="418" y="192" width="56" height="14" rx="3" fill="#1f4e79"/>
+    <text x="446" y="203" font-size="9.5" fill="#fff" text-anchor="middle">bitbake</text>
+
+    <rect x="40" y="230" width="440" height="30" rx="4" fill="#eaf1f8" stroke="#1f4e79"/>
+    <text x="52" y="243" font-weight="bold">tools.yocto.sbom_index</text>
+    <text x="52" y="255" font-size="10.5" fill="#555">assessment SBOM + enabled.json → compiled-index.json</text>
+
+    <rect x="40" y="272" width="440" height="30" rx="4" fill="#eaf1f8" stroke="#1f4e79"/>
+    <text x="52" y="285" font-weight="bold">tools.sbom.normalize</text>
+    <text x="52" y="297" font-size="10.5" fill="#555">image SBOM → normalized.index.json + normalized.spdx.json</text>
+
+    <rect x="40" y="314" width="440" height="30" rx="4" fill="#eaf1f8" stroke="#1f4e79"/>
+    <text x="52" y="327" font-weight="bold">tools.sbom.spdx_validate</text>
+    <text x="52" y="339" font-size="10.5" fill="#555">spdx/tools-java → spdx-validation.json, before registration</text>
+
+    <rect x="40" y="356" width="440" height="30" rx="4" fill="#f5f5f5" stroke="#666"/>
+    <text x="52" y="369" font-weight="bold">components.json</text>
+    <text x="52" y="381" font-size="10.5" fill="#555">inline in extract-local.sh, from the index; source-only dropped</text>
+
+    <rect x="40" y="398" width="440" height="30" rx="4" fill="#eaf1f8" stroke="#1f4e79"/>
+    <text x="52" y="411" font-weight="bold">tools.yocto.recipe_vars capture</text>
+    <text x="52" y="423" font-size="10.5" fill="#555">expanded PACKAGECONFIG / SRC_URI → a temporary file, outside the run</text>
+    <rect x="418" y="402" width="56" height="14" rx="3" fill="#1f4e79"/>
+    <text x="446" y="413" font-size="9.5" fill="#fff" text-anchor="middle">bitbake</text>
+
+    <rect x="40" y="440" width="440" height="30" rx="4" fill="#eaf1f8" stroke="#1f4e79"/>
+    <text x="52" y="453" font-weight="bold">tools.yocto.evidence_bundle</text>
+    <text x="52" y="465" font-size="10.5" fill="#555">DL_DIR listings → evidence-bundle/index.json + one file per component</text>
+
+    <rect x="40" y="482" width="440" height="30" rx="4" fill="#eaf1f8" stroke="#1f4e79"/>
+    <text x="52" y="495" font-weight="bold">tools.yocto.patch_cves</text>
+    <text x="52" y="507" font-size="10.5" fill="#555">layer checkout patches → patched-cves.json</text>
+
+    <rect x="40" y="524" width="440" height="34" rx="4" fill="#eaf1f8" stroke="#1f4e79" stroke-width="2.5"/>
+    <text x="52" y="539" font-weight="bold">tools.aaa.register</text>
+    <text x="52" y="551" font-size="10.5" fill="#555">→ registry/builds/&lt;build-id&gt;/ — registration.json, artefacts.json</text>
+  </g>
+
+  <g stroke="#555" fill="none" marker-end="url(#arrow)">
+    <path d="M 260 134 V 144"/><path d="M 260 176 V 186"/><path d="M 260 218 V 228"/>
+    <path d="M 260 260 V 270"/><path d="M 260 302 V 312"/><path d="M 260 344 V 354"/>
+    <path d="M 260 386 V 396"/><path d="M 260 428 V 438"/><path d="M 260 470 V 480"/>
+    <path d="M 260 512 V 522"/>
+  </g>
+  <path d="M 480 541 H 536" stroke="#8a2b2b" fill="none" marker-end="url(#arrowRed)"/>
+
+  <!-- ============ right column: registry side ============ -->
+  <rect x="580" y="104" width="470" height="146" rx="5" fill="#f5f5f5" stroke="#666"/>
+  <text x="592" y="122" font-size="12.5" font-weight="bold">advisory snapshot — scripts/build-advisory-snapshot.sh</text>
+  <text x="592" y="137" font-size="10.5" fill="#555">registry/advisory/&lt;date&gt;/ — dated, immutable, and the second clock</text>
+  <g font-size="11" fill="#222">
+    <text x="592" y="155">derive-advisories.py → cves.txt, unpatched.json, advisories.json, records/</text>
+    <text x="592" y="171">fetch-advisory-data.sh → epss.csv, kev.json  (network)</text>
+    <text x="592" y="187">scan-image.sh → scan.gen1.json  (Grype, crosscheck)</text>
+    <text x="592" y="203">scan-lookup.sh → scan.lookup.json  (optional; exit 3 = no mapping)</text>
+    <text x="592" y="219">prefetch-patches.py → patch-corpus/  (network)</text>
+    <text x="592" y="235">snapshot.json — digests of every file above</text>
+  </g>
+
+  <path d="M 815 250 V 264" stroke="#555" fill="none" marker-end="url(#arrow)"/>
+
+  <rect x="580" y="264" width="470" height="248" rx="5" fill="#eaf1f8" stroke="#1f4e79"/>
+  <text x="592" y="282" font-size="12.5" font-weight="bold">assessment — scripts/assess-run.sh (one generation)</text>
+  <g font-size="11" fill="#222">
+    <text x="592" y="300">fetch-pinned-inputs.sh — copies what travels, re-verifies the digest</text>
+    <text x="592" y="316">tools.aaa.registry apply → normalized.index.json (rewritten in place)</text>
+    <text x="592" y="332">tools.sbom.severity → severity.json</text>
+    <text x="592" y="348">tools.aaa.freeze → manifest.json</text>
+    <text x="592" y="364">tools.yocto.partition → assessments.jsonl</text>
+    <text x="592" y="380">tools.aaa.identity_queue → identity-queue.json</text>
+    <text x="592" y="396">tools.aaa.gate verify → verified.jsonl</text>
+    <text x="592" y="412">tools.sbom.crosscheck export → scan-input.spdx2.json</text>
+    <text x="592" y="428">tools.sbom.crosscheck merge → gated.jsonl</text>
+    <text x="592" y="444">tools.aaa.reconcile interpret → scan-interpretation.json</text>
+    <text x="592" y="460">tools.sbom.affected_files → affected-files.tools.json</text>
+  </g>
+  <rect x="588" y="468" width="454" height="36" rx="4" fill="#fdf3e3" stroke="#7a4b00" stroke-dasharray="5 3"/>
+  <text x="598" y="482" font-size="11">run-skill.sh advisory-prose-extraction → skill-output.*.json</text>
+  <text x="598" y="496" font-size="11">tools.sbom.affected_merge → affected-files.json  (tool-derived wins)</text>
+
+  <path d="M 815 512 V 526" stroke="#555" fill="none" marker-end="url(#arrow)"/>
+
+  <rect x="580" y="526" width="470" height="126" rx="5" fill="#eaf1f8" stroke="#1f4e79"/>
+  <text x="592" y="544" font-size="12.5" font-weight="bold">proposal — scripts/propose.sh</text>
+  <g font-size="11" fill="#222">
+    <text x="592" y="562">tools.aaa.gate propose → proposed.jsonl</text>
+    <text x="592" y="578">tools.aaa.route → routed.jsonl</text>
+    <text x="592" y="594">tools.aaa.score → scored.jsonl  (severity.entries.json, if a snapshot exists)</text>
+    <text x="592" y="610">tools.aaa.overlay → overlay.json + delta/</text>
+    <text x="592" y="626">tools.aaa.report → metrics.json + summary.md</text>
+    <text x="592" y="642">tools.aaa.finalize → release.json  (advisory; failure is tolerated)</text>
+  </g>
+
+  <path d="M 815 652 V 666" stroke="#2d5f3e" fill="none" marker-end="url(#arrowGreen)"/>
+
+  <rect x="580" y="666" width="470" height="82" rx="5" fill="#e9f4ec" stroke="#2d5f3e" stroke-width="2"/>
+  <text x="592" y="684" font-size="12.5" font-weight="bold">review — a human decides</text>
+  <g font-size="11" fill="#222">
+    <text x="592" y="702">skill-regression.sh → tools.aaa.regress check → regressions.json</text>
+    <text x="592" y="718">open-pr.sh → tools.aaa.pr_body → pr-body.md, then gh pr create</text>
+    <text x="592" y="736">merging the pull request is the approval</text>
+  </g>
+
+  <!-- generation loop -->
+  <path d="M 1050 707 H 1066 V 388 H 1054" stroke="#2d5f3e" fill="none" marker-end="url(#arrowGreen)"/>
+  <text x="1074" y="548" font-size="11" fill="#2d5f3e" transform="rotate(90 1074 548)" text-anchor="middle">N generations</text>
+
+  <!-- ============ legend ============ -->
+  <line x1="40" y1="578" x2="520" y2="578" stroke="#ddd"/>
+  <text x="40" y="600" font-size="12" font-weight="bold" fill="#111">legend</text>
+  <g font-size="11">
+    <rect x="40" y="612" width="24" height="16" rx="3" fill="#eaf1f8" stroke="#1f4e79"/>
+    <text x="72" y="624" fill="#222">deterministic — tools/  ·  no model, no network</text>
+
+    <rect x="40" y="636" width="24" height="16" rx="3" fill="#fdf3e3" stroke="#7a4b00" stroke-dasharray="5 3"/>
+    <text x="72" y="648" fill="#222">inference — skills/  ·  never terminal</text>
+
+    <rect x="40" y="660" width="24" height="16" rx="3" fill="#e9f4ec" stroke="#2d5f3e" stroke-width="2"/>
+    <text x="72" y="672" fill="#222">human — only here does a status change</text>
+
+    <rect x="40" y="684" width="24" height="16" rx="3" fill="#f5f5f5" stroke="#666"/>
+    <text x="72" y="696" fill="#222">data  ·  state  ·  scripts that may reach the network</text>
+
+    <rect x="40" y="708" width="24" height="16" rx="3" fill="#1f4e79"/>
+    <text x="72" y="720" fill="#222">the stage needs bitbake on PATH</text>
+
+    <line x1="40" y1="740" x2="64" y2="740" stroke="#8a2b2b" stroke-width="2" stroke-dasharray="6 4"/>
+    <text x="72" y="744" fill="#222">nothing after this reads a build</text>
+  </g>
+</svg>

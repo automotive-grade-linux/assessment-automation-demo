@@ -1,0 +1,3793 @@
+
+<!doctype html>
+<html lang="ja" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Yocto の sbom-cve-check が出した判定を検証し、足りない入力を供給し、判定を再導出できるように記録する。その設計と測定値">
+      
+      
+      
+      
+      
+        <link rel="prev" href="../offline/">
+      
+      
+        <link rel="next" href="../github/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="zensical-0.0.70">
+    
+    
+      
+        <title>Path B: assess a real build - assessment-automation-demo</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../../../assets/stylesheets/modern/main.e442bf79.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/modern/palette.b60ce83d.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+    <script>__md_scope=new URL("../../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        コンテンツにスキップ
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="ヘッダー">
+    <a href="../../.." title="assessment-automation-demo" class="md-header__button md-logo" aria-label="assessment-automation-demo" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-book-open" viewBox="0 0 24 24"><path d="M12 5v16M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer" aria-label="ナビゲーション">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            assessment-automation-demo
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Path B: assess a real build
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="ダークモードに切り替え"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="ダークモードに切り替え" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="ライトモードに切り替え"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="ライトモードに切り替え" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search" aria-label="検索">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="検索">
+  <button type="button" class="md-search__button">
+    検索
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+    </div>
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="ナビゲーション" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="assessment-automation-demo" class="md-nav__button md-logo" aria-label="assessment-automation-demo" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-book-open" viewBox="0 0 24 24"><path d="M12 5v16M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg>
+
+    </a>
+    assessment-automation-demo
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  assessment-automation-demo
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  日本語
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_2">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  日本語
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ja/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  概要
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_2" id="__nav_2_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  設計
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_2_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_2_2">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  設計
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ja/design/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  設計の全体
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ja/design/gate/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  完全性ゲート
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ja/design/identity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  識別子と同一性
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ja/design/skills/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  判定の境界
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ja/design/loop/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  訂正のループ
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_3" id="__nav_2_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  パイプライン
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_2_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  パイプライン
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ja/pipeline/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  工程の一覧
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ja/pipeline/split/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  登録を境とする分割
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_4" id="__nav_2_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  正規化 SBOM
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_4_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_2_4">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  正規化 SBOM
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ja/sbom/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  2つの成果物
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ja/sbom/minimum-elements/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  CISA 2026 Minimum Elements
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ja/sbom/validation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  3層の検証
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_5" id="__nav_2_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  測定結果
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_5_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_2_5">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  測定結果
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ja/findings/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  基盤と分母
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ja/findings/primary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  一次評価が残したもの
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ja/findings/generation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  1世代の結果
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ja/findings/corrections/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  訂正のループの4世代
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ja/findings/scope/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  製品の範囲
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ja/findings/gate/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  ゲートが拒否した件数
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ja/findings/compiled-sources/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  compiled sources の設定
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ja/findings/evidence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  証拠の出所
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ja/findings/identifiers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  識別子の到達
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ja/findings/recall/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  出荷の後の再照合
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ja/findings/upstream/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  upstream へ報告すべき欠陥
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ja/findings/open/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  まだ計測していないこと
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_6" id="__nav_2_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  動作確認
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_6_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_2_6">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  動作確認
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ja/verify/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  3つの経路
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ja/verify/offline/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  経路A オフラインで一周する
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ja/verify/build/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  経路B 実ビルドを評価する
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ja/verify/github/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  経路C GitHub で承認する
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ja/verify/repository/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  リポジトリ設定
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_7" id="__nav_2_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  リファレンス
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_7_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_2_7">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  リファレンス
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ja/reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  何がどこにあるか
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ja/reference/files/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  tools と skills
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ja/reference/scripts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  scripts とワークフロー
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ja/reference/webapp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  レビューのアプリケーション
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ja/reference/dataflow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  データの流れ（抽出から登録まで）
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ja/reference/dataflow-loop/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  データの流れ（ループ）
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ja/reference/vocabulary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  語彙
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ja/status/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  実装の状況
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  English
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  English
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Overview
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_2" id="__nav_3_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Design
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_2_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3_2">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Design
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../design/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  The design
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../design/gate/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  The completeness gate
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../design/identity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Identifiers and identity
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../design/skills/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  The judgement boundary
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../design/loop/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  The correction loop
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_3" id="__nav_3_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Pipeline
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Pipeline
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../pipeline/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  The stages
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../pipeline/split/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Splitting at registration
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_4" id="__nav_3_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Normalised SBOM
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_4_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3_4">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Normalised SBOM
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sbom/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Two artefacts
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sbom/minimum-elements/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  CISA 2026 Minimum Elements
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sbom/validation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Three layers of validation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_5" id="__nav_3_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Findings
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_5_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3_5">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Findings
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../findings/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Bases and denominators
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../findings/primary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  What the primary assessment left
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../findings/generation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  One generation end to end
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../findings/corrections/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Four generations of the correction loop
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../findings/scope/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Product scope
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../findings/gate/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  What the gate refused
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../findings/compiled-sources/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  The compiled-sources setting
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../findings/evidence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Where the evidence came from
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../findings/identifiers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  How far identifiers reach
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../findings/recall/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Recall after shipping
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../findings/upstream/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Defects to report upstream
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../findings/open/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Not yet measured
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_6" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3_6" id="__nav_3_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Verifying it
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_6_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_3_6">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Verifying it
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Three paths
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../offline/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Path A: run the loop offline
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Path B: assess a real build
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="././" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Path B: assess a real build
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="目次">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目次
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#prerequisites" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Prerequisites
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#steps" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Steps
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Steps">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#b-1-build-environment" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        B-1. Prepare the build environment
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#b-2-two-checks-before-the-build" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        B-2. Two checks before the build
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#b-3-two-passes" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        B-3. Build in two passes
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#b-4-env-and-validator" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        B-4. Record <code>.env</code> and put the validator in place
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#b-5-extract-and-register" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        B-5. Extract and register
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#b-6-spdx-validation" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        B-6. Check the SPDX validation
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#b-7-advisory-snapshot" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        B-7. Make the advisory snapshot
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#b-8-assess" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        B-8. Run the assessment
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#confirmation" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Confirmation
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../github/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Path C: approve on GitHub
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../repository/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Repository settings
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_7" id="__nav_3_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Reference
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_7_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3_7">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Reference
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Where things are
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/files/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  tools and skills
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/scripts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  scripts and workflows
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/webapp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  The review application
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/dataflow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Data flow (extraction to registration)
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/dataflow-loop/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Data flow (the loop)
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/vocabulary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Vocabulary
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../status/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Implementation status
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="目次">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目次
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#prerequisites" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Prerequisites
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#steps" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Steps
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Steps">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#b-1-build-environment" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        B-1. Prepare the build environment
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#b-2-two-checks-before-the-build" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        B-2. Two checks before the build
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#b-3-two-passes" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        B-3. Build in two passes
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#b-4-env-and-validator" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        B-4. Record <code>.env</code> and put the validator in place
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#b-5-extract-and-register" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        B-5. Extract and register
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#b-6-spdx-validation" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        B-6. Check the SPDX validation
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#b-7-advisory-snapshot" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        B-7. Make the advisory snapshot
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#b-8-assess" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        B-8. Run the assessment
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#confirmation" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Confirmation
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+
+<h1 id="path-b-assess-a-real-build">Path B: assess a real build<a class="headerlink" href="#path-b-assess-a-real-build" title="Permanent link">&para;</a></h1>
+<p><em>A Japanese version of this page is at <a href="../../../ja/verify/build/">日本語</a></em></p>
+<p>Path B is the procedure that runs from registering a real build to assessing it. Prepare the
+build environment and build twice, then finish extraction and registration, and finally make an
+advisory snapshot and assess one generation. What to confirm at each step is attached to the
+command that performs it. The preparation shared by every path is in <a href="../">Three paths</a>.</p>
+<h2 id="prerequisites">Prerequisites<a class="headerlink" href="#prerequisites" title="Permanent link">&para;</a></h2>
+<p>This path runs as far as registration (B-5), the advisory snapshot (B-7) and the
+assessment (B-8).</p>
+<p>Completing the shared preparation described by <a href="../">Three paths</a> is assumed, which means
+that <code>just</code> and the Python dependencies are installed and that <code>just test</code> passes.</p>
+<p>The disk this path needs is larger than for the other paths. Measured on the reference machine,
+<code>build/tmp</code> was 107 GB after the two passes and <code>DL_DIR</code> was 59 GB.</p>
+<h2 id="steps">Steps<a class="headerlink" href="#steps" title="Permanent link">&para;</a></h2>
+<h3 id="b-1-build-environment">B-1. Prepare the build environment<a class="headerlink" href="#b-1-build-environment" title="Permanent link">&para;</a></h3>
+<p>First, install the build host dependencies according to the list below, which targets Yocto 6.0
+wrynose. The primary source for that list is the
+<a href="https://docs.yoctoproject.org/ref-manual/system-requirements.html">Yocto system requirements</a>.</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>build-essential<span class="w"> </span>chrpath<span class="w"> </span>cpio<span class="w"> </span>debianutils<span class="w"> </span>diffstat<span class="w"> </span>file<span class="w"> </span>gawk<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>gcc<span class="w"> </span>git<span class="w"> </span>iputils-ping<span class="w"> </span>libacl1<span class="w"> </span>libcrypt-dev<span class="w"> </span>locales<span class="w"> </span>python3<span class="w"> </span>python3-git<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>python3-jinja2<span class="w"> </span>python3-pexpect<span class="w"> </span>python3-pip<span class="w"> </span>python3-subunit<span class="w"> </span>socat<span class="w"> </span>texinfo<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>unzip<span class="w"> </span>wget<span class="w"> </span>xz-utils<span class="w"> </span>zstd
+</code></pre></div>
+<p>With a bitbake-setup layout, initialising the build environment takes the one line below.</p>
+<div class="highlight"><pre><span></span><code>.<span class="w"> </span>/workdir/build/init-build-env
+</code></pre></div>
+<p>The directory structure of a layout that carries this init-build-env is the following.</p>
+<div class="highlight"><pre><span></span><code>workdir/
+├── build/          ← TOPDIR. conf/, tmp/ and init-build-env
+├── layers/         ← openembedded-core, meta-yocto, bitbake
+├── buildtools/
+└── config/         ← config-upstream.json, from bitbake-setup
+</code></pre></div>
+<p>Building from plain poky without bitbake-setup takes the three lines below, the last of which
+enables the fragment the assessment needs.</p>
+<div class="highlight"><pre><span></span><code>git<span class="w"> </span>clone<span class="w"> </span>-b<span class="w"> </span>wrynose<span class="w"> </span>git://git.yoctoproject.org/poky
+<span class="nb">source</span><span class="w"> </span>poky/oe-init-build-env<span class="w"> </span>build-assess
+bitbake-config-build<span class="w"> </span>enable-fragment<span class="w"> </span>core/yocto/sbom-cve-check
+</code></pre></div>
+<p>Include <code>build-config/aaa-assessment.inc</code>, which holds the settings a measurement needs in one
+place, from <code>conf/local.conf</code>.</p>
+<div class="highlight"><pre><span></span><code>cat<span class="w"> </span>&gt;&gt;<span class="w"> </span>conf/local.conf<span class="w"> </span><span class="s">&lt;&lt;'EOF'</span>
+<span class="s">MACHINE = "genericx86-64"</span>
+<span class="s">require &lt;checkout&gt;/build-config/aaa-assessment.inc</span>
+<span class="s">EOF</span>
+</code></pre></div>
+<p>With a bitbake-setup layout, confirm that the fragment is enabled by reading
+<code>build/conf/toolcfg.conf</code> for the line below.</p>
+<div class="highlight"><pre><span></span><code>OE_FRAGMENTS += "distro/poky-altcfg machine/genericx86-64 core/yocto/sbom-cve-check"
+</code></pre></div>
+<h3 id="b-2-two-checks-before-the-build">B-2. Two checks before the build<a class="headerlink" href="#b-2-two-checks-before-the-build" title="Permanent link">&para;</a></h3>
+<p>Where either of these two does not hold, a build that succeeds is still unusable for a
+measurement.</p>
+<p>First, confirm that the revision of the vulnerability database is pinned.</p>
+<div class="highlight"><pre><span></span><code>bitbake<span class="w"> </span>-e<span class="w"> </span>core-image-full-cmdline<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-i<span class="w"> </span><span class="s1">'^SRCREV.*AUTOREV'</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"all pinned"</span>
+</code></pre></div>
+<p>The pinning holds where the last line of this command outputs <code>all pinned</code>. Because the
+fragment overrides to <code>AUTOREV</code> by default, what pins them is a pair of lines in
+<code>build-config/aaa-assessment.inc</code>, namely <code>SBOM_CVE_CHECK_CVELIST_SRCREV</code> and
+<code>SBOM_CVE_CHECK_NVD_SRCREV</code>. Updating a database is carried out by editing those two lines of
+that file.</p>
+<p>Next, confirm that the output of compiled sources is enabled.</p>
+<div class="highlight"><pre><span></span><code>bitbake-getvar<span class="w"> </span>--value<span class="w"> </span>SPDX_INCLUDE_COMPILED_SOURCES<span class="w">   </span><span class="c1"># 1</span>
+</code></pre></div>
+<p>Compiled sources are enabled where this command outputs <code>1</code>. Because the two settings are
+coupled, the value of <code>SPDX_INCLUDE_SOURCES</code> must not be used for this check.
+<a href="../../findings/compiled-sources/#two-settings-coupled">The compiled-sources setting</a>
+states the reason.</p>
+<h3 id="b-3-two-passes">B-3. Build in two passes<a class="headerlink" href="#b-3-two-passes" title="Permanent link">&para;</a></h3>
+<p>Run the first pass with a still empty <code>conf/aaa-compiled-recipes.inc</code> in place.</p>
+<div class="highlight"><pre><span></span><code>touch<span class="w"> </span>conf/aaa-compiled-recipes.inc
+bitbake<span class="w"> </span>core-image-full-cmdline
+</code></pre></div>
+<p>Select the recipes that get compiled sources from the output of the first pass. Because the
+result of that first pass is what decides the selection, which recipes to select is never
+guessed.</p>
+<div class="highlight"><pre><span></span><code><span class="nv">DEPLOY</span><span class="o">=</span><span class="k">$(</span>bitbake-getvar<span class="w"> </span>--value<span class="w"> </span>DEPLOY_DIR_IMAGE<span class="k">)</span>
+<span class="nv">IMAGE</span><span class="o">=</span>core-image-full-cmdline<span class="p">;</span><span class="w"> </span><span class="nv">MACHINE</span><span class="o">=</span>genericx86-64
+<span class="nb">cd</span><span class="w"> </span>&lt;checkout&gt;
+python3<span class="w"> </span>-m<span class="w"> </span>tools.yocto.partition<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--cve-yocto<span class="w">  </span><span class="s2">"</span><span class="nv">$DEPLOY</span><span class="s2">/</span><span class="si">${</span><span class="nv">IMAGE</span><span class="si">}</span><span class="s2">-</span><span class="si">${</span><span class="nv">MACHINE</span><span class="si">}</span><span class="s2">.rootfs.sbom-cve-check.yocto.json"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--recipe-vex<span class="w"> </span><span class="s2">"</span><span class="nv">$DEPLOY</span><span class="s2">/</span><span class="si">${</span><span class="nv">IMAGE</span><span class="si">}</span><span class="s2">-</span><span class="si">${</span><span class="nv">MACHINE</span><span class="si">}</span><span class="s2">.rootfs.vex.json"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--image-sbom<span class="w"> </span><span class="s2">"</span><span class="nv">$DEPLOY</span><span class="s2">/</span><span class="si">${</span><span class="nv">IMAGE</span><span class="si">}</span><span class="s2">-</span><span class="si">${</span><span class="nv">MACHINE</span><span class="si">}</span><span class="s2">.rootfs.spdx.json"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--run-id<span class="w"> </span>pass1<span class="w"> </span>--out<span class="w"> </span>runs/pass1/assessments.jsonl
+
+python3<span class="w"> </span>-m<span class="w"> </span>tools.yocto.select_recipes<span class="w"> </span><span class="k">select</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--assessments<span class="w"> </span>runs/pass1/assessments.jsonl<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--out<span class="w"> </span><span class="s2">"</span><span class="nv">$BUILDDIR</span><span class="s2">/conf/aaa-compiled-recipes.inc"</span><span class="w"> </span>--limit<span class="w"> </span><span class="m">25</span>
+</code></pre></div>
+<p>As a guide to the scale of the selection, on <code>core-image-minimal</code> 10 of the 110 shipped
+components were selected.</p>
+<p>Run the second pass with the generated list in place, and then wait for it to finish.</p>
+<div class="highlight"><pre><span></span><code>bitbake<span class="w"> </span>core-image-full-cmdline
+</code></pre></div>
+<h3 id="b-4-env-and-validator">B-4. Record <code>.env</code> and put the validator in place<a class="headerlink" href="#b-4-env-and-validator" title="Permanent link">&para;</a></h3>
+<p>Record <code>.env</code>, which holds the answers about this machine, interactively with the command
+below. The prompts ask for the build tree, the image to assess, and where the validator jar is
+kept, which are recorded under the names <code>AAA_BUILD_DIR</code>, <code>AAA_IMAGE</code> and <code>AAA_SPDX_TOOLS_DIR</code>
+in that order. Because those three are answers about this machine, they are recorded in the
+shape of <code>.env.example</code> and never committed.</p>
+<div class="highlight"><pre><span></span><code>just<span class="w"> </span>init
+</code></pre></div>
+<p>Install Java 11 or later, which is what runs the validator jar.</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>openjdk-11-jre<span class="w">     </span><span class="c1"># Ubuntu 22.04</span>
+java<span class="w"> </span>-version<span class="w">                          </span><span class="c1"># a line like openjdk version "11.0.32"</span>
+</code></pre></div>
+<p>Fetch the validator jar used for SPDX validation with the command below.</p>
+<div class="highlight"><pre><span></span><code>just<span class="w"> </span>validator
+</code></pre></div>
+<p>The output expected when this command succeeds is the two lines below.</p>
+<div class="highlight"><pre><span></span><code>/home/you/.local/share/spdx-tools/tools-java-2.0.7-jar-with-dependencies.jar: OK
+SPDX Tool Version: 2.0.7; Specification Version: 3.0.1; License List Version: 3.28.0
+</code></pre></div>
+<p>The <code>OK</code> on the first line gives the result of the sha256 comparison, and the second line shows
+that the jar actually runs. Because the URL and the expected digest are in the justfile, what
+<code>.env</code> holds is only the location. <code>AAA_SPDX_TOOLS_JAR</code> is passed by <code>just extract</code>, so there
+is no need to export it yourself.</p>
+<p>Putting the jar in <code>/tmp</code>, which a reboot clears, makes the next extraction fail because it
+cannot find the jar.</p>
+<h3 id="b-5-extract-and-register">B-5. Extract and register<a class="headerlink" href="#b-5-extract-and-register" title="Permanent link">&para;</a></h3>
+<p>Before going on to this step, wait for the second pass started in B-3 to complete.</p>
+<p>Confirm the result of the resolution on its own first, with a command that only reads and
+records nothing.</p>
+<div class="highlight"><pre><span></span><code>just<span class="w"> </span>resolve
+</code></pre></div>
+<p>The output this command resolves looks like the example below.</p>
+<div class="highlight"><pre><span></span><code>BUILD_DIR="/workdir/build"
+IMAGE="core-image-full-cmdline"
+MACHINE="genericx86-64"
+DEPLOY="…/build/tmp/deploy/images/genericx86-64"
+DL_DIR="/data/downloads"
+LAYERS="…/layers/openembedded-core/meta …/meta-yocto/meta-poky"
+DB_DIR="…/build/tmp/deploy/sbom-cve-check/databases"
+IMAGE_SBOM="…/core-image-full-cmdline-genericx86-64.rootfs.spdx.json"
+CVE_SBOM="…/core-image-full-cmdline-genericx86-64.rootfs.sbom-cve-check.spdx.json"
+RECIPES="…/build/conf/aaa-compiled-recipes.inc"
+PER_RECIPE_ASSIGNMENTS="1"
+</code></pre></div>
+<p>What to confirm in this output before going further is the following.</p>
+<ul>
+<li><code>BUILD_DIR</code> descends into <code>build/</code> even when the root of the workspace is passed</li>
+<li><code>DB_DIR</code> points at <code>sbom-cve-check/databases</code></li>
+<li><code>PER_RECIPE_ASSIGNMENTS</code> is 1</li>
+</ul>
+<p>The two names are close enough to confuse, although <code>sbom-cve-check-db</code> never appears on the
+<code>DB_DIR</code> line. Where <code>PER_RECIPE_ASSIGNMENTS</code> is 0, the second pass of B-3 has not run yet.</p>
+<p>To resolve something other than the values written in <code>.env</code>, pass the build tree and the image
+as arguments. Because the values carry quotes, use <code>eval</code> rather than <code>cut</code> even to read one of
+them.</p>
+<div class="highlight"><pre><span></span><code>just<span class="w"> </span>resolve<span class="w"> </span>/path/to/workspace<span class="w"> </span>core-image-minimal
+<span class="nb">eval</span><span class="w"> </span><span class="s2">"</span><span class="k">$(</span>./scripts/resolve-build.sh<span class="w"> </span><span class="s2">"</span><span class="nv">$WS</span><span class="s2">"</span><span class="w"> </span>core-image-minimal<span class="k">)</span><span class="s2">"</span><span class="p">;</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"</span><span class="nv">$DB_DIR</span><span class="s2">"</span>
+</code></pre></div>
+<p>Where it stops with <code>SBOM_CVE_CHECK_DEPLOY_DB_DIR is not defined</code>, the fragment has been
+disabled, so check <code>OE_FRAGMENTS</code> in <code>build/conf/toolcfg.conf</code>.</p>
+<p>Run the steps from extraction to registration with the command below. It takes about ten
+minutes in total, which divides into about three minutes to walk <code>AUTOREV</code> and about seven to
+capture the recipe variables.</p>
+<div class="highlight"><pre><span></span><code>just<span class="w"> </span>extract
+</code></pre></div>
+<p>The recipe variables are captured by running <code>bitbake -e</code> once per component, because the SBOM
+carries them unexpanded. That capture cannot be run once the build is gone.</p>
+<p>Confirming the result of the extraction with the command below prints every CLI that was run,
+one per line, so any figure worth confirming can be re-derived by repeating that line.</p>
+<div class="highlight"><pre><span></span><code>just<span class="w"> </span>check-extract-result<span class="w">             </span><span class="c1"># the last run</span>
+</code></pre></div>
+<p>This command takes an argument naming either a run or a registered entry. Because no run
+remains after <code>just clean</code>, name the registered entry instead.</p>
+<div class="highlight"><pre><span></span><code>just<span class="w"> </span>check-extract-result<span class="w"> </span>registry/builds/&lt;build<span class="w"> </span>id&gt;
+</code></pre></div>
+<p>The output separates into a report and a verdict, so do not read the two mixed together.</p>
+<table>
+<thead>
+<tr>
+<th>Kind</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Report</td>
+<td>Values for a person to read: the database revisions, the component count, how many carry compiled sources, the size after normalisation, the count of upstream SBOM repairs, and the evidence bundle breakdown</td>
+</tr>
+<tr>
+<td>Verdict</td>
+<td>What a machine can decide. It exits non-zero if something does not agree</td>
+</tr>
+</tbody>
+</table>
+<p>The report from the reference machine gave 771 components, 231 of those 771 carrying compiled
+sources, 1.8M after normalisation, and an evidence bundle of 81 manifests / 522 not fetched /
+81 with recipe variables. Because these values move per build, they are not treated as expected
+values for a confirmation.</p>
+<p>The items the verdict checks mechanically are the following.</p>
+<ul>
+<li>the document is valid SPDX</li>
+<li>recipe variables were captured for every component that has a manifest</li>
+<li>the build is registered</li>
+<li><code>registration_digest</code> recomputes to the same value</li>
+</ul>
+<p>A recipe variable that could not be captured is recorded as <code>null</code> rather than as a value
+meaning "configures nothing", so it cannot support a <code>not_affected</code>. Because reading back the
+value recorded in the file is no verification at all, the digest is recomputed with
+<code>tools.aaa.register.digest_for</code>.</p>
+<p>The <code>default</code> key of <code>enabled.json</code> holds <code>SPDX_INCLUDE_COMPILED_SOURCES</code> as the base
+configuration had it.</p>
+<p>Run the same command once more to confirm that re-registering identical content is a no-op.</p>
+<div class="highlight"><pre><span></span><code>just<span class="w"> </span>extract
+<span class="c1"># a10555c9a3c6b520 already registered with identical content</span>
+</code></pre></div>
+<p>Commit <code>registry/</code>, which is tracked, whereas <code>runs/</code> is untracked and therefore stays out of
+the commit. That this push is the trigger for the assessment is described by
+<a href="../github/#c-1-registration-is-the-trigger">Registration is the trigger</a> on path C.</p>
+<div class="highlight"><pre><span></span><code>just<span class="w"> </span>registry<span class="w">      </span><span class="c1"># what is registered</span>
+git<span class="w"> </span>add<span class="w"> </span>registry<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"register </span><span class="k">$(</span>jq<span class="w"> </span>-r<span class="w"> </span>.build_id<span class="w"> </span><span class="nv">$RUN</span>/extraction.json<span class="k">)</span><span class="s2">"</span>
+</code></pre></div>
+<h3 id="b-6-spdx-validation">B-6. Check the SPDX validation<a class="headerlink" href="#b-6-spdx-validation" title="Permanent link">&para;</a></h3>
+<p>Because validation runs inside <code>just extract</code>, directly after normalisation and before
+registration, confirm that the log carries the two lines below.</p>
+<div class="highlight"><pre><span></span><code>SPDX Tool Version: 2.0.7; Specification Version: 3.0.1; License List Version: 3.28.0
+  runs/&lt;id&gt;/normalized.spdx.json: valid
+</code></pre></div>
+<p>Read the verdict that the registration digest covers, together with the count of repairs to
+upstream defects.</p>
+<div class="highlight"><pre><span></span><code>jq<span class="w"> </span>-c<span class="w"> </span><span class="s1">'del(.document.sha256, .validator.jar_sha256)'</span><span class="w"> </span><span class="nv">$RUN</span>/spdx-validation.json
+jq<span class="w"> </span>.upstream_repairs<span class="w"> </span><span class="nv">$RUN</span>/normalized.index.json
+</code></pre></div>
+<p><code>spdx-validation.json</code> holds the sha256 of the jar and of the document. A missing jar makes the
+run fail rather than count as a skip, because a run that quietly did not validate must not look
+like one that passed. The repair counts before and after are held authoritatively by
+<a href="../../sbom/validation/#upstream-repairs">Three layers of validation</a>.</p>
+<p>Running the validation alone by hand with the command below, without going through the
+extraction, also works.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>-m<span class="w"> </span>tools.sbom.spdx_validate<span class="w"> </span>--document<span class="w"> </span><span class="nv">$RUN</span>/normalized.spdx.json<span class="w"> </span>--out<span class="w"> </span>/tmp/verdict.json
+</code></pre></div>
+<p>The limits of what this validation guarantees have to be understood. Because only the
+normalised document is validated, the image SBOM itself is not (a gigabyte, 1.6 million
+elements, and no result after 30 minutes on a 40 GB heap). For instance, tools-java 2.0.7
+reports an invalid licence expression as valid. What this step guarantees reaches only as far as "the
+document can be read as SPDX", and it cannot replace the checks in <code>normalize.py</code> themselves.
+Those limits are described in detail by
+<a href="../../sbom/validation/#what-the-validator-does-not-check">Three layers of validation</a>.</p>
+<h3 id="b-7-advisory-snapshot">B-7. Make the advisory snapshot<a class="headerlink" href="#b-7-advisory-snapshot" title="Permanent link">&para;</a></h3>
+<p>Because a snapshot is named by date, its content is never changed once it has been made.</p>
+<p>Grype, which serves as the scanner, is installed once only across the whole of this path.</p>
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-sSfL<span class="w"> </span>https://raw.githubusercontent.com/anchore/grype/main/install.sh<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span><span class="p">|</span><span class="w"> </span>sh<span class="w"> </span>-s<span class="w"> </span>--<span class="w"> </span>-b<span class="w"> </span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/.local/bin"</span>
+grype<span class="w"> </span>version<span class="w">                          </span><span class="c1"># verified at 0.117.0</span>
+</code></pre></div>
+<p>Making the snapshot with the command below takes about five minutes.</p>
+<div class="highlight"><pre><span></span><code>just<span class="w"> </span>advisory-snapshot<span class="w"> </span>&lt;build<span class="w"> </span>id&gt;
+</code></pre></div>
+<p>The database location is asked of <code>resolve-build.sh</code>, although recording <code>AAA_DATABASES</code> in
+<code>.env</code> or passing it as the second argument both work. The date given to the snapshot itself
+can be passed as the third argument.</p>
+<div class="highlight"><pre><span></span><code>just<span class="w"> </span>advisory-snapshot<span class="w"> </span>a10555c9a3c6b520<span class="w"> </span>/path/to/databases<span class="w"> </span><span class="m">2026</span>-08-31
+</code></pre></div>
+<p>Confirm the content of the snapshot that was made with the command below.</p>
+<div class="highlight"><pre><span></span><code>jq<span class="w"> </span>-c<span class="w"> </span><span class="s1">'{snapshot, synthetic, queue, sources}'</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>registry/advisory/&lt;date&gt;/&lt;build-id&gt;/snapshot.json
+</code></pre></div>
+<p>In the example output below, the point is that <code>guarantee</code> differs per source.</p>
+<div class="highlight"><pre><span></span><code>{"snapshot":"2026-08-26","synthetic":false,
+ "queue":{"cves":"20556","residual":"551"},
+ "sources":{"epss":{…,"guarantee":"dated_publication"},
+            "kev":{…,"guarantee":"mirrored_copy"},
+            "cvss":{…,"guarantee":"covered_by_advisory_pin"}}}
+</code></pre></div>
+<p>The source of each part the snapshot holds, and whether it needs the network, are the
+following.</p>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Source</th>
+<th>Network</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>cves.txt</code>, <code>unpatched.json</code>, <code>advisories.json</code>, <code>cve-records/</code></td>
+<td>the registration, and the database the build pinned</td>
+<td>not needed</td>
+</tr>
+<tr>
+<td><code>epss.csv</code></td>
+<td>the dated file from FIRST</td>
+<td>needed</td>
+</tr>
+<tr>
+<td><code>kev.json</code></td>
+<td>CISA KEV</td>
+<td>needed</td>
+</tr>
+<tr>
+<td><code>scan.gen1.json</code></td>
+<td>Grype</td>
+<td>needed (to fetch the database)</td>
+</tr>
+<tr>
+<td><code>patch-corpus/</code></td>
+<td>the fix commit</td>
+<td>needed</td>
+</tr>
+</tbody>
+</table>
+<p>CVSS comes from nvd-fkie because the CVE List V5 record often carries no metrics. <code>synthetic</code>
+is false for real data and true for a scenario fixture, so only the false ones enter the
+automatic selection.</p>
+<h3 id="b-8-assess">B-8. Run the assessment<a class="headerlink" href="#b-8-assess" title="Permanent link">&para;</a></h3>
+<p>Assessing one generation with the command below completes in about a minute, even on real data.</p>
+<div class="highlight"><pre><span></span><code>just<span class="w"> </span>assess<span class="w"> </span>&lt;build<span class="w"> </span>id&gt;
+</code></pre></div>
+<p>Because it resolves the generation number, the advisory snapshot to use and the previous
+generation's overlay before calling <code>assess-run.sh</code>, the output goes to
+<code>runs/&lt;build id&gt;-gen&lt;N&gt;/</code>.</p>
+<p>The set of commands that confirms the result of the assessment is the following.</p>
+<div class="highlight"><pre><span></span><code><span class="nv">R</span><span class="o">=</span>runs/&lt;build<span class="w"> </span>id&gt;-gen1
+jq<span class="w"> </span>-c<span class="w"> </span><span class="s1">'.entry_states, .upstream_status, .gate_outcomes, .proposals'</span><span class="w"> </span><span class="nv">$R</span>/metrics.json
+jq<span class="w"> </span>-r<span class="w"> </span><span class="s1">'.labels'</span><span class="w"> </span><span class="nv">$R</span>/../*/crosschecked.jsonl<span class="w"> </span><span class="m">2</span>&gt;/dev/null<span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nb">true</span><span class="w">   </span><span class="c1"># in the crosscheck section of the log</span>
+ls<span class="w"> </span><span class="nv">$R</span>/delta<span class="w"> </span><span class="p">|</span><span class="w"> </span>wc<span class="w"> </span>-l<span class="w">                        </span><span class="c1"># one file per statement</span>
+sed<span class="w"> </span>-n<span class="w"> </span><span class="s1">'1,20p'</span><span class="w"> </span><span class="nv">$R</span>/summary.md
+</code></pre></div>
+<h2 id="confirmation">Confirmation<a class="headerlink" href="#confirmation" title="Permanent link">&para;</a></h2>
+<p>The main keys of <code>metrics.json</code> that the review judgement uses are the following.</p>
+<ul>
+<li><code>entry_states</code> is the count per kind of upstream claim. The values are defined in
+  <a href="../../reference/vocabulary/">Vocabulary</a></li>
+<li><code>gate_outcomes</code> is the count per completeness-gate result. <code>fail</code> is how many upstream
+  <code>not_affected</code> verdicts were refused; <code>incomplete</code> is how many could not be decided because
+  there was no affected-file set</li>
+<li><code>proposals</code> is the count per proposed status. A <code>not_affected</code> without the full evidence
+  set and a human approval never becomes a proposal</li>
+<li><code>release.json</code> reads <code>release_with_declared_open_items</code> when no unapproved
+  <code>not_affected</code> remains</li>
+</ul>
+<p>This procedure page holds none of the figures expected at a confirmation. The gate counts for
+the reference build are held authoritatively by
+<a href="../../findings/gate/#reference-build-outcomes">What the gate refused</a>, and the proposal and
+label counts for one generation are held authoritatively by
+<a href="../../findings/generation/">One generation end to end</a>. Fixing a figure into a procedure page
+leaves two places to drift apart once the basis moves.</p>
+<p>The <code>delta</code> directory holds one file per statement, because that keeps the diff on a pull
+request readable as a list of judgements.</p>
+<p>Attach the run id and the manifest digest when a figure is shown outside this repository. Where
+the basis assessed is not the reference build, attach the identifier of that basis as well.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
+  ページトップへ戻る
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="フッター" >
+        
+          
+          <a href="../offline/" class="md-footer__link md-footer__link--prev" aria-label="前: Path A: run the loop offline">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                前
+              </span>
+              <div class="md-ellipsis">
+                Path A: run the loop offline
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../github/" class="md-footer__link md-footer__link--next" aria-label="次: Path C: approve on GitHub">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                次
+              </span>
+              <div class="md-ellipsis">
+                Path C: approve on GitHub
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright 2026 Honda R&D Co., Ltd. ／ 文章は CC BY 4.0、コードは Apache License 2.0
+    </div>
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"../../..","features":["navigation.sections","navigation.top","navigation.footer","toc.follow","search.highlight","content.code.copy"],"redirect":null,"search":"../../../assets/javascripts/workers/search.c47bb847.min.js","tags":null,"translations":{"clipboard.copied":"コピーしました","clipboard.copy":"クリップボードへコピー","clipboard.error":"Could not copy to clipboard","search.result.more.one":"このページ内にもう1件見つかりました","search.result.more.other":"このページ内にあと#件見つかりました","search.result.none":"何も見つかりませんでした","search.result.one":"1件見つかりました","search.result.other":"#件見つかりました","search.result.placeholder":"検索キーワードを入力してください","search.result.term.missing":"検索に含まれない","select.version":"バージョン切り替え"},"version":null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a2388154.min.js"></script>
+      
+    
+  </body>
+</html>

@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="820" viewBox="0 0 1060 820" font-family="sans-serif">
+  <title>識別子の信頼度 / Identifier trust</title>
+  <desc>pkg:yocto とワイルドカード CPE は何にも届かない。レジストリは版を持たない識別を保存する。identity / weak / lookup の三段と、それぞれが結論できること。</desc>
+
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#555"/>
+    </marker>
+    <marker id="arrowRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#8a2b2b"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2d5f3e"/>
+    </marker>
+  </defs>
+
+  <rect width="1060" height="820" fill="#ffffff"/>
+
+  <text x="30" y="36" font-size="20" font-weight="bold" fill="#111">識別子の信頼度 / Identifier trust</text>
+  <text x="30" y="58" font-size="12.5" fill="#444">ビルドが与える識別子の多くは、どの脆弱性データベースにも届かない。届かないことは記録される。</text>
+  <text x="30" y="76" font-size="12.5" fill="#444">Most identifiers the build supplies reach nothing useful, and that is recorded rather than re-derived in the loop.</text>
+
+  <!-- row 1 left: what the build gives -->
+  <rect x="30" y="96" width="490" height="150" rx="6" fill="#fbecec" stroke="#8a2b2b" stroke-width="2"/>
+  <text x="44" y="118" font-size="13" font-weight="bold" fill="#8a2b2b">ビルドが与えるもの / what the build gives</text>
+  <text x="44" y="140" font-size="11.5" font-weight="bold">pkg:yocto/&lt;recipe&gt;@&lt;version&gt;</text>
+  <text x="44" y="157" font-size="11" fill="#555">登録済みの purl type だが、背後にフィードが無い。</text>
+  <text x="44" y="172" font-size="11" fill="#555">A registered purl type with no feed behind it.</text>
+  <text x="44" y="194" font-size="11.5" font-weight="bold">cpe:2.3:*:*:&lt;name&gt;:&lt;version&gt;</text>
+  <text x="44" y="211" font-size="11" fill="#555">vendor が `*`、`-`、空。名前が一致しただけで当たる。</text>
+  <text x="44" y="226" font-size="11" fill="#555">A wildcard vendor matches by luck.</text>
+  <text x="44" y="240" font-size="11" fill="#8a2b2b">tools/sbom/normalize.py: has_usable_identifier = false</text>
+
+  <path d="M 520 170 H 550" stroke="#8a2b2b" fill="none" marker-end="url(#arrowRed)"/>
+
+  <!-- row 1 right: the registry -->
+  <rect x="554" y="96" width="476" height="150" rx="6" fill="#eaf1f8" stroke="#1f4e79" stroke-width="2"/>
+  <text x="568" y="118" font-size="13" font-weight="bold">識別子レジストリ / the identifier registry</text>
+  <text x="568" y="134" font-size="10.5" fill="#555">skills/data/identifier-registry/*.yaml — tracked, diffable</text>
+  <g font-size="11" fill="#222">
+    <text x="568" y="155">accepted — この component はその upstream 製品である</text>
+    <text x="568" y="172">accepted, use: lookup — 別 distro が同じソースを配る名前</text>
+    <text x="568" y="189">rejected — SBOM が持っていても取り除く</text>
+    <text x="568" y="206">unresolved — 訊いたが答えが出なかった、という記録</text>
+  </g>
+  <text x="568" y="226" font-size="11" font-weight="bold">版は保存しない。</text>
+  <text x="568" y="240" font-size="11" fill="#222">tools.aaa.registry apply がビルドから版を差し替えるので、承認は一度でよい。</text>
+
+  <!-- row 2: the assessed index -->
+  <rect x="30" y="262" width="1000" height="76" rx="6" fill="#f5f5f5" stroke="#666"/>
+  <text x="44" y="282" font-size="12.5" font-weight="bold">tools.aaa.registry apply → normalized.index.json（その場で書き換え、content_digest を再計算）</text>
+  <g font-size="11" fill="#222">
+    <text x="44" y="302">identifier_registry: どのファイルが与えたか   ／   has_usable_identifier: 再計算される   ／   lookup_identifiers: 別に置かれる</text>
+    <text x="44" y="320">レジストリが変われば入力ハッシュが変わり、新しい世代になる。訂正が入力になる、というのはこの形である。</text>
+  </g>
+  <path d="M 792 246 V 258" stroke="#2d5f3e" fill="none" marker-end="url(#arrowGreen)"/>
+
+  <!-- row 3 left: the queue -->
+  <rect x="30" y="356" width="490" height="188" rx="6" fill="#eaf1f8" stroke="#1f4e79"/>
+  <text x="44" y="376" font-size="12.5" font-weight="bold">tools.aaa.identity_queue — 一度も答えていない component だけ</text>
+  <text x="44" y="392" font-size="10.5" fill="#555">normalized.index.json ＋ registry ＋ assessments.jsonl → identity-queue.json</text>
+  <g font-size="11" fill="#222">
+    <text x="44" y="414">not_shipped — purposes に install が無い。image に届いていない</text>
+    <text x="44" y="431">already_identified — 使える識別子を既に持っている</text>
+    <text x="44" y="448">mapped_in_registry — 承認済みの写像を、この版で再利用する</text>
+    <text x="44" y="465">asked_and_unresolved — 調べて答えが無かったと記録されている</text>
+  </g>
+  <text x="44" y="487" font-size="11" fill="#555">残りを residual CVE 数の降順に並べる。最初の答えが最も多くの記録を片付ける。</text>
+  <text x="44" y="505" font-size="11" fill="#8a2b2b">四つ目が無いと、答えの無い component を毎世代フル価格で訊き直すことになる。</text>
+  <text x="44" y="523" font-size="10.5" fill="#555">Cost scales with the number of components, not with the number of runs.</text>
+  <text x="44" y="538" font-size="10.5" fill="#555">An empty queue is the steady state and exits 0 having done nothing.</text>
+
+  <!-- row 3 right: inference and approval -->
+  <rect x="554" y="356" width="476" height="188" rx="6" fill="#fdf3e3" stroke="#7a4b00" stroke-dasharray="5 3"/>
+  <text x="568" y="376" font-size="12.5" font-weight="bold">scripts/resolve-identities.sh — 意図して走らせる。毎回ではない</text>
+  <g font-size="11" fill="#222">
+    <text x="568" y="398">identity-queue.json → identity-subjects.json（上位 N 件）</text>
+    <text x="568" y="415">run-skill.sh identity-resolution → skill-output.*.json</text>
+    <text x="568" y="432">tools.aaa.identity_proposals → identity-proposals.json</text>
+  </g>
+  <text x="568" y="452" font-size="10.5" fill="#555">訊いていない component への候補と、散文で作った evidence id は落とされる。</text>
+  <rect x="568" y="462" width="448" height="70" rx="4" fill="#e9f4ec" stroke="#2d5f3e" stroke-width="2"/>
+  <text x="580" y="482" font-size="12" font-weight="bold">これは提案であって、レジストリの項目ではない。</text>
+  <text x="580" y="500" font-size="11" fill="#222">scripts/update-registry.sh が承認として書く。答えが無いことも書ける。</text>
+  <text x="580" y="518" font-size="10.5" fill="#555">An identifier that reaches the assessed index is a claim about the product.</text>
+
+  <!-- three tiers -->
+  <text x="30" y="580" font-size="14" font-weight="bold" fill="#1f4e79">三段の信頼度 / three tiers (tools/sbom/crosscheck.py)</text>
+  <text x="30" y="598" font-size="11.5" fill="#555">スキャナ自身の照合の記述から導く。一つの scan ファイルに三つが混ざっている。</text>
+  <text x="30" y="614" font-size="11.5" fill="#555">Derived from the scanner's own account of the match, and one scan file mixes all three.</text>
+
+  <rect x="30" y="626" width="326" height="146" rx="6" fill="#e9f4ec" stroke="#2d5f3e" stroke-width="2"/>
+  <text x="44" y="648" font-size="13" font-weight="bold">identity</text>
+  <text x="44" y="666" font-size="11.5" fill="#222">実在する vendor を持つ CPE、または</text>
+  <text x="44" y="681" font-size="11.5" fill="#222">意図して主張した purl。</text>
+  <text x="44" y="704" font-size="11.5" font-weight="bold">結論できること</text>
+  <text x="44" y="721" font-size="11" fill="#222">このビルドについて述べられる。ゲートの</text>
+  <text x="44" y="736" font-size="11" fill="#222">五条件が揃えば not_affected を提案できる。</text>
+  <text x="44" y="758" font-size="10.5" fill="#555">What an evidence-backed identifier buys.</text>
+
+  <rect x="366" y="626" width="326" height="146" rx="6" fill="#fdf3e3" stroke="#7a4b00" stroke-dasharray="5 3"/>
+  <text x="380" y="648" font-size="13" font-weight="bold">weak</text>
+  <text x="380" y="666" font-size="11.5" fill="#222">名前だけが一致した。vendor が `*` の</text>
+  <text x="380" y="681" font-size="11.5" fill="#222">CPE、素の名前から推測された言語生態系。</text>
+  <text x="380" y="704" font-size="11.5" font-weight="bold">結論できること</text>
+  <text x="380" y="721" font-size="11" fill="#222">衝突がここに住む。cpe:2.3:*:*:sqlite3</text>
+  <text x="380" y="736" font-size="11" fill="#222">は同名の Node.js パッケージにも届く。</text>
+  <text x="380" y="758" font-size="10.5" fill="#555">Unknown provenance is treated as weak.</text>
+
+  <rect x="702" y="626" width="328" height="146" rx="6" fill="#fbecec" stroke="#8a2b2b" stroke-width="2"/>
+  <text x="716" y="648" font-size="13" font-weight="bold" fill="#8a2b2b">lookup</text>
+  <text x="716" y="666" font-size="11.5" fill="#222">component が別 distro のパッケージだと</text>
+  <text x="716" y="681" font-size="11.5" fill="#222">主張して得た答え。distro 名が答えを決める。</text>
+  <text x="716" y="704" font-size="11.5" font-weight="bold">結論できること</text>
+  <text x="716" y="721" font-size="11" fill="#222">問いを立てるまで。この記録を</text>
+  <text x="716" y="736" font-size="11" fill="#8a2b2b">under_investigation に上げるだけができる。</text>
+  <text x="716" y="758" font-size="10.5" fill="#555">Never enough to settle anything here.</text>
+
+  <rect x="30" y="784" width="1000" height="30" rx="5" fill="#fff8f8" stroke="#8a2b2b"/>
+  <text x="44" y="804" font-size="11.5" fill="#222">tools.aaa.gate propose: 唯一の経路が lookup だった記録は under_investigation に上げる。tier は pull request の本文まで付いて回る。</text>
+</svg>

@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="700" viewBox="0 0 1060 700" font-family="sans-serif">
+  <title>登録で二つのリポジトリに分ける / Splitting the pipeline at registration</title>
+  <desc>登録で切ったとき、何が渡り、何が渡らず、どの三つを配備側が決めなければならないか。</desc>
+
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#555"/>
+    </marker>
+    <marker id="arrowRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#8a2b2b"/>
+    </marker>
+  </defs>
+
+  <rect width="1060" height="700" fill="#ffffff"/>
+
+  <text x="30" y="36" font-size="20" font-weight="bold" fill="#111">登録で二つのリポジトリに分ける / Splitting at registration</text>
+  <text x="30" y="58" font-size="12.5" fill="#444">現実的な形は、登録で終わるビルドリポジトリと、登録から始まる SBOM リポジトリである。</text>
+  <text x="30" y="76" font-size="12.5" fill="#444">A build repository that ends at registration, and an SBOM repository that starts there.</text>
+
+  <!-- left repository -->
+  <rect x="30" y="96" width="300" height="238" rx="6" fill="#f5f5f5" stroke="#666"/>
+  <text x="44" y="118" font-size="13" font-weight="bold">build repository</text>
+  <text x="44" y="135" font-size="10.5" fill="#555">reads the build, no repository state</text>
+  <g font-size="11.5" fill="#222">
+    <text x="44" y="158">tools.yocto.select_recipes capture</text>
+    <text x="44" y="176">tools.yocto.extract</text>
+    <text x="44" y="194">tools.yocto.sbom_index</text>
+    <text x="44" y="212">tools.sbom.normalize</text>
+    <text x="44" y="230">tools.sbom.spdx_validate</text>
+    <text x="44" y="248">tools.yocto.recipe_vars capture</text>
+    <text x="44" y="266">tools.yocto.evidence_bundle</text>
+    <text x="44" y="284">tools.yocto.patch_cves</text>
+    <text x="44" y="302" font-weight="bold">tools.aaa.register</text>
+  </g>
+  <text x="44" y="320" font-size="10.5" fill="#8a2b2b">registration.json is written here</text>
+  <text x="44" y="331" font-size="10.5" fill="#8a2b2b">and watched over there</text>
+
+  <!-- right repository -->
+  <rect x="730" y="96" width="300" height="238" rx="6" fill="#f5f5f5" stroke="#666"/>
+  <text x="744" y="118" font-size="13" font-weight="bold">SBOM repository</text>
+  <text x="744" y="135" font-size="10.5" fill="#555">reads registry/, policy/, skills/, corpus/</text>
+  <g font-size="11.5" fill="#222">
+    <text x="744" y="158">scripts/build-advisory-snapshot.sh</text>
+    <text x="744" y="176">scripts/fetch-pinned-inputs.sh</text>
+    <text x="744" y="194">tools.aaa.registry apply</text>
+    <text x="744" y="212">tools.sbom.severity ・ tools.aaa.freeze</text>
+    <text x="744" y="230">tools.yocto.partition ・ tools.aaa.identity_queue</text>
+    <text x="744" y="248">tools.aaa.gate verify / propose</text>
+    <text x="744" y="266">tools.sbom.crosscheck ・ tools.aaa.reconcile</text>
+    <text x="744" y="284">tools.aaa.route ・ score ・ overlay ・ report</text>
+    <text x="744" y="302">tools.aaa.regress ・ tools.aaa.pr_body</text>
+  </g>
+  <text x="744" y="322" font-size="10.5" fill="#8a2b2b">recomputes registration_digest before trusting it</text>
+
+  <!-- what crosses -->
+  <rect x="360" y="96" width="340" height="180" rx="6" fill="#eaf1f8" stroke="#1f4e79" stroke-width="2"/>
+  <text x="530" y="118" font-size="13" font-weight="bold" text-anchor="middle">渡るもの / what crosses</text>
+  <g font-size="11.5" fill="#222">
+    <text x="374" y="140">registration.json ＋ それが列挙する成果物</text>
+    <text x="374" y="158">normalized.index.json</text>
+    <text x="374" y="176">normalized.spdx.json</text>
+    <text x="374" y="194">compiled-index.json</text>
+    <text x="374" y="212">evidence-bundle/ （index.json と各 component）</text>
+    <text x="374" y="230">patched-cves.json</text>
+    <text x="374" y="248">*.rootfs.sbom-cve-check.yocto.json</text>
+    <text x="374" y="266">*.rootfs.vex.json</text>
+  </g>
+
+  <g stroke="#555" fill="none" marker-end="url(#arrow)">
+    <path d="M 330 178 H 356"/>
+    <path d="M 700 178 H 726"/>
+  </g>
+
+  <text x="530" y="286" font-size="10" fill="#1f4e79" text-anchor="middle">すべて content-addressed。digest が合わなければ受け取らない。</text>
+  <text x="530" y="302" font-size="10" fill="#1f4e79" text-anchor="middle">A registry edited in transit is detected, not trusted.</text>
+
+  <!-- what does not cross -->
+  <rect x="360" y="316" width="340" height="118" rx="6" fill="#fbecec" stroke="#8a2b2b" stroke-width="2"/>
+  <text x="530" y="338" font-size="13" font-weight="bold" text-anchor="middle" fill="#8a2b2b">渡らないもの / what does not cross</text>
+  <g font-size="11.5" fill="#222">
+    <text x="374" y="360">the build directory (TOPDIR / TMPDIR)</text>
+    <text x="374" y="378">the layer checkout</text>
+    <text x="374" y="396">DL_DIR itself</text>
+    <text x="374" y="414">the vulnerability databases (cvelist, nvd-fkie)</text>
+  </g>
+  <path d="M 700 375 H 726" stroke="#8a2b2b" fill="none" marker-end="url(#arrowRed)" stroke-dasharray="5 3"/>
+  <text x="738" y="371" font-size="10.5" fill="#8a2b2b">refused</text>
+  <text x="738" y="386" font-size="10.5" fill="#8a2b2b">at registration</text>
+
+  <rect x="30" y="452" width="1000" height="62" rx="6" fill="#fff8f8" stroke="#8a2b2b"/>
+  <text x="44" y="474" font-size="12" font-weight="bold" fill="#8a2b2b">渡らないものが知っていることは、登録より前に捕まえる。</text>
+  <text x="44" y="492" font-size="11.5" fill="#222">Resolved AUTOREV revisions, expanded recipe variables, and which CVEs a patch names are captured before registration,</text>
+  <text x="44" y="507" font-size="11.5" fill="#222">because weeks later there is nothing left to read. A digest never depends on where anything sat: paths live outside it.</text>
+
+  <!-- three things to configure -->
+  <text x="30" y="546" font-size="13" font-weight="bold" fill="#1f4e79">配備側が決める三つ / three things the deployment has to configure</text>
+
+  <rect x="30" y="556" width="320" height="120" rx="6" fill="#f5f5f5" stroke="#666"/>
+  <text x="44" y="578" font-size="12.5" font-weight="bold">1. artefact store</text>
+  <text x="44" y="596" font-size="11" fill="#222">tools.aaa.register --artefact-store</text>
+  <text x="44" y="614" font-size="11" fill="#555">The gigabyte SBOMs are registered by</text>
+  <text x="44" y="629" font-size="11" fill="#555">digest with a retrieval pointer only.</text>
+  <text x="44" y="647" font-size="11" fill="#8a2b2b">Without it, artefacts.json records</text>
+  <text x="44" y="662" font-size="11" fill="#8a2b2b">resolvable_from: the build machine only.</text>
+
+  <rect x="370" y="556" width="320" height="120" rx="6" fill="#f5f5f5" stroke="#666"/>
+  <text x="384" y="578" font-size="12.5" font-weight="bold">2. source mirror</text>
+  <text x="384" y="596" font-size="11" fill="#222">tools.aaa.broker source --dl-dir</text>
+  <text x="384" y="614" font-size="11" fill="#555">The bundle's manifests travel; the</text>
+  <text x="384" y="629" font-size="11" fill="#555">archive contents do not.</text>
+  <text x="384" y="647" font-size="11" fill="#8a2b2b">Unpublished, a Skill on the far side</text>
+  <text x="384" y="662" font-size="11" fill="#8a2b2b">gets a refusal — a correct answer.</text>
+
+  <rect x="710" y="556" width="320" height="120" rx="6" fill="#f5f5f5" stroke="#666"/>
+  <text x="724" y="578" font-size="12.5" font-weight="bold">3. tools/ on both sides</text>
+  <text x="724" y="596" font-size="11" fill="#222">three packages, two repositories</text>
+  <text x="724" y="614" font-size="11" fill="#555">Build half: yocto/ plus normalize,</text>
+  <text x="724" y="629" font-size="11" fill="#555">spdx_validate, register.</text>
+  <text x="724" y="647" font-size="11" fill="#555">Triage half: the rest. Cuts across layers.</text>
+  <text x="724" y="662" font-size="11" fill="#8a2b2b">A distribution decision, not a code one.</text>
+</svg>

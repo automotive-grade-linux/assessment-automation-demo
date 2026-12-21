@@ -1,0 +1,256 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1420" height="1180" viewBox="0 0 1420 1180" font-family="sans-serif">
+  <title>Verification, judgement, decision</title>
+  <desc>How a primary assessment from Yocto is verified, how the ones its own inputs cannot support are refused, and how a person decides. Deterministic work, inference and human judgement are shown apart.</desc>
+
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#555"/>
+    </marker>
+    <marker id="arrowRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#8a2b2b"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2d5f3e"/>
+    </marker>
+  </defs>
+
+  <rect width="1420" height="1180" fill="#ffffff"/>
+
+  <text x="30" y="38" font-size="21" font-weight="bold" fill="#111">Verification, judgement, decision</text>
+  <text x="30" y="60" font-size="12.5" fill="#444">Upstream's assessment (Yocto sbom-cve-check) is verified, and what its own inputs cannot support is refused. A status is always a person's.</text>
+
+  <!-- ============ band 1: pipeline and the registration interface ============ -->
+  <text x="30" y="96" font-size="13" font-weight="bold" fill="#1f4e79">1. Build to registration (once, on the build machine)</text>
+
+  <g font-size="12" text-anchor="middle">
+    <rect x="30" y="108" width="118" height="46" rx="4" fill="#f5f5f5" stroke="#666"/>
+    <text x="89" y="130">bitbake</text><text x="89" y="146" font-size="10.5" fill="#555">two passes</text>
+
+    <rect x="172" y="108" width="128" height="46" rx="4" fill="#eaf1f8" stroke="#1f4e79"/>
+    <text x="236" y="130">extract</text><text x="236" y="146" font-size="10.5" fill="#555">pins the DB revisions</text>
+
+    <rect x="324" y="108" width="128" height="46" rx="4" fill="#eaf1f8" stroke="#1f4e79"/>
+    <text x="388" y="130">sanitize</text><text x="388" y="146" font-size="10.5" fill="#555">repairs upstream defects</text>
+
+    <rect x="476" y="108" width="128" height="46" rx="4" fill="#eaf1f8" stroke="#1f4e79"/>
+    <text x="540" y="130">normalize</text><text x="540" y="146" font-size="10.5" fill="#555">1 GB → 2.6 MB, checked</text>
+
+    <rect x="628" y="108" width="150" height="46" rx="4" fill="#eaf1f8" stroke="#1f4e79"/>
+    <text x="703" y="130">spdx_validate</text><text x="703" y="146" font-size="10.5" fill="#555">tools-java, an outside check</text>
+
+    <rect x="802" y="108" width="128" height="46" rx="4" fill="#eaf1f8" stroke="#1f4e79"/>
+    <text x="866" y="130">register</text><text x="866" y="146" font-size="10.5" fill="#555">freeze and trigger</text>
+  </g>
+  <g stroke="#555" fill="none" marker-end="url(#arrow)">
+    <path d="M148 131 H168"/><path d="M300 131 H320"/><path d="M452 131 H472"/>
+    <path d="M604 131 H624"/><path d="M778 131 H798"/><path d="M930 131 H978"/>
+  </g>
+
+  <line x1="958" y1="92" x2="958" y2="172" stroke="#8a2b2b" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="964" y="88" font-size="11" fill="#8a2b2b">registration: nothing after this reads the build</text>
+
+  <rect x="978" y="108" width="412" height="46" rx="4" fill="#f5f5f5" stroke="#666"/>
+  <text x="1184" y="130" font-size="12" text-anchor="middle">the assessment loop (one generation, run N times)</text>
+  <text x="1184" y="146" font-size="10.5" fill="#555" text-anchor="middle">an input changes, a generation changes. The build does not</text>
+
+  <!-- ================= band 2: partition and the gate ================= -->
+  <text x="30" y="206" font-size="13" font-weight="bold" fill="#1f4e79">2. Sort upstream's assertions by kind (tools.yocto.partition)</text>
+  <text x="30" y="224" font-size="11" fill="#555">Figures from the reference build core-image-full-cmdline (20,741 records). The findings page carries the authoritative counts with their run id</text>
+
+  <rect x="30" y="236" width="200" height="52" rx="4" fill="#eaf1f8" stroke="#1f4e79"/>
+  <text x="130" y="258" font-size="12" text-anchor="middle">partition</text>
+  <text x="130" y="275" font-size="10.5" fill="#555" text-anchor="middle">three kinds of claim</text>
+
+  <g stroke="#555" fill="none" marker-end="url(#arrow)">
+    <path d="M130 288 V308 H300 V332"/>
+    <path d="M130 288 V308 H660 V332"/>
+    <path d="M130 288 V308 H1080 V332"/>
+  </g>
+
+  <!-- column A: Patched -->
+  <rect x="180" y="332" width="240" height="60" rx="4" fill="#f5f5f5" stroke="#666"/>
+  <text x="300" y="353" font-size="12" text-anchor="middle">asserted / Patched</text>
+  <text x="300" y="371" font-size="11" text-anchor="middle" fill="#333">19,178</text>
+  <text x="300" y="386" font-size="10.5" fill="#555" text-anchor="middle">patched, or the version is out of range</text>
+
+  <path d="M300 392 V424" stroke="#555" fill="none" marker-end="url(#arrow)"/>
+  <rect x="180" y="424" width="240" height="72" rx="4" fill="#eaf1f8" stroke="#1f4e79"/>
+  <text x="300" y="445" font-size="12" text-anchor="middle" font-weight="bold">L1: taken as it stands</text>
+  <text x="300" y="463" font-size="10.5" fill="#555" text-anchor="middle">the gate does not touch it. Not re-verified</text>
+  <text x="300" y="478" font-size="10.5" fill="#555" text-anchor="middle">versions and patch sets are upstream's</text>
+  <text x="300" y="491" font-size="10.5" fill="#8a2b2b" text-anchor="middle">= what we trust. The largest assumption</text>
+
+  <!-- column B: Ignored -->
+  <rect x="540" y="332" width="240" height="60" rx="4" fill="#f5f5f5" stroke="#666"/>
+  <text x="660" y="353" font-size="12" text-anchor="middle">asserted / Ignored</text>
+  <text x="660" y="371" font-size="11" text-anchor="middle" fill="#333">1,012</text>
+  <text x="660" y="386" font-size="10.5" fill="#555" text-anchor="middle">a claim of no impact</text>
+
+  <g stroke="#555" fill="none" marker-end="url(#arrow)">
+    <path d="M660 392 V408 H560 V424"/>
+    <path d="M660 392 V408 H760 V424"/>
+  </g>
+
+  <rect x="452" y="424" width="216" height="58" rx="4" fill="#e9f4ec" stroke="#2d5f3e" stroke-width="2"/>
+  <text x="560" y="444" font-size="11.5" text-anchor="middle">a person wrote it in the recipe</text>
+  <text x="560" y="460" font-size="11" text-anchor="middle" fill="#333">47</text>
+  <text x="560" y="475" font-size="10.5" fill="#555" text-anchor="middle">already owned by a person upstream</text>
+
+  <rect x="688" y="424" width="216" height="58" rx="4" fill="#f5f5f5" stroke="#666"/>
+  <text x="796" y="444" font-size="11.5" text-anchor="middle">a tool computed it</text>
+  <text x="796" y="460" font-size="11" text-anchor="middle" fill="#333">965 (963 reach the gate)</text>
+  <text x="796" y="475" font-size="10.5" fill="#555" text-anchor="middle">the grounds: not in the source list</text>
+
+  <path d="M796 482 V514" stroke="#555" fill="none" marker-end="url(#arrow)"/>
+
+  <!-- the gate -->
+  <rect x="452" y="514" width="452" height="150" rx="6" fill="#eaf1f8" stroke="#1f4e79" stroke-width="2"/>
+  <text x="678" y="536" font-size="13" font-weight="bold" text-anchor="middle">The completeness gate (tools.aaa.gate verify)</text>
+  <text x="678" y="554" font-size="11" text-anchor="middle" fill="#333">asks one thing: is that list really a list of compiled sources?</text>
+  <g font-size="11" fill="#222">
+    <text x="470" y="580">1. compiled_sources_enabled — was it really on for this component</text>
+    <text x="470" y="600">2. index_sanity — shaped like a source tree (count, depth, 10% source)</text>
+    <text x="470" y="620">3. affected_files_known — is there an affected-file set to compare</text>
+  </g>
+  <text x="470" y="644" font-size="10.5" fill="#8a2b2b">unknown never passes. "No evidence" is not "no impact"</text>
+  <text x="470" y="658" font-size="10.5" fill="#555">Upstream checks this for the kernel only and trusts the rest. Hence this gate</text>
+
+  <g stroke="#555" fill="none" marker-end="url(#arrow)">
+    <path d="M520 664 V700"/>
+    <path d="M678 664 V700"/>
+    <path d="M840 664 V700"/>
+  </g>
+
+  <rect x="416" y="700" width="208" height="64" rx="4" fill="#eaf1f8" stroke="#1f4e79"/>
+  <text x="520" y="720" font-size="11.5" text-anchor="middle" font-weight="bold">pass → taken   0</text>
+  <text x="520" y="737" font-size="10.5" fill="#555" text-anchor="middle">1% sampled at random to a person</text>
+  <text x="520" y="753" font-size="10.5" fill="#8a2b2b" text-anchor="middle">nothing passed on this run</text>
+
+  <rect x="640" y="700" width="196" height="64" rx="4" fill="#fdf3e3" stroke="#7a4b00" stroke-dasharray="5 3"/>
+  <text x="738" y="720" font-size="11.5" text-anchor="middle" font-weight="bold">incomplete   955</text>
+  <text x="738" y="737" font-size="10.5" fill="#555" text-anchor="middle">L2 / L3 gather what is missing</text>
+  <text x="738" y="753" font-size="10.5" fill="#555" text-anchor="middle">inference is never terminal</text>
+
+  <rect x="852" y="700" width="196" height="64" rx="4" fill="#fbecec" stroke="#8a2b2b" stroke-width="2"/>
+  <text x="950" y="720" font-size="11.5" text-anchor="middle" font-weight="bold">fail   8</text>
+  <text x="950" y="737" font-size="10.5" fill="#555" text-anchor="middle">to under_investigation</text>
+  <text x="950" y="753" font-size="10.5" fill="#555" text-anchor="middle">keeping or dropping it is a person's</text>
+
+  <!-- column C: residual / unassessed -->
+  <rect x="1000" y="332" width="240" height="60" rx="4" fill="#f5f5f5" stroke="#666"/>
+  <text x="1120" y="353" font-size="12" text-anchor="middle">residual / Unpatched</text>
+  <text x="1120" y="371" font-size="11" text-anchor="middle" fill="#333">551</text>
+  <text x="1120" y="386" font-size="10.5" fill="#555" text-anchor="middle">nobody has said anything</text>
+
+  <rect x="1000" y="404" width="240" height="60" rx="4" fill="#f5f5f5" stroke="#666"/>
+  <text x="1120" y="425" font-size="12" text-anchor="middle">unassessed</text>
+  <text x="1120" y="443" font-size="11" text-anchor="middle" fill="#333">0</text>
+  <text x="1120" y="458" font-size="10.5" fill="#555" text-anchor="middle">a component nobody looked at</text>
+
+  <rect x="1264" y="332" width="126" height="132" rx="4" fill="#e9f4ec" stroke="#2d5f3e" stroke-width="2"/>
+  <text x="1327" y="386" font-size="11.5" text-anchor="middle">work queue</text>
+  <text x="1327" y="404" font-size="11.5" text-anchor="middle">(a person)</text>
+  <text x="1327" y="424" font-size="10.5" fill="#555" text-anchor="middle">a list of things</text>
+  <text x="1327" y="438" font-size="10.5" fill="#555" text-anchor="middle">to do, not of</text>
+  <text x="1327" y="452" font-size="10.5" fill="#555" text-anchor="middle">vulnerability claims</text>
+  <g stroke="#2d5f3e" fill="none" marker-end="url(#arrowGreen)">
+    <path d="M1240 362 H1260"/><path d="M1240 434 H1260"/>
+  </g>
+
+  <!-- crosscheck -->
+  <rect x="1000" y="514" width="390" height="150" rx="6" fill="#eaf1f8" stroke="#1f4e79"/>
+  <text x="1195" y="536" font-size="12.5" font-weight="bold" text-anchor="middle">Crosscheck against a second scanner (crosscheck)</text>
+  <g font-size="11" fill="#222">
+    <text x="1016" y="560">Union, not intersection. Silence is not evidence</text>
+    <text x="1016" y="580">both — corroborated / primary_only — kept</text>
+    <text x="1016" y="600">secondary_only — what upstream's matching missed</text>
+  </g>
+  <text x="1016" y="624" font-size="10.5" fill="#8a2b2b">suppressed only where the verdict actually stands</text>
+  <text x="1016" y="640" font-size="10.5" fill="#555">a verdict the gate refused does not silence corroboration</text>
+  <text x="1016" y="656" font-size="10.5" fill="#555">(so the only independent evidence is not thrown away)</text>
+
+  <!-- ================= band 3: proposing not_affected ================= -->
+  <text x="30" y="812" font-size="13" font-weight="bold" fill="#1f4e79">3. Making a not_affected of our own (tools.aaa.gate propose → overlay)</text>
+
+  <rect x="30" y="826" width="330" height="150" rx="6" fill="#eaf1f8" stroke="#1f4e79" stroke-width="2"/>
+  <text x="195" y="848" font-size="12.5" font-weight="bold" text-anchor="middle">All five conditions, or none of it</text>
+  <g font-size="11" fill="#222">
+    <text x="44" y="870">1. the setting was on</text>
+    <text x="44" y="890">2. the list is shaped right</text>
+    <text x="44" y="910">3. there is an affected-file set</text>
+    <text x="44" y="930">4. each of those paths exists upstream</text>
+    <text x="44" y="950">5. none of them was compiled</text>
+  </g>
+  <text x="44" y="968" font-size="10.5" fill="#8a2b2b">Without 4, a bad derivation reads as "not there"</text>
+
+  <path d="M360 900 H396" stroke="#555" fill="none" marker-end="url(#arrow)"/>
+
+  <rect x="396" y="826" width="300" height="150" rx="6" fill="#fdf3e3" stroke="#7a4b00" stroke-dasharray="5 3"/>
+  <text x="546" y="848" font-size="12.5" font-weight="bold" text-anchor="middle">Inference proposes, and stops (skills/)</text>
+  <g font-size="11" fill="#222">
+    <text x="410" y="872">L2 small model: extraction from prose</text>
+    <text x="410" y="892">L3 large model: assembles, proposes</text>
+  </g>
+  <text x="410" y="916" font-size="10.5" fill="#555">given only work a machine can check after</text>
+  <text x="410" y="934" font-size="11" fill="#8a2b2b" font-weight="bold">neither is ever terminal</text>
+  <text x="410" y="952" font-size="10.5" fill="#555">a model's output alone moves no status</text>
+  <text x="410" y="968" font-size="10.5" fill="#555">the output is checked before it is accepted</text>
+
+  <path d="M696 900 H732" stroke="#555" fill="none" marker-end="url(#arrow)"/>
+
+  <rect x="732" y="826" width="300" height="150" rx="6" fill="#eaf1f8" stroke="#1f4e79"/>
+  <text x="882" y="848" font-size="12.5" font-weight="bold" text-anchor="middle">Dropped again at write time</text>
+  <g font-size="11" fill="#222">
+    <text x="746" y="872">a justification from the vocabulary</text>
+    <text x="746" y="892">the evidence that justification requires,</text>
+    <text x="746" y="908">matching policy/evidence-requirements.yaml</text>
+    <text x="746" y="928">a human approval</text>
+  </g>
+  <text x="746" y="950" font-size="10.5" fill="#555">tools.aaa.overlay discards what falls short</text>
+  <text x="746" y="966" font-size="10.5" fill="#555">so the rule holds even if a reviewer is not looking</text>
+
+  <path d="M1032 900 H1068" stroke="#2d5f3e" fill="none" marker-end="url(#arrowGreen)"/>
+
+  <rect x="1068" y="826" width="322" height="150" rx="6" fill="#e9f4ec" stroke="#2d5f3e" stroke-width="2.5"/>
+  <text x="1229" y="848" font-size="12.5" font-weight="bold" text-anchor="middle">A person decides (L4)</text>
+  <text x="1082" y="872" font-size="11" fill="#222">merging the pull request = the approval</text>
+  <text x="1082" y="892" font-size="11" fill="#222">recorded in the corpus with a fingerprint</text>
+  <text x="1082" y="912" font-size="11" fill="#222">a later flip on the same evidence is caught</text>
+  <text x="1082" y="936" font-size="10.5" fill="#555">a correction changes an input, never a verdict</text>
+  <text x="1082" y="952" font-size="10.5" fill="#555">the artefact's hash changes; a generation runs</text>
+  <text x="1082" y="968" font-size="10.5" fill="#555">= it reaches every later record, not just this one</text>
+
+  <!-- asymmetry callout -->
+  <rect x="30" y="686" width="390" height="104" rx="6" fill="#fff8f8" stroke="#8a2b2b" stroke-width="2"/>
+  <text x="44" y="708" font-size="12.5" font-weight="bold" fill="#8a2b2b">The requirement differs by direction</text>
+  <text x="44" y="730" font-size="11.5" fill="#222">toward affected / under_investigation</text>
+  <text x="60" y="748" font-size="11" fill="#555">→ automatic. No evidence, no approval</text>
+  <text x="44" y="766" font-size="11.5" fill="#222">toward not_affected</text>
+  <text x="60" y="784" font-size="11" fill="#555">→ the full evidence set, and a human approval</text>
+
+  <!-- legend -->
+  <line x1="30" y1="1006" x2="1390" y2="1006" stroke="#ddd"/>
+  <text x="30" y="1030" font-size="12" font-weight="bold" fill="#111">legend</text>
+  <g font-size="11.5">
+    <rect x="30" y="1044" width="26" height="18" rx="3" fill="#eaf1f8" stroke="#1f4e79"/>
+    <text x="64" y="1058" fill="#222">deterministic (tools/): same input, same output. No model call, no network</text>
+
+    <rect x="30" y="1072" width="26" height="18" rx="3" fill="#fdf3e3" stroke="#7a4b00" stroke-dasharray="5 3"/>
+    <text x="64" y="1086" fill="#222">inference (skills/): candidates, evidence and proposals. Never terminal</text>
+
+    <rect x="30" y="1100" width="26" height="18" rx="3" fill="#e9f4ec" stroke="#2d5f3e" stroke-width="2"/>
+    <text x="64" y="1114" fill="#222">a person (L4): the only place a status can be decided</text>
+
+    <rect x="30" y="1128" width="26" height="18" rx="3" fill="#fbecec" stroke="#8a2b2b" stroke-width="2"/>
+    <text x="64" y="1142" fill="#222">refusal: stops a verdict its inputs cannot support. Always to under_investigation, never to not_affected</text>
+
+    <rect x="770" y="1044" width="26" height="18" rx="3" fill="#f5f5f5" stroke="#666"/>
+    <text x="804" y="1058" fill="#222">data · state</text>
+
+    <line x1="770" y1="1081" x2="796" y2="1081" stroke="#8a2b2b" stroke-width="2" stroke-dasharray="6 4"/>
+    <text x="804" y="1086" fill="#222">nothing after registration reads a build directory. The same assessment runs weeks later</text>
+
+    <text x="770" y="1114" fill="#555">Figures from one reference build. Never put figures with different denominators side by side (findings §1)</text>
+    <text x="770" y="1142" fill="#555">The invariants behind this picture are in AGENTS.md; the measurements are on the findings page</text>
+  </g>
+</svg>

@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="820" viewBox="0 0 1060 820" font-family="sans-serif">
+  <title>Identifier trust</title>
+  <desc>pkg:yocto and a wildcard CPE reach nothing. The registry stores an identification without a version. Three tiers - identity, weak, lookup - and what each one can conclude.</desc>
+
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#555"/>
+    </marker>
+    <marker id="arrowRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#8a2b2b"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2d5f3e"/>
+    </marker>
+  </defs>
+
+  <rect width="1060" height="820" fill="#ffffff"/>
+
+  <text x="30" y="36" font-size="20" font-weight="bold" fill="#111">Identifier trust</text>
+  <text x="30" y="58" font-size="12.5" fill="#444">Most identifiers the build supplies reach nothing useful, and that is recorded rather than re-derived in the loop.</text>
+  <text x="30" y="76" font-size="12.5" fill="#444">Asking is deliberate and occasional, a person approves the answer, and the answer carries no version.</text>
+
+  <!-- row 1 left: what the build gives -->
+  <rect x="30" y="96" width="490" height="150" rx="6" fill="#fbecec" stroke="#8a2b2b" stroke-width="2"/>
+  <text x="44" y="118" font-size="13" font-weight="bold" fill="#8a2b2b">what the build gives</text>
+  <text x="44" y="140" font-size="11.5" font-weight="bold">pkg:yocto/&lt;recipe&gt;@&lt;version&gt;</text>
+  <text x="44" y="157" font-size="11" fill="#555">A registered purl type with no feed behind it.</text>
+  <text x="44" y="172" font-size="11" fill="#555">Nothing indexes it, so no finding can arrive.</text>
+  <text x="44" y="194" font-size="11.5" font-weight="bold">cpe:2.3:*:*:&lt;name&gt;:&lt;version&gt;</text>
+  <text x="44" y="211" font-size="11" fill="#555">Vendor is `*`, `-` or empty: it matches on the name alone.</text>
+  <text x="44" y="226" font-size="11" fill="#555">A wildcard vendor matches by luck.</text>
+  <text x="44" y="240" font-size="11" fill="#8a2b2b">tools/sbom/normalize.py: has_usable_identifier = false</text>
+
+  <path d="M 520 170 H 550" stroke="#8a2b2b" fill="none" marker-end="url(#arrowRed)"/>
+
+  <!-- row 1 right: the registry -->
+  <rect x="554" y="96" width="476" height="150" rx="6" fill="#eaf1f8" stroke="#1f4e79" stroke-width="2"/>
+  <text x="568" y="118" font-size="13" font-weight="bold">the identifier registry</text>
+  <text x="568" y="134" font-size="10.5" fill="#555">skills/data/identifier-registry/*.yaml — tracked, diffable</text>
+  <g font-size="11" fill="#222">
+    <text x="568" y="155">accepted — this component is that upstream product</text>
+    <text x="568" y="172">accepted, use: lookup — another distro's name for the same source</text>
+    <text x="568" y="189">rejected — removed even when the SBOM carries it</text>
+    <text x="568" y="206">unresolved — a record that the question was asked and not answered</text>
+  </g>
+  <text x="568" y="226" font-size="11" font-weight="bold">No version is stored.</text>
+  <text x="568" y="240" font-size="11" fill="#222">tools.aaa.registry apply substitutes the build's version, so one approval is enough.</text>
+
+  <!-- row 2: the assessed index -->
+  <rect x="30" y="262" width="1000" height="76" rx="6" fill="#f5f5f5" stroke="#666"/>
+  <text x="44" y="282" font-size="12.5" font-weight="bold">tools.aaa.registry apply → normalized.index.json (rewritten in place, content_digest recomputed)</text>
+  <g font-size="11" fill="#222">
+    <text x="44" y="302">identifier_registry: which file supplied it   /   has_usable_identifier: recomputed   /   lookup_identifiers: kept apart</text>
+    <text x="44" y="320">A change to the registry changes an input hash, which makes a new generation. This is what "corrections are inputs" looks like.</text>
+  </g>
+  <path d="M 792 246 V 258" stroke="#2d5f3e" fill="none" marker-end="url(#arrowGreen)"/>
+
+  <!-- row 3 left: the queue -->
+  <rect x="30" y="356" width="490" height="188" rx="6" fill="#eaf1f8" stroke="#1f4e79"/>
+  <text x="44" y="376" font-size="12.5" font-weight="bold">tools.aaa.identity_queue — only components nobody has answered for</text>
+  <text x="44" y="392" font-size="10.5" fill="#555">normalized.index.json + registry + assessments.jsonl → identity-queue.json</text>
+  <g font-size="11" fill="#222">
+    <text x="44" y="414">not_shipped — no install purpose. It never reached the image</text>
+    <text x="44" y="431">already_identified — it already has a usable identifier</text>
+    <text x="44" y="448">mapped_in_registry — an approved mapping, reused for this version</text>
+    <text x="44" y="465">asked_and_unresolved — recorded as asked, and not answered</text>
+  </g>
+  <text x="44" y="487" font-size="11" fill="#555">The rest is ordered by residual CVE count, so the first answer clears the most records.</text>
+  <text x="44" y="505" font-size="11" fill="#8a2b2b">Without the fourth, every generation re-asks the unanswered components at full price.</text>
+  <text x="44" y="523" font-size="10.5" fill="#555">Cost scales with the number of components, not with the number of runs.</text>
+  <text x="44" y="538" font-size="10.5" fill="#555">An empty queue is the steady state and exits 0 having done nothing.</text>
+
+  <!-- row 3 right: inference and approval -->
+  <rect x="554" y="356" width="476" height="188" rx="6" fill="#fdf3e3" stroke="#7a4b00" stroke-dasharray="5 3"/>
+  <text x="568" y="376" font-size="12.5" font-weight="bold">scripts/resolve-identities.sh — run on purpose, not every time</text>
+  <g font-size="11" fill="#222">
+    <text x="568" y="398">identity-queue.json → identity-subjects.json (the top N)</text>
+    <text x="568" y="415">run-skill.sh identity-resolution → skill-output.*.json</text>
+    <text x="568" y="432">tools.aaa.identity_proposals → identity-proposals.json</text>
+  </g>
+  <text x="568" y="452" font-size="10.5" fill="#555">Candidates for components nobody asked about are dropped, as are invented evidence ids.</text>
+  <rect x="568" y="462" width="448" height="70" rx="4" fill="#e9f4ec" stroke="#2d5f3e" stroke-width="2"/>
+  <text x="580" y="482" font-size="12" font-weight="bold">This is a proposal, not a registry entry.</text>
+  <text x="580" y="500" font-size="11" fill="#222">scripts/update-registry.sh writes it as an approval. "No answer" is writable too.</text>
+  <text x="580" y="518" font-size="10.5" fill="#555">An identifier that reaches the assessed index is a claim about the product.</text>
+
+  <!-- three tiers -->
+  <text x="30" y="580" font-size="14" font-weight="bold" fill="#1f4e79">three tiers (tools/sbom/crosscheck.py)</text>
+  <text x="30" y="598" font-size="11.5" fill="#555">Derived from the scanner's own account of the match, and one scan file mixes all three.</text>
+  <text x="30" y="614" font-size="11.5" fill="#555">The tier is not a score. It says what the match was made on.</text>
+
+  <rect x="30" y="626" width="326" height="146" rx="6" fill="#e9f4ec" stroke="#2d5f3e" stroke-width="2"/>
+  <text x="44" y="648" font-size="13" font-weight="bold">identity</text>
+  <text x="44" y="666" font-size="11.5" fill="#222">A CPE with a real vendor, or a purl</text>
+  <text x="44" y="681" font-size="11.5" fill="#222">asserted on purpose.</text>
+  <text x="44" y="704" font-size="11.5" font-weight="bold">what it can conclude</text>
+  <text x="44" y="721" font-size="11" fill="#222">It can speak about this build. Five gate</text>
+  <text x="44" y="736" font-size="11" fill="#222">conditions met, and not_affected is proposable.</text>
+  <text x="44" y="758" font-size="10.5" fill="#555">What an evidence-backed identifier buys.</text>
+
+  <rect x="366" y="626" width="326" height="146" rx="6" fill="#fdf3e3" stroke="#7a4b00" stroke-dasharray="5 3"/>
+  <text x="380" y="648" font-size="13" font-weight="bold">weak</text>
+  <text x="380" y="666" font-size="11.5" fill="#222">The name matched, nothing else. A CPE</text>
+  <text x="380" y="681" font-size="11.5" fill="#222">with vendor `*`, or an ecosystem guessed by name.</text>
+  <text x="380" y="704" font-size="11.5" font-weight="bold">what it can conclude</text>
+  <text x="380" y="721" font-size="11" fill="#222">Collisions live here. cpe:2.3:*:*:sqlite3</text>
+  <text x="380" y="736" font-size="11" fill="#222">also reaches the Node.js package of that name.</text>
+  <text x="380" y="758" font-size="10.5" fill="#555">Unknown provenance is treated as weak.</text>
+
+  <rect x="702" y="626" width="328" height="146" rx="6" fill="#fbecec" stroke="#8a2b2b" stroke-width="2"/>
+  <text x="716" y="648" font-size="13" font-weight="bold" fill="#8a2b2b">lookup</text>
+  <text x="716" y="666" font-size="11.5" fill="#222">An answer obtained by claiming the component</text>
+  <text x="716" y="681" font-size="11.5" fill="#222">is another distro's package. The distro decides.</text>
+  <text x="716" y="704" font-size="11.5" font-weight="bold">what it can conclude</text>
+  <text x="716" y="721" font-size="11" fill="#222">Only that a question exists. It can raise</text>
+  <text x="716" y="736" font-size="11" fill="#8a2b2b">the record to under_investigation, no more.</text>
+  <text x="716" y="758" font-size="10.5" fill="#555">Never enough to settle anything here.</text>
+
+  <rect x="30" y="784" width="1000" height="30" rx="5" fill="#fff8f8" stroke="#8a2b2b"/>
+  <text x="44" y="804" font-size="11.5" fill="#222">tools.aaa.gate propose: a record whose only path was lookup is raised to under_investigation. The tier follows it into the pull request body.</text>
+</svg>

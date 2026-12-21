@@ -1,0 +1,4750 @@
+
+<!doctype html>
+<html lang="ja" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Yocto の sbom-cve-check が出した判定を検証し、足りない入力を供給し、判定を再導出できるように記録する。その設計と測定値">
+      
+      
+      
+      
+      
+        <link rel="prev" href="../dataflow/">
+      
+      
+        <link rel="next" href="../vocabulary/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="zensical-0.0.70">
+    
+    
+      
+        <title>データの流れ（ループ） - assessment-automation-demo</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../../../assets/stylesheets/modern/main.e442bf79.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/modern/palette.b60ce83d.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+    <script>__md_scope=new URL("../../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        コンテンツにスキップ
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="ヘッダー">
+    <a href="../../.." title="assessment-automation-demo" class="md-header__button md-logo" aria-label="assessment-automation-demo" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-book-open" viewBox="0 0 24 24"><path d="M12 5v16M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer" aria-label="ナビゲーション">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            assessment-automation-demo
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              データの流れ（ループ）
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="ダークモードに切り替え"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="ダークモードに切り替え" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="ライトモードに切り替え"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="ライトモードに切り替え" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search" aria-label="検索">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="検索">
+  <button type="button" class="md-search__button">
+    検索
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+    </div>
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="ナビゲーション" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="assessment-automation-demo" class="md-nav__button md-logo" aria-label="assessment-automation-demo" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-book-open" viewBox="0 0 24 24"><path d="M12 5v16M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg>
+
+    </a>
+    assessment-automation-demo
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  assessment-automation-demo
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  日本語
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_2">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  日本語
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  概要
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_2" id="__nav_2_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  設計
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_2_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_2_2">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  設計
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../design/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  設計の全体
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../design/gate/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  完全性ゲート
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../design/identity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  識別子と同一性
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../design/skills/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  判定の境界
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../design/loop/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  訂正のループ
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_3" id="__nav_2_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  パイプライン
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_2_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  パイプライン
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../pipeline/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  工程の一覧
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../pipeline/split/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  登録を境とする分割
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_4" id="__nav_2_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  正規化 SBOM
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_4_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_2_4">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  正規化 SBOM
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sbom/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  2つの成果物
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sbom/minimum-elements/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  CISA 2026 Minimum Elements
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sbom/validation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  3層の検証
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_5" id="__nav_2_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  測定結果
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_5_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_2_5">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  測定結果
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../findings/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  基盤と分母
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../findings/primary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  一次評価が残したもの
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../findings/generation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  1世代の結果
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../findings/corrections/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  訂正のループの4世代
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../findings/scope/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  製品の範囲
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../findings/gate/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  ゲートが拒否した件数
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../findings/compiled-sources/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  compiled sources の設定
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../findings/evidence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  証拠の出所
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../findings/identifiers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  識別子の到達
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../findings/recall/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  出荷の後の再照合
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../findings/upstream/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  upstream へ報告すべき欠陥
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../findings/open/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  まだ計測していないこと
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_6" id="__nav_2_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  動作確認
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_6_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_2_6">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  動作確認
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../verify/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  3つの経路
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../verify/offline/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  経路A オフラインで一周する
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../verify/build/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  経路B 実ビルドを評価する
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../verify/github/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  経路C GitHub で承認する
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../verify/repository/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  リポジトリ設定
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_7" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2_7" id="__nav_2_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  リファレンス
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_7_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_2_7">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  リファレンス
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  何がどこにあるか
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../files/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  tools と skills
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../scripts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  scripts とワークフロー
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../webapp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  レビューのアプリケーション
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dataflow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  データの流れ（抽出から登録まで）
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  データの流れ（ループ）
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="././" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  データの流れ（ループ）
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="目次">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目次
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#advisory-snapshot" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        アドバイザリのスナップショット
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="アドバイザリのスナップショット">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#derive-advisoriespy" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>derive-advisories.py</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fetch-advisory-datash" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>fetch-advisory-data.sh</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#scan-imagesh" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>scan-image.sh</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#scan-lookupsh" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>scan-lookup.sh</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#prefetch-patchespy" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>prefetch-patches.py</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#snapshotjson" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>snapshot.json</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#assess" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        評価
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="評価">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#fetch-pinned-inputssh" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>fetch-pinned-inputs.sh</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#toolsaaaregistry-apply" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>tools.aaa.registry apply</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        アドバイザリの入力の複製
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#toolssbomseverity" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>tools.sbom.severity</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#toolsaaafreeze" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>tools.aaa.freeze</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#toolsyoctopartition" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>tools.yocto.partition</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#toolsaaaidentity_queue" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>tools.aaa.identity_queue</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#toolsaaagate-verify" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>tools.aaa.gate verify</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#toolssbomcrosscheck-export" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>tools.sbom.crosscheck export</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#toolssbomcrosscheck-merge" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>tools.sbom.crosscheck merge</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#toolsaaareconcile-interpret" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>tools.aaa.reconcile interpret</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#toolssbomaffected_files" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>tools.sbom.affected_files</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#run-skillsh-advisory-prose-extraction" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>run-skill.sh advisory-prose-extraction</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#toolssbomaffected_merge" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>tools.sbom.affected_merge</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#propose" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        提案
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="提案">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#toolsaaagate-propose" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>tools.aaa.gate propose</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#toolsaaahuman_findings" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>tools.aaa.human_findings</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#toolsaaaroute" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>tools.aaa.route</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#toolsaaascore" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>tools.aaa.score</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#toolsaaaoverlay" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>tools.aaa.overlay</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#toolsaaareport" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>tools.aaa.report</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#toolsaaafinalize" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>tools.aaa.finalize</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#review" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        レビュー
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="レビュー">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#skill-regressionsh" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>skill-regression.sh</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#toolsaaapr_body" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>tools.aaa.pr_body</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#open-prsh" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>open-pr.sh</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#toolsaaaregister_vex" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>tools.aaa.register_vex</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#broker" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        ループが搬送しないファイルの読み取り
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vocabulary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  語彙
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../status/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  実装の状況
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  English
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  English
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Overview
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_2" id="__nav_3_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Design
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_2_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3_2">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Design
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../en/design/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  The design
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../en/design/gate/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  The completeness gate
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../en/design/identity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Identifiers and identity
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../en/design/skills/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  The judgement boundary
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../en/design/loop/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  The correction loop
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_3" id="__nav_3_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Pipeline
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Pipeline
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../en/pipeline/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  The stages
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../en/pipeline/split/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Splitting at registration
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_4" id="__nav_3_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Normalised SBOM
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_4_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3_4">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Normalised SBOM
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../en/sbom/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Two artefacts
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../en/sbom/minimum-elements/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  CISA 2026 Minimum Elements
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../en/sbom/validation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Three layers of validation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_5" id="__nav_3_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Findings
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_5_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3_5">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Findings
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../en/findings/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Bases and denominators
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../en/findings/primary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  What the primary assessment left
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../en/findings/generation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  One generation end to end
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../en/findings/corrections/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Four generations of the correction loop
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../en/findings/scope/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Product scope
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../en/findings/gate/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  What the gate refused
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../en/findings/compiled-sources/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  The compiled-sources setting
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../en/findings/evidence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Where the evidence came from
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../en/findings/identifiers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  How far identifiers reach
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../en/findings/recall/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Recall after shipping
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../en/findings/upstream/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Defects to report upstream
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../en/findings/open/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Not yet measured
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_6" id="__nav_3_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Verifying it
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_6_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3_6">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Verifying it
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../en/verify/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Three paths
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../en/verify/offline/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Path A: run the loop offline
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../en/verify/build/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Path B: assess a real build
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../en/verify/github/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Path C: approve on GitHub
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../en/verify/repository/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Repository settings
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_7" id="__nav_3_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Reference
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_7_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3_7">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Reference
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../en/reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Where things are
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../en/reference/files/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  tools and skills
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../en/reference/scripts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  scripts and workflows
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../en/reference/webapp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  The review application
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../en/reference/dataflow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Data flow (extraction to registration)
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../en/reference/dataflow-loop/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Data flow (the loop)
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../en/reference/vocabulary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Vocabulary
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../en/status/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Implementation status
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="目次">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目次
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#advisory-snapshot" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        アドバイザリのスナップショット
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="アドバイザリのスナップショット">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#derive-advisoriespy" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>derive-advisories.py</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fetch-advisory-datash" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>fetch-advisory-data.sh</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#scan-imagesh" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>scan-image.sh</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#scan-lookupsh" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>scan-lookup.sh</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#prefetch-patchespy" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>prefetch-patches.py</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#snapshotjson" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>snapshot.json</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#assess" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        評価
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="評価">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#fetch-pinned-inputssh" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>fetch-pinned-inputs.sh</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#toolsaaaregistry-apply" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>tools.aaa.registry apply</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        アドバイザリの入力の複製
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#toolssbomseverity" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>tools.sbom.severity</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#toolsaaafreeze" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>tools.aaa.freeze</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#toolsyoctopartition" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>tools.yocto.partition</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#toolsaaaidentity_queue" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>tools.aaa.identity_queue</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#toolsaaagate-verify" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>tools.aaa.gate verify</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#toolssbomcrosscheck-export" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>tools.sbom.crosscheck export</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#toolssbomcrosscheck-merge" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>tools.sbom.crosscheck merge</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#toolsaaareconcile-interpret" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>tools.aaa.reconcile interpret</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#toolssbomaffected_files" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>tools.sbom.affected_files</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#run-skillsh-advisory-prose-extraction" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>run-skill.sh advisory-prose-extraction</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#toolssbomaffected_merge" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>tools.sbom.affected_merge</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#propose" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        提案
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="提案">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#toolsaaagate-propose" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>tools.aaa.gate propose</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#toolsaaahuman_findings" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>tools.aaa.human_findings</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#toolsaaaroute" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>tools.aaa.route</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#toolsaaascore" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>tools.aaa.score</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#toolsaaaoverlay" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>tools.aaa.overlay</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#toolsaaareport" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>tools.aaa.report</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#toolsaaafinalize" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>tools.aaa.finalize</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#review" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        レビュー
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="レビュー">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#skill-regressionsh" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>skill-regression.sh</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#toolsaaapr_body" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>tools.aaa.pr_body</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#open-prsh" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>open-pr.sh</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#toolsaaaregister_vex" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>tools.aaa.register_vex</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#broker" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        ループが搬送しないファイルの読み取り
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+
+<h1 id="_1">データの流れ（ループ）<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h1>
+<p><em>English version: <a href="../../../en/reference/dataflow-loop/">English</a></em></p>
+<p>このページは、アドバイザリのスナップショットからレビューまでの各工程が何を読み何を出すかを工程ごとに列挙した一覧である。抽出から登録までは<a href="../dataflow/">データの流れ（抽出から登録まで）</a>にある。備考欄の2つの言葉と digest の一覧も、同じページにある。</p>
+<h2 id="advisory-snapshot">アドバイザリのスナップショット<a class="headerlink" href="#advisory-snapshot" title="Permanent link">&para;</a></h2>
+<p>このスナップショットを作る工程を実行するのは <code>scripts/build-advisory-snapshot.sh &lt;build-id&gt; [&lt;databases-dir&gt;] [&lt;epss-date&gt;]</code> である。出力先は <code>registry/advisory/&lt;epss-date&gt;/&lt;build-id&gt;/</code> であるため、既に存在する場所へは出力しない。</p>
+<p>スナップショットは日付を持つため、以後は変更しない。動き続ける側の入力が advisory データであるためである。したがって、各ビルドに対して複数のスナップショットが存在し、ビルドとスナップショットの組み合わせ1つが1世代になる。</p>
+<p>パスへビルドの id が入るのは、スナップショットが1つのビルドのものであるためである。そのビルドのスキャナの出力と導出済みの CVE の集合を持っているため、他のビルドが借用できない。<code>scripts/assess-run.sh</code> は <code>derived_for_build</code> を読んで、他のビルド向けのスナップショットを拒否する。</p>
+<h3 id="derive-advisoriespy"><code>derive-advisories.py</code><a class="headerlink" href="#derive-advisoriespy" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>読み取り</th>
+<th>出力</th>
+<th>備考</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>registry/builds/&lt;id&gt;/extraction.json</code>、唯一の <code>.sbom-cve-check.yocto.json</code>、唯一の <code>.rootfs.vex.json</code>、<code>normalized.index.json</code>、<code>&lt;databases&gt;/nvd-fkie</code>、<code>&lt;databases&gt;/cvelist/cves</code></td>
+<td><code>&lt;snapshot&gt;/cves.txt</code></td>
+<td>一次判定が検討した CVE を行の単位で出力する。重大度が順位を付ける母集団になる</td>
+</tr>
+<tr>
+<td></td>
+<td><code>&lt;snapshot&gt;/unpatched.json</code></td>
+<td><code>[[component, cve]]</code>。residual の集合</td>
+</tr>
+<tr>
+<td></td>
+<td><code>&lt;snapshot&gt;/verifiable.json</code></td>
+<td><code>[[component, cve]]</code>。upstream が compiled sources の比較から <code>not_affected</code> を導出したレコード。<code>gate verify</code> が比較の対象とする</td>
+</tr>
+<tr>
+<td></td>
+<td><code>&lt;snapshot&gt;/derivable.json</code></td>
+<td><code>[[component, cve]]</code>。<code>unpatched.json</code> と <code>verifiable.json</code> の和集合。影響ファイルを導出し得る CVE を求める2つの消費側、すなわち patch corpus と <code>tools/sbom/affected_files.py</code> のための1つの一覧である</td>
+</tr>
+<tr>
+<td></td>
+<td><code>&lt;snapshot&gt;/advisories.json</code></td>
+<td><code>{cve: {base, vector, metric, source}}</code>。CVSS は nvd-fkie から取る。CVE List の記録には metrics が空のものが多い</td>
+</tr>
+<tr>
+<td></td>
+<td><code>&lt;snapshot&gt;/cve-records/&lt;CVE&gt;.json</code></td>
+<td>residual の CVE ごとの CVE List V5 のレコードを、id で平坦に配置する</td>
+</tr>
+</tbody>
+</table>
+<p>データベースは <code>extraction.json</code> が記録した revision の git チェックアウトであるため、この工程はネットワークを使わずに、一次判定が読んだものと同じものを読む。</p>
+<p>residual の集合の定義を書き直さず <code>tools.yocto.partition</code> を呼ぶ。「residual」の定義がリポジトリへ1つしか存在しない状態を保つためである。</p>
+<p><code>verifiable.json</code> が無いと <code>gate verify</code> は比較の対象を持たず、該当するレコードはすべて <code>under_investigation</code> になる。これは安全ではあるが、誰も求めていない人のレビューを生む。信用の上に成立している件数は、<a href="../../findings/gate/#verify-direction-trust">方向ごとの条件と信用</a>にある。</p>
+<p><code>cve-records/</code> は <code>snapshot.json</code> の <code>contents</code> へ名前が載るだけであるため、それ自体の digest を持たない。</p>
+<h3 id="fetch-advisory-datash"><code>fetch-advisory-data.sh</code><a class="headerlink" href="#fetch-advisory-datash" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>読み取り</th>
+<th>出力</th>
+<th>備考</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>epss.empiricalsecurity.com/epss_scores-&lt;date&gt;.csv.gz</code>、CISA の KEV フィード</td>
+<td><code>&lt;snapshot&gt;/epss.csv</code></td>
+<td>取得の途中で展開する。<code>severity.py</code> は拡張子でリーダを選ぶ</td>
+</tr>
+<tr>
+<td></td>
+<td><code>&lt;snapshot&gt;/kev.json</code></td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td>標準出力の <code>KEY=VALUE</code></td>
+<td>URL、EPSS 自身が記載しているモデルの日付、行数と件数、両方の sha256。呼ぶ側がこれを <code>snapshot.json</code> へ記録する</td>
+</tr>
+</tbody>
+</table>
+<p>ネットワークへ接続するのは <code>scripts/</code> が担当するため、<code>tools/</code> はネットワークへ接触しない。取得する日付は、既定で UTC の前日を使う。当日のファイルは日中に公開されるため、早く照会した場合に返るのは 404 である。その時点で古いスコアが返ることはない。</p>
+<p>EPSS と KEV で保証の水準は異なり、FIRST は日付付きのファイルを持つ。一方、CISA はカタログの一部を公開するため、当方の複製がログそのものになる。</p>
+<h3 id="scan-imagesh"><code>scan-image.sh</code><a class="headerlink" href="#scan-imagesh" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>読み取り</th>
+<th>出力</th>
+<th>備考</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>registry/builds/&lt;id&gt;/normalized.index.json</code>、<code>skills/data/identifier-registry/</code>、<code>grype</code> とそのデータベース</td>
+<td><code>&lt;snapshot&gt;/scan.gen1.json</code></td>
+<td>Grype の JSON。<code>descriptor.configuration</code> を削除して、データベースのキャッシュのパスを <code>&lt;cache&gt;/…</code> へ置き換える。スナップショットはコミットされ、そのパスは <code>$HOME</code> の下にある</td>
+</tr>
+</tbody>
+</table>
+<p>先に識別子レジストリを一時ファイルへ適用したうえで、<code>tools.sbom.crosscheck export --format spdx2</code> が一時的な SPDX 2.3 の文書を生成する。どちらの一時ファイルも、生成した工程の終了時に残さない。</p>
+<p>export は component ごとに package を1つ生成して、その component が持つ識別子をすべてそこへ記載する。結果は <code>aaa:component</code> プロパティによって component 単位へ集約される。データベースは提供元が再公開するたびに更新されるため、固定するのは出力だけに限る。</p>
+<h3 id="scan-lookupsh"><code>scan-lookup.sh</code><a class="headerlink" href="#scan-lookupsh" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>読み取り</th>
+<th>出力</th>
+<th>備考</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>registry/builds/&lt;id&gt;/normalized.index.json</code>、識別子レジストリ、<code>grype --distro &lt;distro&gt;</code></td>
+<td><code>&lt;snapshot&gt;/scan.lookup.json</code></td>
+<td>省略できる。終了状態 3 は、承認済みの <code>use: lookup</code> 識別子を持つ component が存在しないことを意味し、呼ぶ側は空の結果を残さずファイルを削除する</td>
+</tr>
+</tbody>
+</table>
+<p>対象とするのは、承認済みの lookup 識別子を持つ component だけである。出力へ記録する印は、この経路であることを示す <code>aaa.role = "lookup"</code> と、名乗った distro の <code>aaa.distro_claimed</code> である。その distro が結果を決めるため、これを非表示とするとどのトラッカーが答えたのかが見えなくなる。名乗る distro を指定する <code>AAA_LOOKUP_DISTRO</code> は、既定で <code>debian:12</code> を使う。</p>
+<h3 id="prefetch-patchespy"><code>prefetch-patches.py</code><a class="headerlink" href="#prefetch-patchespy" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>読み取り</th>
+<th>出力</th>
+<th>備考</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>&lt;snapshot&gt;/derivable.json</code>、<code>&lt;snapshot&gt;/cve-records/</code>、<code>github.com/&lt;o&gt;/&lt;r&gt;/commit/&lt;sha&gt;.patch</code></td>
+<td><code>&lt;snapshot&gt;/patch-corpus/&lt;url の sha256&gt;.patch</code></td>
+<td>取得できた参照ごとに1ファイル。名前は URL の digest を切り詰めたものである</td>
+</tr>
+<tr>
+<td></td>
+<td><code>&lt;snapshot&gt;/patch-corpus/index.json</code></td>
+<td><code>references</code>、<code>stored</code>、<code>fetch_status</code>、および自身の <code>content_digest</code></td>
+</tr>
+</tbody>
+</table>
+<p>対象とするのは <code>patch</code> タグの付いた参照だけである。ハンドラは GitHub のコミットの URL にしか存在しないため、それ以外はハンドラの存在しない参照として報告される。この報告が要求しているのはハンドラの追加であり、モデルを足しても解決しない。corpus がほとんど空になることは正当に生じ得る。</p>
+<p>基準ビルドのスナップショットでは、この2つの成果物のカバレッジが次のようになった。<code>cve-records/</code> は <code>derivable.json</code> が挙げる 1,512 件の異なる CVE のすべてについてレコードを持つ。<code>patch-corpus/</code> の <code>index.json</code> は、34 件の CVE にまたがる 122 件の異なる URL のうち 100 件を <code>stored</code> として記録し、残りを <code>fetch_status</code> の <code>http_404</code> 2 件と <code>not_a_github_commit_url</code> 20 件として記録する。判定の側の読み方は<a href="../../findings/gate/#verify-direction-trust">ゲートが拒否した件数</a>にある。</p>
+<h3 id="snapshotjson"><code>snapshot.json</code><a class="headerlink" href="#snapshotjson" title="Permanent link">&para;</a></h3>
+<p>この <code>snapshot.json</code> は、最後に <code>build-advisory-snapshot.sh</code> の内部のヒアドキュメントが出力する。</p>
+<table>
+<thead>
+<tr>
+<th>読み取り</th>
+<th>出力</th>
+<th>備考</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>上の各工程が出力した <code>KEY=VALUE</code>、スナップショットの直下のファイルとディレクトリ</td>
+<td><code>&lt;snapshot&gt;/snapshot.json</code></td>
+<td><code>contents</code>（ファイルとディレクトリ）、<code>digests</code>（ファイルのみ）、出所ごとの保証の水準を持つ <code>sources</code>、<code>queue</code> の件数、<code>synthetic: false</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>synthetic</code> はシナリオの fixture では <code>true</code> になり、<code>assess.yml</code> がそれで絞り込む。実在のビルドを合成した EPSS と合成したスキャンで評価すると、測定として見えて測定ではない manifest が出るためである。値の定義は<a href="../vocabulary/#vocab-advisory-snapshot">advisory スナップショット</a>にある。</p>
+<h2 id="assess">評価<a class="headerlink" href="#assess" title="Permanent link">&para;</a></h2>
+<p>この評価を実行するコマンドは <code>scripts/assess-run.sh &lt;build-id&gt; &lt;generation&gt; &lt;trigger&gt; &lt;run-dir&gt; &lt;advisory-dir&gt; [&lt;previous-overlay&gt;]</code> である。ローカルのシナリオの実行と workflow は、同じこのスクリプトを呼ぶ。このスクリプトが読む対象はレジストリに限る。<code>AAA_SKILL_RUNNER</code> と <code>AAA_MODEL</code> は必須であり、stub の runner は run を完全にオフラインで保持して、出力を synthetic として記録する。</p>
+<h3 id="fetch-pinned-inputssh"><code>fetch-pinned-inputs.sh</code><a class="headerlink" href="#fetch-pinned-inputssh" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>読み取り</th>
+<th>出力</th>
+<th>備考</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>registry/builds/&lt;id&gt;/</code> の <code>registration.json</code>、<code>extraction.json</code>、<code>artefacts.json</code>、<code>normalized.index.json</code>、<code>normalized.spdx.json</code>、<code>compiled-index.json</code>、<code>patched-cves.json</code>、<code>evidence-bundle/</code></td>
+<td><code>$RUN/</code> 以下の同じ名前</td>
+<td>この一覧は、<code>tools.aaa.register.digest_for</code> が包含する範囲と、抽出が搬送すると記録した成果物にちょうど一致する。digest が包含していてこの一覧から漏れた名前は、向こう側の検証で失敗する</td>
+</tr>
+<tr>
+<td><code>extraction.json</code> の <code>artefacts</code> の表</td>
+<td><code>$RUN/&lt;元の名前&gt;</code> と役割名の別名</td>
+<td><code>.rootfs.sbom-cve-check.yocto.json</code> は <code>cve-yocto.json</code>、<code>.rootfs.vex.json</code> は <code>recipe.vex.json</code>、<code>.rootfs.spdx.json</code> は <code>image.spdx.json</code> になる</td>
+</tr>
+<tr>
+<td></td>
+<td>標準出力の <code>verified registration sha256:…</code></td>
+<td><code>registration_digest</code> は <code>tools.aaa.register.digest_for</code> を import して再計算する。手順の書き直しはしない</td>
+</tr>
+</tbody>
+</table>
+<p>複製するのは <code>travels: true</code> の成果物だけであるため、実在の登録では <code>image.spdx.json</code> は出現しない。image SBOM は digest だけで登録するため、digest だけで記録された大きい成果物はこの工程では取得しない。どこへ置くかはデプロイ側の選択であり、<code>artefacts.json</code> が成果物ごとの場所を記録する。</p>
+<p>役割名の別名を用意しているのは、レジストリが upstream のファイル名を保持するためである。報告がその名前を引用するのに対し、ループは役割名で参照する。</p>
+<p>存在しないものは標準エラーへ報告して停止するため、この工程は安全側の動作になる。必要なツールはそれぞれパスを受け取り、digest が一致しない文書は拒否する。</p>
+<h3 id="toolsaaaregistry-apply"><code>tools.aaa.registry apply</code><a class="headerlink" href="#toolsaaaregistry-apply" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>読み取り</th>
+<th>出力</th>
+<th>備考</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>$RUN/normalized.index.json</code>、<code>skills/data/identifier-registry/*.yaml</code></td>
+<td><code>$RUN/normalized.index.json</code></td>
+<td>その場で置き換える。<code>has_usable_identifier</code> を再計算し、<code>lookup_identifiers</code> は分離して置く。<code>identifier_registry</code> へどのファイルが何を与えたかを記録し、そのうえで <code>content_digest</code> を再計算する</td>
+</tr>
+</tbody>
+</table>
+<p>run にある index の複製は、登録された複製から意図して異なる。digest の検証は1つ前の工程であるため、この適用が実行される前に完了している。</p>
+<p><code>rejected</code> と記録された識別子も、ここで有効に機能する。訂正は入力であるため、レビュアが誤りと記述した識別子は、SBOM が持っていても除外する。</p>
+<h3 id="_2">アドバイザリの入力の複製<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>読み取り</th>
+<th>出力</th>
+<th>備考</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>&lt;advisory&gt;/scan.gen&lt;N&gt;.json</code>。存在しない場合は <code>scan.gen*.json</code> のうちバージョンの順で上位のもの</td>
+<td><code>$RUN/scan.json</code></td>
+<td>アドバイザリは世代ごとに新規のファイルを際限なく増やさない</td>
+</tr>
+<tr>
+<td><code>&lt;advisory&gt;/patch-corpus/</code></td>
+<td><code>$RUN/patch-corpus/</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>&lt;advisory&gt;/scan.lookup.json</code></td>
+<td><code>$RUN/scan.lookup.json</code></td>
+<td>省略できる。存在しないことが空の結果として見えてはならないため、以降の段はすべて条件付きで受け取る</td>
+</tr>
+</tbody>
+</table>
+<h3 id="toolssbomseverity"><code>tools.sbom.severity</code><a class="headerlink" href="#toolssbomseverity" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>読み取り</th>
+<th>出力</th>
+<th>備考</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>&lt;advisory&gt;/cves.txt</code>、<code>&lt;advisory&gt;/epss.csv</code>、<code>&lt;advisory&gt;/kev.json</code>、<code>&lt;advisory&gt;/advisories.json</code></td>
+<td><code>$RUN/severity.json</code></td>
+<td><code>entries</code>、出所ごとの保証の水準を持つ <code>sources</code>、<code>coverage</code>、<code>content_digest</code></td>
+</tr>
+</tbody>
+</table>
+<p>EPSS へ記載されていない CVE は unknown として記録したうえで、そのログへ <code>priority_incomplete</code> を設定する。0 点とすると、データベースへの追加の後の CVE がキューの最下位へ並ぶためである。</p>
+<p>KEV はこの扱いの例外であり、記載されていないことは既知の悪用が存在しないことを意味する。これらの信号は人間のキューの順位付けに限って作用するため、ゲートへは到達しない。</p>
+<h3 id="toolsaaafreeze"><code>tools.aaa.freeze</code><a class="headerlink" href="#toolsaaafreeze" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>読み取り</th>
+<th>出力</th>
+<th>備考</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>$RUN/cve-yocto.json</code>、<code>$RUN/compiled-index.json</code>、<code>$RUN/normalized.index.json</code>、<code>$RUN/evidence-bundle/index.json</code>、<code>$RUN/patched-cves.json</code>、<code>$RUN/scan.json</code>、<code>$RUN/scan.lookup.json</code>、<code>$RUN/severity.json</code>、<code>policy/*.yaml</code>、<code>corpus/findings/*.yaml</code>、<code>$RUN/extraction.json</code>（CVE List の revision のため）、<code>skills/**</code>（呼ぶ側が digest を計算する）、直前の overlay の <code>content_digest</code></td>
+<td><code>$RUN/manifest.json</code></td>
+<td>入力ごとに1項目。各項目が保証の水準を持つ。値は<a href="../vocabulary/#vocab-guarantee">guarantee</a>にある</td>
+</tr>
+</tbody>
+</table>
+<p>実在の run では <code>--assessment-sbom</code> へ <code>cve-yocto.json</code> が渡る。ギガバイトの評価 SBOM は搬送されないため、<code>assessment_sbom</code> という名前で manifest が固定するのは cve-check の軽量な出力になる。</p>
+<p>CVE List の revision は、<code>extraction.json</code> の <code>vulnerability_databases</code> から <code>cvelist</code> を含む鍵を1つ探して取る。実在のビルドでは <code>cvelist</code>、fixture では <code>cvelistV5</code> を使う。一致が 0 個または複数個であれば hard failure になり、revision が記録されていない一致も同じ扱いである。</p>
+<p>スキャナの名前とバージョンは <code>scan.json</code> 自身の <code>descriptor</code> から取る。<code>--previous-generation</code> と <code>--previous-sha256</code> は、直前の overlay が渡されたときにだけ付くため、第1世代では渡らない。</p>
+<h3 id="toolsyoctopartition"><code>tools.yocto.partition</code><a class="headerlink" href="#toolsyoctopartition" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>読み取り</th>
+<th>出力</th>
+<th>備考</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>$RUN/cve-yocto.json</code>（<code>--cve-yocto</code>）、<code>$RUN/recipe.vex.json</code>、<code>$RUN/normalized.index.json</code>（<code>--normalized-index</code>）</td>
+<td><code>$RUN/assessments.jsonl</code></td>
+<td>(component, CVE) ごとに1レコード。<code>entry_state</code> は <code>asserted</code>、<code>residual</code>、<code>unassessed</code> のいずれかであり、upstream の statement の <code>status</code>、<code>reason_class</code>、<code>derived_by</code> を持つ</td>
+</tr>
+</tbody>
+</table>
+<p><code>--cve-sbom</code> と <code>--image-sbom</code> は、ギガバイトの成果物を受け取る別の入口であり、実在の経路では使わない。どちらも登録とともに搬送されないため、ここでそれを要求すると、実在の run では出荷済みの component の点検が毎回省略される。正規化した index は同じ名前、識別子、purposes を持つ。</p>
+<h3 id="toolsaaaidentity_queue"><code>tools.aaa.identity_queue</code><a class="headerlink" href="#toolsaaaidentity_queue" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>読み取り</th>
+<th>出力</th>
+<th>備考</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>$RUN/normalized.index.json</code>、<code>skills/data/identifier-registry</code>、<code>$RUN/assessments.jsonl</code></td>
+<td><code>$RUN/identity-queue.json</code></td>
+<td>purposes へ <code>install</code> を持つ component だけを対象として、既に識別済みのもの、レジストリへ写像があるもの、照会して回答が出なかったものを除外する。残りを residual の CVE の数の降順に並べる</td>
+</tr>
+</tbody>
+</table>
+<p>キューが空であることも、正常な定常状態の1つである。写像は一度承認すれば、以後のビルドのバージョンで再利用される。除外の理由の値については、<a href="../vocabulary/#vocab-skip-reasons">SKIP_REASONS</a>にある。</p>
+<h3 id="toolsaaagate-verify"><code>tools.aaa.gate verify</code><a class="headerlink" href="#toolsaaagate-verify" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>読み取り</th>
+<th>出力</th>
+<th>備考</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>$RUN/assessments.jsonl</code>、<code>$RUN/compiled-index.json</code>、<code>policy/triage-policy.yaml</code></td>
+<td><code>$RUN/verified.jsonl</code></td>
+<td>入力の全レコードを出力する。対象となったものへ <code>checks[]</code> と <code>gate</code> の判定を追加する</td>
+</tr>
+</tbody>
+</table>
+<p><code>gate verify</code> の対象は、<code>status: Ignored</code>、<code>reason_class: not-applicable-config</code>、<code>derived_by: tool</code> のレコードに限る。recipe へ人間が記載した判定は <code>not_applicable</code> として記録する。人間が記載したものは人間が所有しているためである。</p>
+<p>条件のどれか1つでも <code>fail</code> であれば、upstream の判定を <code>under_investigation</code> へ置き換える。<code>--affected-files</code> はこの方向でも受け取れるが、<code>assess-run.sh</code> はこの時点では渡さない。したがって <code>gate.affected_files_known</code> は <code>unknown</code> になるため、レコードは <code>pass</code> に達せず <code>incomplete</code> として出る。</p>
+<h3 id="toolssbomcrosscheck-export"><code>tools.sbom.crosscheck export</code><a class="headerlink" href="#toolssbomcrosscheck-export" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>読み取り</th>
+<th>出力</th>
+<th>備考</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>$RUN/normalized.index.json</code></td>
+<td><code>$RUN/scan-input.spdx2.json</code></td>
+<td>SPDX 2.3。変換ではなく生成であり、component ごとに package 1件を生成して、その component が持つ識別子をすべてそこへ記載する。purl の無い package へ載った finding は、VEX の文が到達しない finding である。候補ごとに package を分離するとその状態になっていた。2.3 が出現する唯一の場所である</td>
+</tr>
+</tbody>
+</table>
+<p>この SPDX 2.3 の文書は、何をスキャンの入力としたかの証拠として run へ残す。スキャンそれ自体はアドバイザリのスナップショットへ固定済みであるため、この文書が <code>scan.json</code> を生成したわけではない。</p>
+<h3 id="toolssbomcrosscheck-merge"><code>tools.sbom.crosscheck merge</code><a class="headerlink" href="#toolssbomcrosscheck-merge" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>読み取り</th>
+<th>出力</th>
+<th>備考</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>$RUN/normalized.index.json</code>、<code>$RUN/verified.jsonl</code>、<code>$RUN/scan.json</code>、<code>$RUN/scan.lookup.json</code>（省略できる）、<code>$RUN/patched-cves.json</code>（省略できる）</td>
+<td><code>$RUN/gated.jsonl</code></td>
+<td>積ではなく、標識を付けた和集合である。ラベルの値は<a href="../vocabulary/#vocab-crosscheck-labels">crosscheck のラベル</a>にある。各 finding は <code>evidence_confidence</code> を持ち、これはスキャナ自身の照合の記述から導出する</td>
+</tr>
+</tbody>
+</table>
+<p>スキャナの沈黙は証拠にならないため、<code>primary_only</code> のレコードは残す。このビルドがパッチを適用している finding は、<code>patched-cves.json</code> を根拠として提示する。</p>
+<h3 id="toolsaaareconcile-interpret"><code>tools.aaa.reconcile interpret</code><a class="headerlink" href="#toolsaaareconcile-interpret" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>読み取り</th>
+<th>出力</th>
+<th>備考</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>$RUN/scan.json</code></td>
+<td><code>$RUN/scan-interpretation.json</code></td>
+<td>食い違いの機械的な原因を、モデルへ照会する前に決着させる。<code>tools/aaa/pr_body.py</code> が読む</td>
+</tr>
+</tbody>
+</table>
+<h3 id="toolssbomaffected_files"><code>tools.sbom.affected_files</code><a class="headerlink" href="#toolssbomaffected_files" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>読み取り</th>
+<th>出力</th>
+<th>備考</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>&lt;advisory&gt;/derivable.json</code>、<code>&lt;advisory&gt;/cve-records/</code>、<code>$RUN/patch-corpus/</code></td>
+<td><code>$RUN/affected-files.tools.json</code></td>
+<td>固定したパッチの corpus から CVE ごとの影響パスを抽出する。出所と、どのハンドラも到達しなかった分の <code>unresolved_needs</code> を付ける</td>
+</tr>
+</tbody>
+</table>
+<p>この工程がネットワークを使わないのは、取得が <code>prefetch-patches.py</code> で完了しているためである。テストのパスは、その形状によって除外する。修正が複数のブランチへ backport された場合は、ファイルの集合がいずれも同じであるため、1つを選択せずに和集合を取る。</p>
+<h3 id="run-skillsh-advisory-prose-extraction"><code>run-skill.sh advisory-prose-extraction</code><a class="headerlink" href="#run-skillsh-advisory-prose-extraction" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>読み取り</th>
+<th>出力</th>
+<th>備考</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>skills/procedural/advisory-prose-extraction/SKILL.md</code>、<code>$RUN/manifest.json</code></td>
+<td><code>$RUN/skill-context.advisory-prose-extraction.json</code></td>
+<td>context は <code>manifest.json</code> の <code>inputs</code> のうち、<code>run-skill.sh</code> の表が許可した部分だけである。表に無い Skill はエラーであり、run が凍結したもののすべて、という既定値にはならない</td>
+</tr>
+<tr>
+<td>context を runner の標準入力へ渡す</td>
+<td><code>$RUN/skill-output.advisory-prose-extraction.json</code></td>
+<td>受理する前にテストする。全項目に来歴を要求し、来歴は <code>derived:advisory_text</code> で始まらなければならない。構造化された経路は <code>affected_files.py</code> の領分である</td>
+</tr>
+</tbody>
+</table>
+<p><code>AAA_SKILL_RUNNER</code> が無ければ、context を組み立ててから、何が不足しているかを出力して 3 で終了する。<code>AAA_MODEL</code> が無い場合は、context を組み立てずに失敗する。モデルの識別子は凍結された入力であるため、それが無い run は、何が出力したのかを追跡できない。</p>
+<h3 id="toolssbomaffected_merge"><code>tools.sbom.affected_merge</code><a class="headerlink" href="#toolssbomaffected_merge" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>読み取り</th>
+<th>出力</th>
+<th>備考</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>$RUN/affected-files.tools.json</code>、<code>$RUN/skill-output.advisory-prose-extraction.json</code></td>
+<td><code>$RUN/affected-files.json</code></td>
+<td>ツールが導出した集合が優先される。散文だけの項目は追加したうえで <code>strength: weak</code> として記録する。強さが「ファイルは存在する」へ均されず score まで到達するためである</td>
+</tr>
+</tbody>
+</table>
+<h2 id="propose">提案<a class="headerlink" href="#propose" title="Permanent link">&para;</a></h2>
+<p>この提案を実行するコマンドは <code>scripts/propose.sh &lt;run-dir&gt; &lt;generation&gt; [&lt;previous-overlay&gt;]</code> である。要求する入力は <code>manifest.json</code>、<code>compiled-index.json</code>、<code>gated.jsonl</code> であるため、いずれかが欠落していればそれを挙げて失敗する。</p>
+<h3 id="toolsaaagate-propose"><code>tools.aaa.gate propose</code><a class="headerlink" href="#toolsaaagate-propose" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>読み取り</th>
+<th>出力</th>
+<th>備考</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>$RUN/gated.jsonl</code>、<code>$RUN/compiled-index.json</code>、<code>$RUN/affected-files.json</code>、<code>$RUN/evidence-bundle/</code>（省略できる）、<code>policy/triage-policy.yaml</code></td>
+<td><code>$RUN/proposed.jsonl</code></td>
+<td>条件は5つである。すべて成立すれば <code>vulnerableCodeNotPresent</code> と証拠の点数を付けて <code>not_affected</code> を提案する。それ未満は <code>under_investigation</code>、影響ファイルが実際にコンパイルされていた場合は <code>affected</code> を提案する</td>
+</tr>
+</tbody>
+</table>
+<p><code>affected-files.json</code> が無い場合、<code>propose.sh</code> は空のものを出力したうえで、この世代では除外を提案できないと標準エラーへ出す。エビデンスバンドルが無い場合は、<code>not_affected</code> を提案しないと出す。どちらの出力も正しい結果であるため、これを機能の劣化として読んではならない。bundle が無ければ <code>gate.affected_files_exist_upstream</code> を確立できず、upstream に存在しないパスが示すのは、コードがコンパイルされなかった証拠よりも導出の誤りである。</p>
+<h3 id="toolsaaahuman_findings"><code>tools.aaa.human_findings</code><a class="headerlink" href="#toolsaaahuman_findings" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>読み取り</th>
+<th>出力</th>
+<th>備考</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>$RUN/proposed.jsonl</code>、<code>corpus/findings/*.yaml</code>、<code>policy/evidence-requirements.yaml</code>、<code>$RUN/justification-proposals.json</code>（任意）、<code>$RUN/installed-files.json</code>（任意）</td>
+<td><code>$RUN/proposed.jsonl</code>（その場で置き換える）</td>
+<td>人が確認したことを証拠の集合へ畳み込む。人間側は findings から、機械側は Skill のテストの再集計に由来する。どちらかが欠落する主張は何も動かさない。否定は拒否になり、gate が記述した内容は <code>superseded_proposal</code> として残る</td>
+</tr>
+</tbody>
+</table>
+<p>人が調査した結果が世代をまたいで持続するのは、manifest が <code>corpus/findings/</code> を固定するためである。したがって、記録してもこの世代の結果は変わらず、次の世代の manifest のダイジェストが変わる。これは人自身の証拠へ不変条件7を適用したものであり、記録は判定の編集として扱わずに入力として扱う。</p>
+<h3 id="toolsaaaroute"><code>tools.aaa.route</code><a class="headerlink" href="#toolsaaaroute" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>読み取り</th>
+<th>出力</th>
+<th>備考</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>$RUN/proposed.jsonl</code>、<code>policy/triage-policy.yaml</code></td>
+<td><code>$RUN/routed.jsonl</code></td>
+<td>どの経路が各レコードを解消したかを持つ。レビューの本文の件数が、それを作った経路を述べられるようになる</td>
+</tr>
+</tbody>
+</table>
+<h3 id="toolsaaascore"><code>tools.aaa.score</code><a class="headerlink" href="#toolsaaascore" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>読み取り</th>
+<th>出力</th>
+<th>備考</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>$RUN/routed.jsonl</code>、<code>policy/scoring.yaml</code>、<code>$RUN/severity.entries.json</code>（省略できる）</td>
+<td><code>$RUN/scored.jsonl</code></td>
+<td><code>priority_score</code> と証拠の点数</td>
+</tr>
+<tr>
+<td><code>$RUN/severity.json</code></td>
+<td><code>$RUN/severity.entries.json</code></td>
+<td><code>propose.sh</code> の内部のヒアドキュメントが抽出する。score が受け取るのはスナップショットの全体ではなく <code>entries</code> である</td>
+</tr>
+</tbody>
+</table>
+<p>severity のスナップショットが無ければ <code>priority_score</code> は null のままであるため、この場合のキューは証拠だけで並ぶ。この状態は <code>propose.sh</code> が標準エラーへ出す。</p>
+<h3 id="toolsaaaoverlay"><code>tools.aaa.overlay</code><a class="headerlink" href="#toolsaaaoverlay" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>読み取り</th>
+<th>出力</th>
+<th>備考</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>$RUN/scored.jsonl</code>、<code>$RUN/manifest.json</code>、<code>policy/evidence-requirements.yaml</code>、直前の overlay（省略できる）</td>
+<td><code>$RUN/overlay.json</code></td>
+<td>当方の statement だけを持ち、SBOM を digest で参照する。一次 VEX は書き換えない</td>
+</tr>
+<tr>
+<td></td>
+<td><code>$RUN/delta/&lt;cve&gt;.json</code></td>
+<td>変化した statement ごとに1ファイル。ここがレビューの対象である</td>
+</tr>
+<tr>
+<td></td>
+<td><code>$RUN/rejected.json</code></td>
+<td><code>delta/</code> の隣へ、除去したものがあるときにだけ出力する</td>
+</tr>
+</tbody>
+</table>
+<p>非対称性を強制する2つ目の場所が、この overlay にある。<code>not_affected</code> は、標準語彙の justification、<code>policy/evidence-requirements.yaml</code> がその justification へ要求する証拠の一式、そして人間の承認を要求する。充足しない statement は除外して件数へ計上するため、レビュアが気付かなくても規則は保たれる。</p>
+<h3 id="toolsaaareport"><code>tools.aaa.report</code><a class="headerlink" href="#toolsaaareport" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>読み取り</th>
+<th>出力</th>
+<th>備考</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>$RUN/scored.jsonl</code>、<code>$RUN/manifest.json</code>、<code>$RUN/compiled-index.json</code></td>
+<td><code>$RUN/metrics.json</code></td>
+<td>どの数値も run id と manifest digest を伴う</td>
+</tr>
+<tr>
+<td></td>
+<td><code>$RUN/summary.md</code></td>
+<td><code>--markdown</code> を渡したときだけ出力する。<code>propose.sh</code> は渡す</td>
+</tr>
+</tbody>
+</table>
+<h3 id="toolsaaafinalize"><code>tools.aaa.finalize</code><a class="headerlink" href="#toolsaaafinalize" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>読み取り</th>
+<th>出力</th>
+<th>備考</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>$RUN/overlay.json</code>、<code>$RUN/scored.jsonl</code>、<code>policy/triage-policy.yaml</code></td>
+<td><code>$RUN/release.json</code></td>
+<td><code>--out</code> は省略できる。<code>propose.sh</code> は失敗を無視して呼ぶため、ここで失敗してもその世代の他の出力は失われない</td>
+</tr>
+</tbody>
+</table>
+<h2 id="review">レビュー<a class="headerlink" href="#review" title="Permanent link">&para;</a></h2>
+<h3 id="skill-regressionsh"><code>skill-regression.sh</code><a class="headerlink" href="#skill-regressionsh" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>読み取り</th>
+<th>出力</th>
+<th>備考</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>$RUN/scored.jsonl</code>、<code>corpus/decisions.jsonl</code>（<code>AAA_CORPUS</code>）</td>
+<td><code>$RUN/regressions.json</code></td>
+<td><code>tools.aaa.regress check</code> を経由する</td>
+</tr>
+</tbody>
+</table>
+<p>第1世代が承認されるまで corpus は存在しないが、これは想定どおりである。corpus は承認から作られるため、退行の検出が機能し始めるのは第2世代からである。スクリプトは 0 で終了して、corpus がまだ無いという旨を出す。</p>
+<p>判定が反転したこと自体は誤りとは限らないため、0 以外の終了状態は、レビュアに注意を要求する指標にとどまる。変更が悪いという判定は、ここでは下していない。</p>
+<p><code>tools.aaa.regress record</code> はもう1つの半分であり、この下位コマンドが承認を corpus へ追記する。<code>assess-run.sh</code> がこれを呼ばないのは、承認の記録が人間の行為に属するためである。</p>
+<h3 id="toolsaaapr_body"><code>tools.aaa.pr_body</code><a class="headerlink" href="#toolsaaapr_body" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>読み取り</th>
+<th>出力</th>
+<th>備考</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>$RUN/metrics.json</code>、<code>$RUN/overlay.json</code>、<code>$RUN/delta/*.json</code>、<code>$RUN/proposed.jsonl</code> または <code>$RUN/scored.jsonl</code>、<code>$RUN/manifest.json</code>、<code>$RUN/rejected.json</code>、<code>$RUN/identity-queue.json</code>、<code>$RUN/scan-interpretation.json</code></td>
+<td><code>$RUN/pr-body.md</code></td>
+<td><code>metrics.json</code> 以外はすべて、存在しなければ空として読む。途中までの run でも本文を組み立てられる</td>
+</tr>
+</tbody>
+</table>
+<p>本文は、報告が出た順を踏襲せずに判定の順で並ぶ。このプルリクエストが人間へ承認を要求していること、各 finding をどこまで信用できるか、判定を要さずに解消したもの、Skill が提案したもの、そして動いた分で構成する。</p>
+<h3 id="open-prsh"><code>open-pr.sh</code><a class="headerlink" href="#open-prsh" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>読み取り</th>
+<th>出力</th>
+<th>備考</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>$RUN/metrics.json</code>、続いて <code>tools.aaa.pr_body</code></td>
+<td><code>$RUN/pr-body.md</code></td>
+<td><code>--body-only</code> はここで停止する。<code>assess-run.sh</code> は常にこれを使う</td>
+</tr>
+<tr>
+<td><code>$RUN/delta/</code>、<code>$RUN/overlay.json</code>、<code>$RUN/metrics.json</code>、<code>$RUN/summary.md</code></td>
+<td>ブランチ、コミット、プルリクエスト</td>
+<td><code>AAA_BRANCH_PREFIX</code>、<code>AAA_BASE_BRANCH</code>、認証済みの <code>gh</code> を要求する。ブランチ名の規約は、このプロジェクトが知らないリポジトリ側の取り決めである</td>
+</tr>
+</tbody>
+</table>
+<p>この経路では、プルリクエストのマージが承認に該当する。訂正は、判定そのものを編集せずに、それを生成した入力を指定する。指定する先は識別子レジストリ、Skill、<code>policy/</code> のしきい値のいずれかになる。変化した成果物から別の manifest が出て、そこから別の世代が実行される。</p>
+<h3 id="toolsaaaregister_vex"><code>tools.aaa.register_vex</code><a class="headerlink" href="#toolsaaaregister_vex" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>読み取り</th>
+<th>出力</th>
+<th>備考</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>$RUN/openvex.json</code>、<code>$RUN/openvex-check.json</code>、<code>$RUN/overlay.json</code>、<code>$RUN/manifest.json</code>、<code>$RUN/registration.json</code>、<code>$RUN/normalized.index.json</code>、および <code>registry/builds/&lt;id&gt;/registration.json</code></td>
+<td><code>registry/builds/&lt;id&gt;/vex/gen&lt;N&gt;/openvex.json</code></td>
+<td>複製する。registry が持つのはレビューされたバイト列そのものである</td>
+</tr>
+<tr>
+<td></td>
+<td><code>registry/builds/&lt;id&gt;/vex/gen&lt;N&gt;/approval.json</code></td>
+<td><code>aaa.vex-approval/1</code>。ダイジェストの鎖は自身で持ち、<code>registration_digest</code> には包含されず引用する。フィールドは<a href="../vocabulary/#vocab-vex-approval">承認済み VEX の記録</a>にある</td>
+</tr>
+<tr>
+<td></td>
+<td><code>registry/builds/&lt;id&gt;/vex/index.jsonl</code></td>
+<td>承認された世代ごとに1行を追記する</td>
+</tr>
+</tbody>
+</table>
+<p><code>register_vex</code> は <code>registry/builds/index.jsonl</code> には接触しない。その行は登録の時点で記録されたものであるため、まだどの世代も存在していない。各 build id について2行目を記録しようとすると、<code>register.py</code> が拒否する。</p>
+<p><code>review-merge.yml</code> はこれを <code>tools.aaa.regress record</code> と同じコミットで実行する。承認が1つの行為であるため、コミットを2つへ分ければ、片方だけが記録される事態が生じ得る。</p>
+<h2 id="broker">ループが搬送しないファイルの読み取り<a class="headerlink" href="#broker" title="Permanent link">&para;</a></h2>
+<p>ループが搬送しない残置した詳細へは、<code>tools/aaa/broker.py</code> からしか入れない。</p>
+<table>
+<thead>
+<tr>
+<th>下位コマンド</th>
+<th>読み取り</th>
+<th>出力</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>exists</code>、<code>list</code></td>
+<td><code>evidence-bundle/</code>、component、パスまたは glob</td>
+<td>標準出力</td>
+</tr>
+<tr>
+<td><code>source</code></td>
+<td>bundle と <code>--dl-dir</code>。渡す前に digest の鎖を各工程で確認する</td>
+<td>標準出力と <code>&lt;run&gt;/evidence-access.jsonl</code> への追記</td>
+</tr>
+<tr>
+<td><code>files</code>、<code>vex</code></td>
+<td>大きい成果物をパスで受け取り、<code>--expect-sha256</code> と照合する</td>
+<td>標準出力と、同じアクセスの記録</td>
+</tr>
+<tr>
+<td><code>locate</code></td>
+<td><code>artefacts.json</code></td>
+<td>各取得先へ <code>available_locally</code> を付けたもの</td>
+</tr>
+</tbody>
+</table>
+<p>bundle の外の component に対する拒否は、それ自体が正しい判定である。範囲を拡大することは run の変更にあたるため、broker が許可できる要求にならない。</p>
+<p><code>DL_DIR</code> へ再取得した tarball がビルドが登録したものの代わりにならないことは、digest の照合が保証する。broker を使う側の規則については、<a href="../../design/skills/#broker">入口は broker だけである</a>が正本である。</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
+  ページトップへ戻る
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="フッター" >
+        
+          
+          <a href="../dataflow/" class="md-footer__link md-footer__link--prev" aria-label="前: データの流れ（抽出から登録まで）">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                前
+              </span>
+              <div class="md-ellipsis">
+                データの流れ（抽出から登録まで）
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../vocabulary/" class="md-footer__link md-footer__link--next" aria-label="次: 語彙">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                次
+              </span>
+              <div class="md-ellipsis">
+                語彙
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright 2026 Honda R&D Co., Ltd. ／ 文章は CC BY 4.0、コードは Apache License 2.0
+    </div>
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"../../..","features":["navigation.sections","navigation.top","navigation.footer","toc.follow","search.highlight","content.code.copy"],"redirect":null,"search":"../../../assets/javascripts/workers/search.c47bb847.min.js","tags":null,"translations":{"clipboard.copied":"コピーしました","clipboard.copy":"クリップボードへコピー","clipboard.error":"Could not copy to clipboard","search.result.more.one":"このページ内にもう1件見つかりました","search.result.more.other":"このページ内にあと#件見つかりました","search.result.none":"何も見つかりませんでした","search.result.one":"1件見つかりました","search.result.other":"#件見つかりました","search.result.placeholder":"検索キーワードを入力してください","search.result.term.missing":"検索に含まれない","select.version":"バージョン切り替え"},"version":null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a2388154.min.js"></script>
+      
+    
+  </body>
+</html>
