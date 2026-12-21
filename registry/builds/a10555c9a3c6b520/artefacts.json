@@ -1,0 +1,19 @@
+{
+ "artefacts": {
+  "core-image-full-cmdline-genericx86-64.rootfs.sbom-cve-check.spdx.json": {
+   "bytes": 1167953669,
+   "resolvable_from": "the build machine only",
+   "retrieval": "/workdir/build/tmp/deploy/images/genericx86-64/core-image-full-cmdline-genericx86-64.rootfs-20260903053211.sbom-cve-check.spdx.json",
+   "sha256": "sha256:c09051822aece07c9228f4e30ac9ed42d755ceedd02f71f55dc91f4510709310"
+  },
+  "core-image-full-cmdline-genericx86-64.rootfs.spdx.json": {
+   "bytes": 1092575205,
+   "resolvable_from": "the build machine only",
+   "retrieval": "/workdir/build/tmp/deploy/images/genericx86-64/core-image-full-cmdline-genericx86-64.rootfs-20260903053211.spdx.json",
+   "sha256": "sha256:25d2aedae92e42836b68ac9fbe0186bdecba831d50516a35b3305a1e54c309de"
+  }
+ },
+ "build_id": "a10555c9a3c6b520",
+ "note": "Retrieval locations may change; digests may not. An auditor asking for one of these gets the document whose digest is recorded here or nothing.",
+ "schema": "aaa.artefact-pointers/1"
+}

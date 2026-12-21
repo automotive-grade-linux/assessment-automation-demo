@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:assessment-automation:schema:aaa.artefact-pointers/1",
+  "title": "The files too large to travel",
+  "description": "Retrieval locations may change; digests may not. An auditor asks for the file by digest and checks what arrives.",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "aaa.artefact-pointers/1"
+    },
+    "build_id": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{16}$"
+    },
+    "artefacts": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "bytes": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "sha256": {
+            "$ref": "urn:assessment-automation:schema:aaa.common/1#/$defs/digest"
+          },
+          "retrieval": {
+            "type": "string"
+          },
+          "resolvable_from": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "bytes",
+          "sha256",
+          "retrieval"
+        ]
+      }
+    },
+    "note": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema",
+    "build_id",
+    "artefacts"
+  ],
+  "additionalProperties": false
+}

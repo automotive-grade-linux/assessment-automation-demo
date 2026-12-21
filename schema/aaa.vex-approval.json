@@ -1,0 +1,100 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:assessment-automation:schema:aaa.vex-approval/1",
+  "title": "A person's approval, recorded as a program can check it",
+  "description": "An approval cites the digests it was given, so a document that changed afterwards no longer matches its approval. The checks recorded beside it are ours and an independent implementation's; a parser accepting a document is not a validator passing it.",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "aaa.vex-approval/1"
+    },
+    "build_id": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{16}$"
+    },
+    "approved_by": {
+      "type": "string",
+      "minLength": 1,
+      "description": "a person or an account, never a tool"
+    },
+    "approved_at": {
+      "$ref": "urn:assessment-automation:schema:aaa.common/1#/$defs/timestamp"
+    },
+    "content_digest": {
+      "$ref": "urn:assessment-automation:schema:aaa.common/1#/$defs/digest"
+    },
+    "cites": {
+      "type": "object",
+      "description": "what was in front of the approver, by digest",
+      "properties": {
+        "manifest_digest": {
+          "$ref": "urn:assessment-automation:schema:aaa.common/1#/$defs/digest"
+        },
+        "overlay_digest": {
+          "$ref": "urn:assessment-automation:schema:aaa.common/1#/$defs/digest"
+        },
+        "registration_digest": {
+          "$ref": "urn:assessment-automation:schema:aaa.common/1#/$defs/digest"
+        }
+      },
+      "required": [
+        "manifest_digest",
+        "overlay_digest",
+        "registration_digest"
+      ]
+    },
+    "document": {
+      "type": "object",
+      "properties": {
+        "file": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "sha256": {
+          "$ref": "urn:assessment-automation:schema:aaa.common/1#/$defs/digest"
+        }
+      },
+      "required": [
+        "sha256"
+      ]
+    },
+    "checks": {
+      "type": "object",
+      "properties": {
+        "conformant": {
+          "type": "boolean"
+        },
+        "structural": {
+          "type": "object"
+        },
+        "reference": {
+          "type": "object",
+          "description": "an independent implementation reading the document"
+        }
+      }
+    },
+    "rationale": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "statements_covered": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "schema",
+    "build_id",
+    "approved_by",
+    "approved_at",
+    "cites",
+    "document"
+  ],
+  "additionalProperties": false
+}

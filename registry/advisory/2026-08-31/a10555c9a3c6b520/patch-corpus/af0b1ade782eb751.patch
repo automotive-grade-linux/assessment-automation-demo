@@ -1,0 +1,120 @@
+From b93d6d3399adbd3a5037b6b92fc3587c85ac5d56 Mon Sep 17 00:00:00 2001
+From: Steve Dower <steve.dower@python.org>
+Date: Mon, 22 Jun 2026 14:17:11 +0100
+Subject: [PATCH] [3.14] gh-151544: Fixes CVE-2026-12003 by removing the
+ fallback to %VPATH%/Modules/Setup.local for discovering sources in getpath.py
+ (GH-151545)
+
+---
+ .github/workflows/reusable-wasi.yml               |  2 +-
+ Makefile.pre.in                                   |  2 ++
+ ...2026-06-16-14-58-02.gh-issue-151544._bexVy.rst |  4 ++++
+ Modules/getpath.py                                | 15 ++++-----------
+ Tools/wasm/wasi/__main__.py                       |  3 +++
+ 5 files changed, 14 insertions(+), 12 deletions(-)
+ create mode 100644 Misc/NEWS.d/next/Security/2026-06-16-14-58-02.gh-issue-151544._bexVy.rst
+
+diff --git a/.github/workflows/reusable-wasi.yml b/.github/workflows/reusable-wasi.yml
+index 6a87c37692ed92a..ed39d7ff2326509 100644
+--- a/.github/workflows/reusable-wasi.yml
++++ b/.github/workflows/reusable-wasi.yml
+@@ -15,7 +15,7 @@ jobs:
+     runs-on: ubuntu-24.04
+     timeout-minutes: 60
+     env:
+-      WASMTIME_VERSION: 22.0.0
++      WASMTIME_VERSION: 38.0.3
+       WASI_SDK_VERSION: 24
+       WASI_SDK_PATH: /opt/wasi-sdk
+       CROSS_BUILD_PYTHON: cross-build/build
+diff --git a/Makefile.pre.in b/Makefile.pre.in
+index f86d7363e0900fa..75a892e94b0965e 100644
+--- a/Makefile.pre.in
++++ b/Makefile.pre.in
+@@ -1679,6 +1679,8 @@ Programs/_bootstrap_python.o: Programs/_bootstrap_python.c $(BOOTSTRAP_HEADERS)
+ _bootstrap_python: $(LIBRARY_OBJS_OMIT_FROZEN) Programs/_bootstrap_python.o Modules/getpath.o Modules/Setup.local
+ 	$(LINKCC) $(PY_LDFLAGS_NOLTO) -o $@ $(LIBRARY_OBJS_OMIT_FROZEN) \
+ 		Programs/_bootstrap_python.o Modules/getpath.o $(LIBS) $(MODLIBS) $(SYSLIBS)
++	# Dummy pybuilddir.txt  is needed for _bootstrap_python to be runnable
++	@echo "none" > ./pybuilddir.txt
+ 
+ 
+ ############################################################################
+diff --git a/Misc/NEWS.d/next/Security/2026-06-16-14-58-02.gh-issue-151544._bexVy.rst b/Misc/NEWS.d/next/Security/2026-06-16-14-58-02.gh-issue-151544._bexVy.rst
+new file mode 100644
+index 000000000000000..418e3b4b9677943
+--- /dev/null
++++ b/Misc/NEWS.d/next/Security/2026-06-16-14-58-02.gh-issue-151544._bexVy.rst
+@@ -0,0 +1,4 @@
++:file:`Modules/Setup.local` is no longer used as a landmark to discover
++whether Python is running in a source tree, as it could potentially affect
++actual installs. The :file:`pybuilddir.txt` file is now the sole indicator
++of running in a source tree.
+diff --git a/Modules/getpath.py b/Modules/getpath.py
+index b89d7427e3febdd..0e4f1e87e7342a3 100644
+--- a/Modules/getpath.py
++++ b/Modules/getpath.py
+@@ -129,8 +129,7 @@
+ # checked by looking for the BUILDDIR_TXT file, which contains the
+ # relative path to the platlib dir. The executable_dir value is
+ # derived from joining the VPATH preprocessor variable to the
+-# directory containing pybuilddir.txt. If it is not found, the
+-# BUILD_LANDMARK file is found, which is part of the source tree.
++# directory containing pybuilddir.txt.
+ # prefix is then found by searching up for a file that should only
+ # exist in the source tree, and the stdlib dir is set to prefix/Lib.
+ 
+@@ -177,7 +176,6 @@
+ 
+ if os_name == 'posix' or os_name == 'darwin':
+     BUILDDIR_TXT = 'pybuilddir.txt'
+-    BUILD_LANDMARK = 'Modules/Setup.local'
+     DEFAULT_PROGRAM_NAME = f'python{VERSION_MAJOR}'
+     STDLIB_SUBDIR = f'{platlibdir}/python{VERSION_MAJOR}.{VERSION_MINOR}{ABI_THREAD}'
+     STDLIB_LANDMARKS = [f'{STDLIB_SUBDIR}/os.py', f'{STDLIB_SUBDIR}/os.pyc']
+@@ -190,7 +188,6 @@
+ 
+ elif os_name == 'nt':
+     BUILDDIR_TXT = 'pybuilddir.txt'
+-    BUILD_LANDMARK = f'{VPATH}\\Modules\\Setup.local'
+     DEFAULT_PROGRAM_NAME = f'python'
+     STDLIB_SUBDIR = 'Lib'
+     STDLIB_LANDMARKS = [f'{STDLIB_SUBDIR}\\os.py', f'{STDLIB_SUBDIR}\\os.pyc']
+@@ -512,13 +509,9 @@ def search_up(prefix, *landmarks, test=isfile):
+         platstdlib_dir = real_executable_dir
+         build_prefix = joinpath(real_executable_dir, VPATH)
+     except (FileNotFoundError, PermissionError):
+-        if isfile(joinpath(real_executable_dir, BUILD_LANDMARK)):
+-            build_prefix = joinpath(real_executable_dir, VPATH)
+-            if os_name == 'nt':
+-                # QUIRK: Windows builds need platstdlib_dir to be the executable
+-                # dir. Normally the builddir marker handles this, but in this
+-                # case we need to correct manually.
+-                platstdlib_dir = real_executable_dir
++        # We used to check for an alternate landmark here, but now we require
++        # BUILDDIR_TXT to exist. (gh-151544; CVE-2026-12003)
++        pass
+ 
+     if build_prefix:
+         if os_name == 'nt':
+diff --git a/Tools/wasm/wasi/__main__.py b/Tools/wasm/wasi/__main__.py
+index b57bcaca924380a..f27e15300e6bdec 100644
+--- a/Tools/wasm/wasi/__main__.py
++++ b/Tools/wasm/wasi/__main__.py
+@@ -329,6 +329,7 @@ def configure_wasi_python(context, working_dir):
+         "ENV_VAR_NAME": "PYTHONPATH",
+         "ENV_VAR_VALUE": f"/{sysconfig_data_dir}",
+         "PYTHON_WASM": working_dir / "python.wasm",
++        "ARGV0": wasi_build_dir / "python.wasm",
+     }
+     # Check dynamically for wasmtime in case it was specified manually via
+     # `--host-runner`.
+@@ -421,6 +422,8 @@ def main():
+         "--wasm max-wasm-stack=16777216 "
+         # Enable thread support; causes use of preview1.
+         # "--wasm threads=y --wasi threads=y "
++        # Explicitly set the argv[0] value
++        "--argv0 {ARGV0} "
+         # Map the checkout to / to load the stdlib from /Lib.
+         "--dir {HOST_DIR}::{GUEST_DIR} "
+         # Set PYTHONPATH to the sysconfig data.

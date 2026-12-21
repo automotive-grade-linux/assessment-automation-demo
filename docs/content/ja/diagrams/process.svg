@@ -1,0 +1,256 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1420" height="1180" viewBox="0 0 1420 1180" font-family="'Noto Sans CJK JP','Hiragino Sans',sans-serif">
+  <title>検証・判定・判断の流れ</title>
+  <desc>Yocto の一次判定を検証し、支持できないものを拒否し、人間が決定するまでの流れ。決定論的な処理、推論、人間の判断を区別して示す。</desc>
+
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#555"/>
+    </marker>
+    <marker id="arrowRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#8a2b2b"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2d5f3e"/>
+    </marker>
+  </defs>
+
+  <rect width="1420" height="1180" fill="#ffffff"/>
+
+  <text x="30" y="38" font-size="21" font-weight="bold" fill="#111">検証・判定・判断の流れ</text>
+  <text x="30" y="60" font-size="12.5" fill="#444">upstream（Yocto sbom-cve-check）の判定を検証し、その入力で支持できないものを拒否する。ステータスを決めるのは常に人間。</text>
+
+  <!-- ============ band 1: pipeline and the registration interface ============ -->
+  <text x="30" y="96" font-size="13" font-weight="bold" fill="#1f4e79">1. ビルドから登録まで（ビルド機で1回）</text>
+
+  <g font-size="12" text-anchor="middle">
+    <rect x="30" y="108" width="118" height="46" rx="4" fill="#f5f5f5" stroke="#666"/>
+    <text x="89" y="130">bitbake</text><text x="89" y="146" font-size="10.5" fill="#555">2パス</text>
+
+    <rect x="172" y="108" width="128" height="46" rx="4" fill="#eaf1f8" stroke="#1f4e79"/>
+    <text x="236" y="130">extract</text><text x="236" y="146" font-size="10.5" fill="#555">DB revision 固定</text>
+
+    <rect x="324" y="108" width="128" height="46" rx="4" fill="#eaf1f8" stroke="#1f4e79"/>
+    <text x="388" y="130">sanitize</text><text x="388" y="146" font-size="10.5" fill="#555">upstream の欠陥を修復</text>
+
+    <rect x="476" y="108" width="128" height="46" rx="4" fill="#eaf1f8" stroke="#1f4e79"/>
+    <text x="540" y="130">normalize</text><text x="540" y="146" font-size="10.5" fill="#555">1GB→2.6MB＋自己検証</text>
+
+    <rect x="628" y="108" width="150" height="46" rx="4" fill="#eaf1f8" stroke="#1f4e79"/>
+    <text x="703" y="130">spdx_validate</text><text x="703" y="146" font-size="10.5" fill="#555">tools-java で外部検証</text>
+
+    <rect x="802" y="108" width="128" height="46" rx="4" fill="#eaf1f8" stroke="#1f4e79"/>
+    <text x="866" y="130">register</text><text x="866" y="146" font-size="10.5" fill="#555">凍結＋トリガ</text>
+  </g>
+  <g stroke="#555" fill="none" marker-end="url(#arrow)">
+    <path d="M148 131 H168"/><path d="M300 131 H320"/><path d="M452 131 H472"/>
+    <path d="M604 131 H624"/><path d="M778 131 H798"/><path d="M930 131 H978"/>
+  </g>
+
+  <line x1="958" y1="92" x2="958" y2="172" stroke="#8a2b2b" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="964" y="88" font-size="11" fill="#8a2b2b">登録：ここから先はビルドを読まない</text>
+
+  <rect x="978" y="108" width="412" height="46" rx="4" fill="#f5f5f5" stroke="#666"/>
+  <text x="1184" y="130" font-size="12" text-anchor="middle">評価ループ（1世代ぶん、N回繰り返す）</text>
+  <text x="1184" y="146" font-size="10.5" fill="#555" text-anchor="middle">入力が変われば世代が変わる。ビルドは変わらない</text>
+
+  <!-- ================= band 2: partition and the gate ================= -->
+  <text x="30" y="206" font-size="13" font-weight="bold" fill="#1f4e79">2. upstream の主張を種類で分ける（tools.yocto.partition）</text>
+  <text x="30" y="224" font-size="11" fill="#555">数字は参照ビルド core-image-full-cmdline（合計 20,741 記録）。run id つきの正式な数値は findings のページにある</text>
+
+  <rect x="30" y="236" width="200" height="52" rx="4" fill="#eaf1f8" stroke="#1f4e79"/>
+  <text x="130" y="258" font-size="12" text-anchor="middle">partition</text>
+  <text x="130" y="275" font-size="10.5" fill="#555" text-anchor="middle">主張の種類で3つに分ける</text>
+
+  <g stroke="#555" fill="none" marker-end="url(#arrow)">
+    <path d="M130 288 V308 H300 V332"/>
+    <path d="M130 288 V308 H660 V332"/>
+    <path d="M130 288 V308 H1080 V332"/>
+  </g>
+
+  <!-- column A: Patched -->
+  <rect x="180" y="332" width="240" height="60" rx="4" fill="#f5f5f5" stroke="#666"/>
+  <text x="300" y="353" font-size="12" text-anchor="middle">asserted ／ Patched</text>
+  <text x="300" y="371" font-size="11" text-anchor="middle" fill="#333">19,178</text>
+  <text x="300" y="386" font-size="10.5" fill="#555" text-anchor="middle">パッチ済み・版が範囲外</text>
+
+  <path d="M300 392 V424" stroke="#555" fill="none" marker-end="url(#arrow)"/>
+  <rect x="180" y="424" width="240" height="72" rx="4" fill="#eaf1f8" stroke="#1f4e79"/>
+  <text x="300" y="445" font-size="12" text-anchor="middle" font-weight="bold">L1：そのまま採用</text>
+  <text x="300" y="463" font-size="10.5" fill="#555" text-anchor="middle">ゲートは触らない。再検証はしない</text>
+  <text x="300" y="478" font-size="10.5" fill="#555" text-anchor="middle">版と patch set は upstream が計算する領分</text>
+  <text x="300" y="491" font-size="10.5" fill="#8a2b2b" text-anchor="middle">＝信頼している範囲。ここが最大の前提</text>
+
+  <!-- column B: Ignored -->
+  <rect x="540" y="332" width="240" height="60" rx="4" fill="#f5f5f5" stroke="#666"/>
+  <text x="660" y="353" font-size="12" text-anchor="middle">asserted ／ Ignored</text>
+  <text x="660" y="371" font-size="11" text-anchor="middle" fill="#333">1,012</text>
+  <text x="660" y="386" font-size="10.5" fill="#555" text-anchor="middle">影響なしという主張</text>
+
+  <g stroke="#555" fill="none" marker-end="url(#arrow)">
+    <path d="M660 392 V408 H560 V424"/>
+    <path d="M660 392 V408 H760 V424"/>
+  </g>
+
+  <rect x="452" y="424" width="216" height="58" rx="4" fill="#e9f4ec" stroke="#2d5f3e" stroke-width="2"/>
+  <text x="560" y="444" font-size="11.5" text-anchor="middle">recipe に人間が書いた</text>
+  <text x="560" y="460" font-size="11" text-anchor="middle" fill="#333">47</text>
+  <text x="560" y="475" font-size="10.5" fill="#555" text-anchor="middle">upstream の人間が既に所有</text>
+
+  <rect x="688" y="424" width="216" height="58" rx="4" fill="#f5f5f5" stroke="#666"/>
+  <text x="796" y="444" font-size="11.5" text-anchor="middle">ツールが計算した</text>
+  <text x="796" y="460" font-size="11" text-anchor="middle" fill="#333">965（ゲート対象 963）</text>
+  <text x="796" y="475" font-size="10.5" fill="#555" text-anchor="middle">ソース一覧に無かった、が根拠</text>
+
+  <path d="M796 482 V514" stroke="#555" fill="none" marker-end="url(#arrow)"/>
+
+  <!-- the gate -->
+  <rect x="452" y="514" width="452" height="150" rx="6" fill="#eaf1f8" stroke="#1f4e79" stroke-width="2"/>
+  <text x="678" y="536" font-size="13" font-weight="bold" text-anchor="middle">完全性ゲート（tools.aaa.gate verify）</text>
+  <text x="678" y="554" font-size="11" text-anchor="middle" fill="#333">「その一覧が本当にコンパイル済みソースの一覧か」だけを見る</text>
+  <g font-size="11" fill="#222">
+    <text x="470" y="580">① compiled_sources_enabled ‥ この component で設定が実際に有効だったか</text>
+    <text x="470" y="600">② index_sanity ‥ 一覧の形がソースツリーか（件数・深さ・ソースコード比率 10%）</text>
+    <text x="470" y="620">③ affected_files_known ‥ 比較する影響ファイル集合が存在するか</text>
+  </g>
+  <text x="470" y="644" font-size="10.5" fill="#8a2b2b">不明は合格にしない。「証拠が無い」は「影響が無い」ではない</text>
+  <text x="470" y="658" font-size="10.5" fill="#555">upstream はカーネルだけこれを確認し、他は信頼している。だからこのゲートがある</text>
+
+  <g stroke="#555" fill="none" marker-end="url(#arrow)">
+    <path d="M520 664 V700"/>
+    <path d="M678 664 V700"/>
+    <path d="M840 664 V700"/>
+  </g>
+
+  <rect x="416" y="700" width="208" height="64" rx="4" fill="#eaf1f8" stroke="#1f4e79"/>
+  <text x="520" y="720" font-size="11.5" text-anchor="middle" font-weight="bold">pass → 採用　0</text>
+  <text x="520" y="737" font-size="10.5" fill="#555" text-anchor="middle">1% を無作為抽出して人間へ</text>
+  <text x="520" y="753" font-size="10.5" fill="#8a2b2b" text-anchor="middle">今回は1件も通っていない</text>
+
+  <rect x="640" y="700" width="196" height="64" rx="4" fill="#fdf3e3" stroke="#7a4b00" stroke-dasharray="5 3"/>
+  <text x="738" y="720" font-size="11.5" text-anchor="middle" font-weight="bold">incomplete　955</text>
+  <text x="738" y="737" font-size="10.5" fill="#555" text-anchor="middle">L2／L3 が不足を集める</text>
+  <text x="738" y="753" font-size="10.5" fill="#555" text-anchor="middle">推論は終端にならない</text>
+
+  <rect x="852" y="700" width="196" height="64" rx="4" fill="#fbecec" stroke="#8a2b2b" stroke-width="2"/>
+  <text x="950" y="720" font-size="11.5" text-anchor="middle" font-weight="bold">fail　8</text>
+  <text x="950" y="737" font-size="10.5" fill="#555" text-anchor="middle">under_investigation へ</text>
+  <text x="950" y="753" font-size="10.5" fill="#555" text-anchor="middle">残すか捨てるかは人間だけ</text>
+
+  <!-- column C: residual / unassessed -->
+  <rect x="1000" y="332" width="240" height="60" rx="4" fill="#f5f5f5" stroke="#666"/>
+  <text x="1120" y="353" font-size="12" text-anchor="middle">residual ／ Unpatched</text>
+  <text x="1120" y="371" font-size="11" text-anchor="middle" fill="#333">551</text>
+  <text x="1120" y="386" font-size="10.5" fill="#555" text-anchor="middle">誰も何も言っていない</text>
+
+  <rect x="1000" y="404" width="240" height="60" rx="4" fill="#f5f5f5" stroke="#666"/>
+  <text x="1120" y="425" font-size="12" text-anchor="middle">unassessed</text>
+  <text x="1120" y="443" font-size="11" text-anchor="middle" fill="#333">0</text>
+  <text x="1120" y="458" font-size="10.5" fill="#555" text-anchor="middle">誰も見ていない component</text>
+
+  <rect x="1264" y="332" width="126" height="132" rx="4" fill="#e9f4ec" stroke="#2d5f3e" stroke-width="2"/>
+  <text x="1327" y="386" font-size="11.5" text-anchor="middle">作業キュー</text>
+  <text x="1327" y="404" font-size="11.5" text-anchor="middle">（人間）</text>
+  <text x="1327" y="424" font-size="10.5" fill="#555" text-anchor="middle">脆弱性の主張</text>
+  <text x="1327" y="438" font-size="10.5" fill="#555" text-anchor="middle">ではなく</text>
+  <text x="1327" y="452" font-size="10.5" fill="#555" text-anchor="middle">やることの一覧</text>
+  <g stroke="#2d5f3e" fill="none" marker-end="url(#arrowGreen)">
+    <path d="M1240 362 H1260"/><path d="M1240 434 H1260"/>
+  </g>
+
+  <!-- crosscheck -->
+  <rect x="1000" y="514" width="390" height="150" rx="6" fill="#eaf1f8" stroke="#1f4e79"/>
+  <text x="1195" y="536" font-size="12.5" font-weight="bold" text-anchor="middle">二次スキャナとの突き合わせ（tools.sbom.crosscheck）</text>
+  <g font-size="11" fill="#222">
+    <text x="1016" y="560">和集合を取る。スキャナの沈黙は証拠ではない</text>
+    <text x="1016" y="580">both ‥ 裏付けあり／primary_only ‥ 残す</text>
+    <text x="1016" y="600">secondary_only ‥ upstream の照合漏れを測る</text>
+  </g>
+  <text x="1016" y="624" font-size="10.5" fill="#8a2b2b">suppress するのは判定が成立している場合だけ</text>
+  <text x="1016" y="640" font-size="10.5" fill="#555">ゲートが拒否した判定で裏付けを黙らせない</text>
+  <text x="1016" y="656" font-size="10.5" fill="#555">（＝唯一の独立した証拠を捨てないため）</text>
+
+  <!-- ================= band 3: proposing not_affected ================= -->
+  <text x="30" y="812" font-size="13" font-weight="bold" fill="#1f4e79">3. 自分たちで not_affected を作る場合（tools.aaa.gate propose → overlay）</text>
+
+  <rect x="30" y="826" width="330" height="150" rx="6" fill="#eaf1f8" stroke="#1f4e79" stroke-width="2"/>
+  <text x="195" y="848" font-size="12.5" font-weight="bold" text-anchor="middle">5条件すべてを満たすこと</text>
+  <g font-size="11" fill="#222">
+    <text x="44" y="870">① 設定が有効だった</text>
+    <text x="44" y="890">② 一覧の形が妥当</text>
+    <text x="44" y="910">③ 影響ファイル集合がある</text>
+    <text x="44" y="930">④ その各パスが upstream アーカイブに存在する</text>
+    <text x="44" y="950">⑤ どれもコンパイルされていない</text>
+  </g>
+  <text x="44" y="968" font-size="10.5" fill="#8a2b2b">④が無いと「導出ミスで見つからない」を「無い」と誤読する</text>
+
+  <path d="M360 900 H396" stroke="#555" fill="none" marker-end="url(#arrow)"/>
+
+  <rect x="396" y="826" width="300" height="150" rx="6" fill="#fdf3e3" stroke="#7a4b00" stroke-dasharray="5 3"/>
+  <text x="546" y="848" font-size="12.5" font-weight="bold" text-anchor="middle">推論が担うのは提案まで（skills/）</text>
+  <g font-size="11" fill="#222">
+    <text x="410" y="872">L2 小さいモデル：散文からの抽出のみ</text>
+    <text x="410" y="892">L3 大きいモデル：証拠の組み立てと提案</text>
+  </g>
+  <text x="410" y="916" font-size="10.5" fill="#555">後から機械で検査できる仕事だけを渡す</text>
+  <text x="410" y="934" font-size="11" fill="#8a2b2b" font-weight="bold">どちらも終端にならない</text>
+  <text x="410" y="952" font-size="10.5" fill="#555">モデルの出力だけでステータスは動かない</text>
+  <text x="410" y="968" font-size="10.5" fill="#555">出力は受け入れる前に検査する</text>
+
+  <path d="M696 900 H732" stroke="#555" fill="none" marker-end="url(#arrow)"/>
+
+  <rect x="732" y="826" width="300" height="150" rx="6" fill="#eaf1f8" stroke="#1f4e79"/>
+  <text x="882" y="848" font-size="12.5" font-weight="bold" text-anchor="middle">書き込み時にもう一度落とす</text>
+  <g font-size="11" fill="#222">
+    <text x="746" y="872">標準語彙の justification があるか</text>
+    <text x="746" y="892">その justification に要求される証拠が</text>
+    <text x="746" y="908">policy/evidence-requirements.yaml と揃うか</text>
+    <text x="746" y="928">人間の承認があるか</text>
+  </g>
+  <text x="746" y="950" font-size="10.5" fill="#555">tools.aaa.overlay が満たないものを捨てる</text>
+  <text x="746" y="966" font-size="10.5" fill="#555">レビュアーが見落としても規則は保たれる</text>
+
+  <path d="M1032 900 H1068" stroke="#2d5f3e" fill="none" marker-end="url(#arrowGreen)"/>
+
+  <rect x="1068" y="826" width="322" height="150" rx="6" fill="#e9f4ec" stroke="#2d5f3e" stroke-width="2.5"/>
+  <text x="1229" y="848" font-size="12.5" font-weight="bold" text-anchor="middle">人間が決める（L4）</text>
+  <text x="1082" y="872" font-size="11" fill="#222">プルリクエストのマージ ＝ 承認</text>
+  <text x="1082" y="892" font-size="11" fill="#222">証拠フィンガープリント付きで corpus に記録</text>
+  <text x="1082" y="912" font-size="11" fill="#222">以後の変更が同じ証拠で判定を覆したら検出</text>
+  <text x="1082" y="936" font-size="10.5" fill="#555">訂正は入力を変える。判定を直接書き換えない</text>
+  <text x="1082" y="952" font-size="10.5" fill="#555">成果物のハッシュが変わり、次の世代が走る</text>
+  <text x="1082" y="968" font-size="10.5" fill="#555">＝ 訂正が1件ではなく以後の全件に効く</text>
+
+  <!-- asymmetry callout -->
+  <rect x="30" y="686" width="390" height="104" rx="6" fill="#fff8f8" stroke="#8a2b2b" stroke-width="2"/>
+  <text x="44" y="708" font-size="12.5" font-weight="bold" fill="#8a2b2b">向きによって要求が違う（非対称）</text>
+  <text x="44" y="730" font-size="11.5" fill="#222">affected ／ under_investigation へ動かす</text>
+  <text x="60" y="748" font-size="11" fill="#555">→ 自動。証拠も承認も要らない</text>
+  <text x="44" y="766" font-size="11.5" fill="#222">not_affected へ動かす</text>
+  <text x="60" y="784" font-size="11" fill="#555">→ 証拠一式と人間の承認が必要</text>
+
+  <!-- legend -->
+  <line x1="30" y1="1006" x2="1390" y2="1006" stroke="#ddd"/>
+  <text x="30" y="1030" font-size="12" font-weight="bold" fill="#111">凡例</text>
+  <g font-size="11.5">
+    <rect x="30" y="1044" width="26" height="18" rx="3" fill="#eaf1f8" stroke="#1f4e79"/>
+    <text x="64" y="1058" fill="#222">決定論（tools/）：同じ入力なら同じ出力。モデル呼び出しもネットワークも無い</text>
+
+    <rect x="30" y="1072" width="26" height="18" rx="3" fill="#fdf3e3" stroke="#7a4b00" stroke-dasharray="5 3"/>
+    <text x="64" y="1086" fill="#222">推論（skills/）：候補と証拠と提案を作る。終端にならない</text>
+
+    <rect x="30" y="1100" width="26" height="18" rx="3" fill="#e9f4ec" stroke="#2d5f3e" stroke-width="2"/>
+    <text x="64" y="1114" fill="#222">人間（L4）：ステータスを決められるのはここだけ</text>
+
+    <rect x="30" y="1128" width="26" height="18" rx="3" fill="#fbecec" stroke="#8a2b2b" stroke-width="2"/>
+    <text x="64" y="1142" fill="#222">拒否：支持できない判定を止める。止めた先は常に under_investigation で、not_affected にはならない</text>
+
+    <rect x="770" y="1044" width="26" height="18" rx="3" fill="#f5f5f5" stroke="#666"/>
+    <text x="804" y="1058" fill="#222">データ・状態</text>
+
+    <line x1="770" y1="1081" x2="796" y2="1081" stroke="#8a2b2b" stroke-width="2" stroke-dasharray="6 4"/>
+    <text x="804" y="1086" fill="#222">登録より後はビルドディレクトリを読まない。数週間後でも同じ評価ができる</text>
+
+    <text x="770" y="1114" fill="#555">数字は参照ビルド 1回ぶん。分母が違う数字を並べないこと（findings §1）</text>
+    <text x="770" y="1142" fill="#555">図の全体像と対応する不変条件は AGENTS.md、測定値は findings のページ</text>
+  </g>
+</svg>

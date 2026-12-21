@@ -1,0 +1,119 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:assessment-automation:schema:aaa.justification-proposals/1",
+  "title": "What the reasoning Skill proposed, recounted by policy",
+  "description": "The Skill proposes a justification and names the evidence it found. This is the recount: tools/aaa/justification_proposals.py checks every claim against the evidence the justification requires and counts confirmed over required itself, because a model's arithmetic about its own answer is not evidence.",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "aaa.justification-proposals/1"
+    },
+    "content_digest": {
+      "$ref": "urn:assessment-automation:schema:aaa.common/1#/$defs/digest"
+    },
+    "model": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "the identifier, for attribution"
+    },
+    "accepted": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "cve": {
+            "$ref": "urn:assessment-automation:schema:aaa.common/1#/$defs/cveId"
+          },
+          "component": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "null where the subject is a CVE rather than a (component, CVE) pair"
+          },
+          "proposed_justification": {
+            "anyOf": [
+              {
+                "$ref": "urn:assessment-automation:schema:aaa.common/1#/$defs/policyJustification"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "refused": {
+            "type": "boolean",
+            "description": "the model confirmed something that contradicts its own justification"
+          },
+          "complete": {
+            "type": "boolean"
+          },
+          "evidence_score": {
+            "type": [
+              "object",
+              "string",
+              "number",
+              "null"
+            ],
+            "description": "confirmed over required, as a pair. Not a single number: a score without the requirement it was scored against says nothing"
+          },
+          "waiting_on_a_person": {
+            "type": [
+              "array",
+              "object",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "cve",
+          "component",
+          "proposed_justification"
+        ]
+      }
+    },
+    "declined": {
+      "type": "array",
+      "description": "the Skill answered that no term applies"
+    },
+    "dropped": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "cve": {
+            "$ref": "urn:assessment-automation:schema:aaa.common/1#/$defs/cveId"
+          },
+          "why": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "why"
+        ]
+      },
+      "description": "an answer nothing can read, with the reason"
+    },
+    "complete": {
+      "type": "array"
+    },
+    "partial": {
+      "type": "array"
+    },
+    "refused": {
+      "type": "array"
+    },
+    "note": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema",
+    "content_digest",
+    "accepted",
+    "dropped"
+  ],
+  "additionalProperties": false
+}

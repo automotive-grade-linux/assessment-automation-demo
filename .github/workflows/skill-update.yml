@@ -1,0 +1,152 @@
+name: skill-update
+
+# A reviewer's "improve:" comment on an assessment pull request does not edit a
+# verdict. It names what produced the wrong verdict. The named artefact is
+# updated on a branch, reviewed as its own pull request, and merging THAT is
+# what makes the correction an input: review-merge.yml dispatches the next
+# generation, whose manifest carries the artefact's new hash.
+#
+# Corrections are inputs, never edits. See AGENTS.md invariant 7.
+
+on:
+  issue_comment:
+    types: [created]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+# `shell: bash` rather than the default, which is `bash -e {0}` and has no
+# pipefail: a failure on the left of a pipe is then reported as the success of
+# whatever was on the right. `shell: bash` is `bash --noprofile --norc -eo
+# pipefail {0}`.
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  route:
+    # A comment is an input anyone can write once the repository is public, and this
+    # job holds `contents: write`. So the trigger is the comment and the authority is
+    # the commenter: only someone who can already push may route a correction.
+    # `author_association` is what the event carries about that, and the three values
+    # below are the ones GitHub gives a push-capable account.
+    if: >
+      github.event.issue.pull_request &&
+      startsWith(github.event.comment.body, 'improve:') &&
+      contains(fromJSON('["OWNER", "MEMBER", "COLLABORATOR"]'),
+               github.event.comment.author_association)
+    # The label a fresh repository has is not the label an organisation uses, and a
+    # job asking for a runner nobody provides queues for ever without an error, which
+    # on a first push looks like the push having done nothing. Set the repository
+    # variable AAA_RUNNER to use your own pool.
+    # The runner label comes from the repository variable CI_RUNNER
+    runs-on: ${{ vars.CI_RUNNER || 'ubuntu-latest' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+
+      - name: Classify the correction
+        id: classify
+        # Maps the comment to exactly one update target. Anything unroutable
+        # fails loudly rather than being absorbed, and the failure is reported
+        # back onto the pull request so the reviewer sees it where they wrote.
+        env:
+          BODY: ${{ github.event.comment.body }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if ! ./scripts/classify-improvement.sh "$BODY"; then
+            gh pr comment "${{ github.event.issue.number }}" --body \
+              "That correction could not be routed. Expected \`improve: <target>: <detail>\` with a target from: identifier_registry, procedural_skill, reasoning_skill, policy_threshold, upstream_cve_status. Nothing was applied."
+            exit 1
+          fi
+
+      - name: Apply to the named artefact
+        env:
+          TARGET: ${{ steps.classify.outputs.target }}
+          DETAIL: ${{ steps.classify.outputs.detail }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          # A Skill correction cannot be applied by a script: rewriting
+          # instructions is inference, so update-skill.sh assembles the change
+          # request and exits 2. That is not an error to swallow and not an error
+          # to report as a broken workflow: it is the answer, and it belongs on
+          # the pull request where the reviewer wrote the comment.
+          skill_request() {
+            local family="$1" run status=0
+            run="$(mktemp -d)"
+            # The status is captured rather than read from $? after an `if`.
+            # There it happens to be right only because nothing runs in between,
+            # and inserting one line at the wrong place changes the answer
+            # silently.
+            ./scripts/update-skill.sh "$family" "$DETAIL" "$run" || status=$?
+            if (( status == 0 )); then
+              return 0
+            elif (( status == 2 )); then
+              gh pr comment "${{ github.event.issue.number }}" \
+                --body "$(printf 'Routed to `%s_skill`, and no change was applied. Rewriting a Skill'\''s instructions is inference rather than substitution, so it needs a reviewed commit rather than a generated one. The change request, with the evidence that prompted it:\n\n```json\n%s\n```\n' \
+                  "$family" "$(cat "$run"/skill-change-request.*.json)")"
+              exit 1
+            else
+              return "$status"
+            fi
+          }
+          case "$TARGET" in
+            identifier_registry) ./scripts/update-registry.sh "$DETAIL" "${{ github.event.comment.user.login }}" ;;
+            procedural_skill)    skill_request procedural ;;
+            reasoning_skill)     skill_request reasoning ;;
+            policy_threshold)    ./scripts/update-policy.sh "$DETAIL" ;;
+            upstream_cve_status)
+              # Leaves this repository: the judgement does not depend on the
+              # product, so it belongs in a recipe upstream. Nothing to apply here.
+              echo "$DETAIL" >> "$GITHUB_STEP_SUMMARY" ;;
+            *) echo "unroutable correction; a human must decide what to change" >&2
+               exit 1 ;;
+          esac
+
+      - name: Regression check against the decision corpus
+        # An update must not silently flip decisions that were already approved.
+        # A flip is not necessarily wrong; it must be re-approved, not absorbed.
+        # The check replays the corpus against the run the comment reviewed.
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          BRANCH=$(gh pr view "${{ github.event.issue.number }}" --json headRefName -q .headRefName)
+          RUN="runs/${BRANCH#aaa/assess/}"
+          if [[ -f "$RUN/scored.jsonl" ]]; then
+            git fetch origin "$BRANCH" --depth 1
+            git checkout "origin/$BRANCH" -- "$RUN" || true
+          fi
+          ./scripts/skill-regression.sh "$RUN" corpus/decisions.jsonl || {
+            gh pr comment "${{ github.event.issue.number }}" --body \
+              "The correction flips at least one previously approved decision. It was still applied to a branch for review, but the flip needs explicit re-approval - see the regression output in the workflow log."
+          }
+
+      - name: Open the improvement pull request
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          AAA_BRANCH_PREFIX: aaa/improve
+          AAA_BASE_BRANCH: ${{ github.event.repository.default_branch }}
+          TARGET: ${{ steps.classify.outputs.target }}
+          DETAIL: ${{ steps.classify.outputs.detail }}
+        run: |
+          # Anything the assessment-run checkout pulled in must not travel with
+          # the correction: the correction is the registry/skill/policy change
+          # and nothing else.
+          git checkout -- runs 2>/dev/null || true
+          git clean -fd runs 2>/dev/null || true
+          git config user.name "aaa-bot[bot]"
+          git config user.email "aaa-bot@users.noreply.github.com"
+          ./scripts/open-skill-pr.sh "$TARGET" "$DETAIL"
+
+      - name: Report back on the assessment pull request
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh pr comment "${{ github.event.issue.number }}" --body \
+            "Routed to \`${{ steps.classify.outputs.target }}\` and opened an improvement pull request. Merging it will give the artefact a new hash and dispatch the next generation - the correction becomes an input, not an edit."

@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:assessment-automation:schema:aaa.evidence-bundle-component/1",
+  "title": "One component's evidence manifest",
+  "description": "What a Skill may see about one component: the file list of its upstream archives, the expanded build variables, and the archives themselves by digest. The list is not the content: tools/aaa/broker.py serves a file only if the digests still chain, because a re-fetched archive is not the one the build registered.",
+  "type": "object",
+  "properties": {
+    "recipe": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "x-producer": "yocto"
+    },
+    "components": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "the components this manifest answers for"
+    },
+    "path_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "paths": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "paths inside the archives. Existence here answers 'does this file exist upstream', never 'was it compiled'"
+    },
+    "paths_digest": {
+      "$ref": "urn:assessment-automation:schema:aaa.common/1#/$defs/digest"
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "artefact": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "bytes": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "sha256": {
+            "$ref": "urn:assessment-automation:schema:aaa.common/1#/$defs/digest"
+          }
+        },
+        "required": [
+          "artefact",
+          "sha256"
+        ]
+      }
+    },
+    "git_sources": {
+      "type": "array"
+    },
+    "inline_files": {
+      "type": [
+        "object",
+        "array"
+      ]
+    },
+    "fetched_but_not_listable": {
+      "type": "array"
+    },
+    "recipe_vars": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "x-producer": "yocto",
+      "description": "expanded build variables, or null when the recipe could not be parsed. Null is not empty: an unparsed recipe and one with no variables are different facts, and the difference decides a verdict"
+    }
+  },
+  "required": [
+    "paths",
+    "paths_digest",
+    "sources"
+  ],
+  "additionalProperties": false
+}

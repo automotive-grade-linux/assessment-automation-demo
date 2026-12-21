@@ -1,0 +1,78 @@
+{
+ "components": [
+  "libxdmcp",
+  "libxdmcp6"
+ ],
+ "fetched_but_not_listable": [],
+ "git_sources": [],
+ "inline_files": {
+  "COPYING": "Copyright 1989, 1998  The Open Group\n\nPermission to use, copy, modify, distribute, and sell this software and its\ndocumentation for any purpose is hereby granted without fee, provided that\nthe above copyright notice appear in all copies and that both that\ncopyright notice and this permission notice appear in supporting\ndocumentation.\n\nThe above copyright notice and this permission notice shall be included in\nall copies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.  IN NO EVENT SHALL THE\nOPEN GROUP BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN\nAN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN\nCONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.\n\nExcept as contained in this notice, the name of The Open Group shall not be\nused in advertising or otherwise to promote the sale, use or other dealings\nin this Software without prior written authorization from The Open Group.\n\nAuthor:  Keith Packard, MIT X Consortium\n",
+  "configure.ac": "#\n#  Copyright © 2003 Keith Packard, Noah Levitt\n#\n#  Permission to use, copy, modify, distribute, and sell this software and its\n#  documentation for any purpose is hereby granted without fee, provided that\n#  the above copyright notice appear in all copies and that both that\n#  copyright notice and this permission notice appear in supporting\n#  documentation, and that the name of Keith Packard not be used in\n#  advertising or publicity pertaining to distribution of the software without\n#  specific, written prior permission.  Keith Packard makes no\n#  representations about the suitability of this software for any purpose.  It\n#  is provided \"as is\" without express or implied warranty.\n#\n#  KEITH PACKARD DISCLAIMS ALL WARRANTIES WITH REGARD TO THIS SOFTWARE,\n#  INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS, IN NO\n#  EVENT SHALL KEITH PACKARD BE LIABLE FOR ANY SPECIAL, INDIRECT OR\n#  CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE,\n#  DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER\n#  TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR\n#  PERFORMANCE OF THIS SOFTWARE.\n#\n\n# Initialize Autoconf\nAC_PREREQ([2.60])\nAC_INIT([libXdmcp], [1.1.5],\n        [https://gitlab.freedesktop.org/xorg/lib/libxdmcp/-/issues], [libXdmcp])\nAC_CONFIG_SRCDIR([Makefile.am])\nAC_CONFIG_HEADERS([config.h])\nAC_CONFIG_MACRO_DIRS([m4])\n\n# Set common system defines for POSIX extensions, such as _GNU_SOURCE\n# Must be called before any macros that run the compiler (like LT_INIT)\n# to avoid autoconf errors.\nAC_USE_SYSTEM_EXTENSIONS\n\n# Initialize Automake\nAM_INIT_AUTOMAKE([foreign dist-xz])\n\n# Initialize libtool\nLT_INIT([win32-dll])\n\n# Require xorg-macros minimum of 1.16 for unit testing with memory checks\nm4_ifndef([XORG_MACROS_VERSION],\n          [m4_fatal([must install xorg-macros 1.16 or later before running autoconf/autogen])])\nXORG_MACROS_VERSION(1.16)\nXORG_DEFAULT_OPTIONS\nXORG_ENABLE_DOCS\nXORG_WITH_XMLTO(0.0.22)\nXORG_WITH_FOP\nXORG_WITH_XSLTPROC\nXORG_CHECK_SGML_DOCTOOLS(1.8)\n\n# Checks for programs.\nAC_PROG_LN_S\n\n# Checks for header files.\nAC_CHECK_HEADERS([sys/random.h])\n\n# Checks for libraries.\nAC_SEARCH_LIBS([recvfrom],[socket])\n\ncase $host_os in\n     *mingw*)\n        AC_CHECK_LIB([ws2_32],[main])\n        ;;\n     *)\n        ;;\nesac\n\n# Checks for non-standard functions and fallback to libbsd if we can\n# We only check for arc4random_buf, because if we have that, we don't\n# need/use getentropy.\nAC_LINK_IFELSE([AC_LANG_CALL([], [arc4random_buf])],\n               [TRY_LIBBSD=\"no\"], [TRY_LIBBSD=\"yes\"])\nAS_IF([test \"x$TRY_LIBBSD\" = \"xyes\"],\n      [PKG_CHECK_MODULES([LIBBSD], [libbsd-overlay], [\n\tCFLAGS=\"$CFLAGS $LIBBSD_CFLAGS\"\n\tLIBS=\"$LIBS $LIBBSD_LIBS\"\n], [:])])\n\n# Checks for library functions.\nAC_CHECK_FUNCS([srand48 lrand48 arc4random_buf getentropy])\n\n# Obtain compiler/linker options for dependencies\nPKG_CHECK_MODULES(XDMCP, xproto)\n\nif test -f ${srcdir}/Wraphelp.c; then\n\tAC_DEFINE(HASXDMAUTH,1,[Has Wraphelp.c needed for XDM AUTH protocols])\n\tHASXDMAUTH=yes\nelse\n\tHASXDMAUTH=no\nfi\n\nAM_CONDITIONAL(HASXDMAUTH,test x$HASXDMAUTH = xyes)\n\n# Allow checking code with lint, sparse, etc.\nXORG_WITH_LINT\nXORG_LINT_LIBRARY([Xdmcp])\n\n#  --enable-unit-tests\nXORG_ENABLE_UNIT_TESTS([yes])\n\nAC_CONFIG_FILES([Makefile\n\t\tdoc/Makefile\n\t\ttest/Makefile\n\t\txdmcp.pc])\nAC_OUTPUT\n"
+ },
+ "path_count": 45,
+ "paths": [
+  "AUTHORS",
+  "Array.c",
+  "COPYING",
+  "ChangeLog",
+  "Fill.c",
+  "Flush.c",
+  "INSTALL",
+  "Key.c",
+  "Makefile.am",
+  "Makefile.in",
+  "README.md",
+  "Read.c",
+  "Unwrap.c",
+  "Wrap.c",
+  "Wrap.h",
+  "Wraphelp.README.crypto",
+  "Wraphelp.c",
+  "Write.c",
+  "aclocal.m4",
+  "autogen.sh",
+  "compile",
+  "config.guess",
+  "config.h.in",
+  "config.sub",
+  "configure",
+  "configure.ac",
+  "depcomp",
+  "doc/Makefile.am",
+  "doc/Makefile.in",
+  "doc/xdmcp.xml",
+  "docbook.am",
+  "include/X11/Xdmcp.h",
+  "install-sh",
+  "ltmain.sh",
+  "m4/libtool.m4",
+  "m4/ltoptions.m4",
+  "m4/ltsugar.m4",
+  "m4/ltversion.m4",
+  "m4/lt~obsolete.m4",
+  "missing",
+  "test-driver",
+  "test/Array.c",
+  "test/Makefile.am",
+  "test/Makefile.in",
+  "xdmcp.pc.in"
+ ],
+ "paths_digest": "sha256:fd4b228dd225bbce7293b4e77b1c5819f164d26b8e3e97deb2cbd21654e12020",
+ "recipe": "libxdmcp",
+ "recipe_vars": {
+  "HOMEPAGE": "http://www.x.org",
+  "LICENSE": "MIT",
+  "PACKAGECONFIG": "",
+  "S": "${WORKDIR}/sources/libXdmcp-1.1.5",
+  "SRCREV": "INVALID",
+  "SRC_URI": "https://www.x.org/releases//individual/lib/libXdmcp-1.1.5.tar.xz"
+ },
+ "sources": [
+  {
+   "artefact": "libXdmcp-1.1.5.tar.xz",
+   "bytes": 297596,
+   "kind": "archive",
+   "sha256": "sha256:d8a5222828c3adab70adf69a5583f1d32eb5ece04304f7f8392b6a353aa2228c"
+  }
+ ]
+}

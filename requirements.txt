@@ -1,0 +1,11 @@
+ijson>=3.2
+PyYAML>=6.0
+pytest>=8.0
+# schema/ is JSON Schema 2020-12, which needs 4.18 or newer. 3.2 validates
+# draft-07 only and accepts a 2020-12 schema while ignoring half of it.
+jsonschema>=4.18
+
+# The documentation site generator. Pinned: an unpinned input means a template
+# that renders today stops rendering on a release nobody chose. Bumping it is a
+# commit. Reads mkdocs.yml and mkdocs.en.yml.
+zensical==0.0.70

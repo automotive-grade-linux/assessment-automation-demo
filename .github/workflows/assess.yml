@@ -1,0 +1,331 @@
+name: assess
+
+# One generation of the loop. Starts when a build is registered (a push that
+# adds registration.json) or when dispatched: by register-scenario-build.yml, by
+# the improvement-merge handler for the next generation, or by hand.
+#
+# Runs against the registry, never a build directory, so a hosted runner is
+# fine and the same build can be assessed for years after the build machine is
+# gone. The weekly schedule is the second clock: advisory data moves, the build
+# does not.
+#
+# The result is a pull request. The PR is the approval surface: merging it is
+# the approval (recorded by review-merge.yml), and an `improve:` comment on it
+# routes a correction (skill-update.yml), which is what makes the loop live on
+# GitHub rather than beside it.
+
+on:
+  push:
+    branches: [main, master]
+    paths:
+      - 'registry/builds/**/registration.json'
+  workflow_dispatch:
+    inputs:
+      build_id:
+        description: registered build to assess (blank = newest registration)
+        required: false
+      generation:
+        description: generation number (blank = next for this build)
+        required: false
+      trigger:
+        required: true
+        default: new_build
+        type: choice
+        options: [new_build, new_advisory_data, policy_change, skill_update]
+  schedule:
+    - cron: '0 3 * * 1'
+
+permissions:
+  contents: write
+  pull-requests: write
+  # For AWS OIDC (Bedrock). Unused unless AAA_BEDROCK_ROLE_ARN is configured.
+  id-token: write
+
+concurrency:
+  group: assess-${{ github.ref }}
+  cancel-in-progress: false
+
+# `shell: bash` rather than the default, which is `bash -e {0}` and has no
+# pipefail: a failure on the left of a pipe is then reported as the success of
+# whatever was on the right. `shell: bash` is `bash --noprofile --norc -eo
+# pipefail {0}`.
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  assess:
+    # The label a fresh repository has is not the label an organisation uses, and a
+    # job asking for a runner nobody provides queues for ever without an error, which
+    # on a first push looks like the push having done nothing. Set the repository
+    # variable AAA_RUNNER to use your own pool.
+    # The runner label comes from the repository variable CI_RUNNER
+    runs-on: ${{ vars.CI_RUNNER || 'ubuntu-latest' }}
+    env:
+      AAA_REGISTRY: registry
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+
+      - name: Resolve build, generation and previous overlay
+        id: resolve
+        env:
+          INPUT_BUILD: ${{ inputs.build_id }}
+          INPUT_GEN: ${{ inputs.generation }}
+          INPUT_TRIGGER: ${{ inputs.trigger }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          # Which build, which generation and which previous overlay are questions
+          # about this branch, so they are answered here. Which advisory snapshot is
+          # not: scripts/assess-local.sh asks exactly the same question, so one
+          # program answers it for both. Two copies of a rule is how this repository
+          # has already lost a digest check.
+          #
+          # Captured before it is evaluated, because `eval "$(cmd)"` reports what
+          # eval did: a failing resolver produces no output, eval succeeds on
+          # nothing, and the step carries on with every variable unset.
+          RESOLVED="$(python3 - <<'PY'
+          import json, os, pathlib, shlex
+
+          build = (os.environ.get("INPUT_BUILD") or "").strip()
+          # Whether the build was named rather than resolved. It decides whether the
+          # fixture's advisory snapshot is acceptable, so it travels as its own answer
+          # instead of being re-derived from a variable that may be whitespace.
+          explicit = "1" if build else ""
+          if not build:
+              # Newest registration wins: for a push event this is the build
+              # just registered; for schedule/dispatch it is the current one.
+              #
+              # Synthetic registrations are skipped. The scenario run registers a fixture
+              # into the same registry and dispatches with an explicit build id,
+              # so it still runs; what must not happen is a scheduled assessment
+              # silently producing figures from the fixture.
+              catalogue = pathlib.Path("registry/builds/index.jsonl")
+              # Absent and empty are different answers and both are "nothing to assess".
+              # Only the second was handled, so a branch with no registry at all failed
+              # with a FileNotFoundError traceback from this heredoc, which reads as a
+              # broken workflow rather than as the true answer, that registration has
+              # not landed yet. Registration is the trigger; without one there is
+              # nothing for this run to be about.
+              if not catalogue.exists():
+                  raise SystemExit(
+                      "no registry on this branch: registry/builds/index.jsonl does "
+                      "not exist. Registration is the trigger, so land a registration "
+                      "first - merge the pull request that adds registry/, or push one "
+                      "from `just extract` - or dispatch with an explicit build_id to "
+                      "assess a fixture."
+                  )
+              entries = [json.loads(line) for line in
+                         catalogue.read_text().splitlines() if line.strip()]
+              real = [e for e in entries if not e.get("synthetic")
+                      and pathlib.Path("registry/builds", e["build_id"]).is_dir()]
+              if not real:
+                  raise SystemExit(
+                      "no non-synthetic build is registered. Dispatch with an "
+                      "explicit build_id to assess the fixture."
+                  )
+              # On disk as well as in the catalogue: a line whose entry is gone would
+              # otherwise be picked as the newest registration, and the assessment
+              # would start against a build nothing can read.
+              build = real[-1]["build_id"]
+
+          gen = (os.environ.get("INPUT_GEN") or "").strip()
+          if not gen:
+              # Merged generations are on this branch: assess.yml force-adds each
+              # generation's overlay past the runs/ ignore, so a merged review
+              # leaves one here. An unmerged one does not, which is why the branch
+              # is checked below rather than trusted to be absent.
+              existing = sorted(pathlib.Path("runs").glob(f"{build}-gen*"))
+              gen = str(len(existing) + 1)
+
+          previous = ""
+          candidate = pathlib.Path(f"runs/{build}-gen{int(gen) - 1}/overlay.json")
+          if candidate.exists():
+              previous = str(candidate)
+
+          trigger = (os.environ.get("INPUT_TRIGGER") or "").strip()
+          if not trigger:
+              trigger = ("new_build" if os.environ["EVENT"] == "push"
+                         else "new_advisory_data")
+
+          for key, value in (("BUILD", build), ("GEN", gen),
+                             ("PREVIOUS", previous), ("TRIGGER", trigger),
+                             ("EXPLICIT", explicit)):
+              print(f"{key}={shlex.quote(value)}")
+          PY
+          )" || exit 1
+          eval "$RESOLVED"
+
+          # The fixture's snapshot is only acceptable for an explicitly named build,
+          # which is how the scenario run reaches it and a scheduled assessment does
+          # not.
+          ADVISORY="$(python3 -m tools.aaa.resolve --registry "$AAA_REGISTRY" \
+              --build-id "$BUILD" ${EXPLICIT:+--allow-synthetic} \
+              | sed -n 's/^advisory=//p')"
+          [[ -n "$ADVISORY" ]] || {
+            echo "::error::no advisory snapshot under ${AAA_REGISTRY}/advisory was"\
+                 "derived for ${BUILD}. An assessment pins CVE records, EPSS, KEV"\
+                 "and a scanner run from one, and a snapshot is built on the build"\
+                 "machine because the CVE databases live there:"\
+                 "\`just advisory-snapshot <build-id>\`, then commit"\
+                 "registry/advisory. See docs/content/en/verify/build.md#b-7-advisory-snapshot."
+            exit 1
+          }
+
+          {
+            echo "build_id=$BUILD"
+            echo "generation=$GEN"
+            echo "previous=$PREVIOUS"
+            echo "advisory=$ADVISORY"
+            echo "trigger=$TRIGGER"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Choose the skill runner
+        # Four transports, one contract. Priority: the Anthropic API key if present,
+        # then Bedrock: by bearer token if one is in the secrets, else by assumed
+        # role if one is configured, and the stub last, which keeps the loop
+        # runnable with zero secrets. The credential is scoped to the one step that
+        # runs Skills.
+        #
+        # The two Bedrock spellings are two different credentials and the runner
+        # already reads both (scripts/bedrock_runner.py: a bearer token needs no
+        # SDK and no STS call, a role needs boto3 and SigV4). Selecting only on the
+        # role meant a repository holding the token fell through to the stub, and a
+        # stub answer looks like a model answer that found nothing.
+        id: runner
+        env:
+          HAS_KEY: ${{ secrets.ANTHROPIC_API_KEY != '' }}
+          HAS_BEDROCK_TOKEN: ${{ secrets.AWS_BEARER_TOKEN_BEDROCK != '' }}
+          BEDROCK_ROLE: ${{ vars.AAA_BEDROCK_ROLE_ARN }}
+          MODEL_L2: ${{ vars.AAA_MODEL_L2 }}
+        run: |
+          if [[ "$HAS_KEY" == "true" ]]; then
+            echo "cmd=python3 scripts/anthropic_runner.py" >> "$GITHUB_OUTPUT"
+            echo "model=${MODEL_L2:-claude-haiku-4-5}" >> "$GITHUB_OUTPUT"
+            echo "transport=anthropic" >> "$GITHUB_OUTPUT"
+          elif [[ "$HAS_BEDROCK_TOKEN" == "true" || -n "$BEDROCK_ROLE" ]]; then
+            # Bedrock model/profile ids vary by region and account; the runner
+            # refuses to invent one, so the vars are required (checked below).
+            : "${MODEL_L2:?set repository variable AAA_MODEL_L2 to the Bedrock model or inference-profile id for L2}"
+            echo "cmd=python3 scripts/bedrock_runner.py" >> "$GITHUB_OUTPUT"
+            echo "model=${MODEL_L2}" >> "$GITHUB_OUTPUT"
+            echo "transport=bedrock" >> "$GITHUB_OUTPUT"
+            if [[ "$HAS_BEDROCK_TOKEN" == "true" ]]; then
+              echo "bedrock_auth=token" >> "$GITHUB_OUTPUT"
+            else
+              echo "bedrock_auth=role" >> "$GITHUB_OUTPUT"
+            fi
+          else
+            echo "cmd=python3 scripts/stub_runner.py" >> "$GITHUB_OUTPUT"
+            echo "model=stub" >> "$GITHUB_OUTPUT"
+            echo "transport=stub" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Configure AWS credentials for Bedrock
+        if: steps.runner.outputs.bedrock_auth == 'role'
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AAA_BEDROCK_ROLE_ARN }}
+          aws-region: ${{ vars.AAA_BEDROCK_REGION }}
+
+      - name: Install the Bedrock SDK
+        # Only the role path needs it. A bearer token is one header, so installing
+        # boto3 there would be a minute spent on an import nothing makes.
+        if: steps.runner.outputs.bedrock_auth == 'role'
+        run: pip install boto3
+
+      - name: Fetch the pinned OpenVEX reference implementation
+        # The document the pull request asks a human to approve is checked twice, and
+        # the second check needs a binary. Pinned by digest and fetched here rather
+        # than committed: it is 102 MB. Absence is a failure and never a skip, so this
+        # step failing stops the assessment instead of producing an unchecked document.
+        id: vexctl
+        run: |
+          ./scripts/fetch-vexctl.sh "$RUNNER_TEMP/vexctl-linux-amd64" "https://github.com/openvex/vexctl/releases/download/v0.4.4/vexctl-linux-amd64" "d315e2778af88b999ad4bba30a08aa2677ed701638e16c341b6d57b43c1e064d"
+          echo "bin=$RUNNER_TEMP/vexctl-linux-amd64" >> "$GITHUB_OUTPUT"
+
+      - name: Assess one generation
+        env:
+          AAA_SKILL_RUNNER: ${{ steps.runner.outputs.cmd }}
+          AAA_MODEL: ${{ steps.runner.outputs.model }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          AWS_BEARER_TOKEN_BEDROCK: ${{ secrets.AWS_BEARER_TOKEN_BEDROCK }}
+          AAA_MODEL_L2: ${{ vars.AAA_MODEL_L2 }}
+          AAA_MODEL_L3: ${{ vars.AAA_MODEL_L3 }}
+          AWS_REGION: ${{ vars.AAA_BEDROCK_REGION }}
+          BUILD: ${{ steps.resolve.outputs.build_id }}
+          GEN: ${{ steps.resolve.outputs.generation }}
+          TRIGGER: ${{ steps.resolve.outputs.trigger }}
+          ADVISORY: ${{ steps.resolve.outputs.advisory }}
+          PREVIOUS: ${{ steps.resolve.outputs.previous }}
+          AAA_VEXCTL: ${{ steps.vexctl.outputs.bin }}
+          # Who is speaking in the OpenVEX document. Taken from what the run already
+          # has: the repository this workflow is running in, which is also what the
+          # pull request is opened against, rather than invented here. There is no
+          # git identity to read: the one this job configures is set two steps later,
+          # for the commit, and is the bot rather than the author of the statements.
+          AAA_VEX_AUTHOR: https://github.com/${{ github.repository }}
+        run: |
+          ./scripts/assess-run.sh "$BUILD" "$GEN" "$TRIGGER" "runs/${BUILD}-gen${GEN}" "$ADVISORY" "${PREVIOUS}"
+
+      - name: Open the review pull request
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          BUILD: ${{ steps.resolve.outputs.build_id }}
+          GEN: ${{ steps.resolve.outputs.generation }}
+          BASE: ${{ github.event.repository.default_branch }}
+        run: |
+          RUN="runs/${BUILD}-gen${GEN}"
+          BRANCH="aaa/assess/${BUILD}-gen${GEN}"
+          git config user.name "aaa-bot[bot]"
+          git config user.email "aaa-bot@users.noreply.github.com"
+          # A generation already open for review is not something to overwrite:
+          # the branch push would be rejected as a non-fast-forward and the run
+          # would end in a git error about refs rather than about generations.
+          if git ls-remote --exit-code --heads origin "$BRANCH" >/dev/null 2>&1; then
+            echo "::error::${BRANCH} already exists. Generation ${GEN} of ${BUILD}"\
+                 "is open for review; merge or close it before assessing again." \
+                 "Generation numbering counts merged generations, so an open one"\
+                 "does not advance it."
+            exit 1
+          fi
+          # -C: a shared runner may still have the branch from an earlier run.
+          git switch -C "$BRANCH"
+          # The review surface, force-added past the runs/ ignore. runs/ is scratch
+          # and re-derivable; these are what a reviewer reads and what approval
+          # recording rebuilds from.
+          # openvex.json is on the branch because approval happens on this pull
+          # request and the OpenVEX document is part of what is being approved. Its
+          # two verdicts travel with it: a document a reviewer can see but whose
+          # checks they cannot is a document they have to take on trust.
+          # registration.json and normalized.index.json are here because merging
+          # records the document into the registry, and that has to establish which
+          # registration this generation was assessed against and that the document
+          # is this overlay's. The index is the run's own: it carries the identifier
+          # registry applied on top of the registered one, which is what the
+          # document's products were resolved against, so the registry entry's copy
+          # cannot answer for it (tools/aaa/register_vex.py).
+          git add -f "$RUN/scored.jsonl" "$RUN/manifest.json" \
+                     "$RUN/metrics.json" "$RUN/overlay.json" \
+                     "$RUN/openvex.json" "$RUN/openvex-check.json" \
+                     "$RUN/registration.json" "$RUN/normalized.index.json" \
+                     "$RUN/summary.md" "$RUN/pr-body.md"
+          # Written only where the run carries a scan to measure reach against.
+          [[ -f "$RUN/openvex-consumer.json" ]] && git add -f "$RUN/openvex-consumer.json"
+          [[ -d "$RUN/delta" ]] && git add -f "$RUN"/delta
+          git commit -m "assessment: ${BUILD} generation ${GEN}"
+          git push -u origin "$BRANCH"
+          # No label. It has to exist in the repository before it can be applied, so
+          # on a fresh remote the labelled attempt fails and the fallback succeeds,
+          # which means the first assessment ever run logs an error that is not one.
+          # Nothing reads the label; add it in the UI if a reviewer wants to filter.
+          gh pr create \
+            --title "assessment: ${BUILD} generation ${GEN}" \
+            --body-file "$RUN/pr-body.md" \
+            --base "$BASE" --head "$BRANCH"
+
+      - name: Summary
+        run: cat "runs/${{ steps.resolve.outputs.build_id }}-gen${{ steps.resolve.outputs.generation }}/summary.md" >> "$GITHUB_STEP_SUMMARY"

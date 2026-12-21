@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:assessment-automation:schema:aaa.crosscheck/1",
+  "title": "The labelled union of the primary assessment and a scanner",
+  "description": "Never an intersection. Requiring both to agree would discard the primary-only findings, and those are the ones nothing else catches. Labels route rather than decide, and the confidence tier says what a match rests on: an identity a CPE or purl asserted, a name that matched and nothing else, or another distro's package.\n\nInternal: our pipeline writes this for itself. It is not part of the bundle specification, and no consumer's decision rests on it.",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "aaa.crosscheck/1"
+    },
+    "labels": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "integer"
+      }
+    },
+    "by_evidence_confidence": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "integer"
+      }
+    },
+    "scanner_findings_with_a_build_patch": {
+      "type": [
+        "integer",
+        "array"
+      ]
+    },
+    "suppressed_by_primary_vex": {
+      "type": [
+        "integer",
+        "array"
+      ]
+    },
+    "scanner_components": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "scanner_findings": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "confidence_note": {
+      "type": "string"
+    },
+    "note": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema",
+    "labels"
+  ],
+  "additionalProperties": false
+}

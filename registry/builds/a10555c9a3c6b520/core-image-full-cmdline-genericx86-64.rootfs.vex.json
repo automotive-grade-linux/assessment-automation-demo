@@ -1,0 +1,3088 @@
+{
+  "version": "1",
+  "package": [
+    {
+      "name": "nfs-utils",
+      "layer": "meta",
+      "version": "2.8.7",
+      "products": [
+        {
+          "product": "nfs-utils",
+          "cvesInRecord": "No"
+        }
+      ],
+      "cpes": [
+        "cpe:2.3:*:*:nfs-utils:2.8.7:*:*:*:*:*:*:*"
+      ],
+      "issue": []
+    },
+    {
+      "name": "bash",
+      "layer": "meta",
+      "version": "5.3",
+      "products": [
+        {
+          "product": "bash",
+          "cvesInRecord": "No"
+        }
+      ],
+      "cpes": [
+        "cpe:2.3:*:*:bash:5.3:*:*:*:*:*:*:*"
+      ],
+      "issue": []
+    },
+    {
+      "name": "sudo",
+      "layer": "meta",
+      "version": "1.9.17p2",
+      "products": [
+        {
+          "product": "sudo",
+          "cvesInRecord": "No"
+        }
+      ],
+      "cpes": [
+        "cpe:2.3:*:gratisoft:sudo:1.9.17p2:*:*:*:*:*:*:*",
+        "cpe:2.3:*:sudo:sudo:1.9.17p2:*:*:*:*:*:*:*",
+        "cpe:2.3:*:sudo_project:sudo:1.9.17p2:*:*:*:*:*:*:*",
+        "cpe:2.3:*:todd_miller:sudo:1.9.17p2:*:*:*:*:*:*:*"
+      ],
+      "issue": [
+        {
+          "id": "CVE-2026-35535",
+          "status": "Patched",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-35535",
+          "detail": "fix-file-included",
+          "patch-file": [
+            "/workdir/layers/openembedded-core/meta/recipes-extended/sudo/files/CVE-2026-35535.patch"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "base-files",
+      "layer": "meta",
+      "version": "3.0.14",
+      "products": [
+        {
+          "product": "base-files",
+          "cvesInRecord": "No"
+        }
+      ],
+      "cpes": [
+        "cpe:2.3:*:*:base-files:3.0.14:*:*:*:*:*:*:*"
+      ],
+      "issue": [
+        {
+          "id": "CVE-2018-6557",
+          "status": "Ignored",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2018-6557",
+          "detail": "not-applicable-platform",
+          "description": "Ubuntu specific motd update code"
+        }
+      ]
+    },
+    {
+      "name": "systemd",
+      "layer": "meta",
+      "version": "1_259.5",
+      "products": [
+        {
+          "product": "systemd",
+          "cvesInRecord": "No"
+        }
+      ],
+      "cpes": [
+        "cpe:2.3:*:*:systemd:259.5:*:*:*:*:*:*:*"
+      ],
+      "issue": [
+        {
+          "id": "CVE-2019-3815",
+          "status": "Ignored",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2019-3815",
+          "detail": "not-applicable-platform",
+          "description": "only applied to RHEL"
+        },
+        {
+          "id": "CVE-2026-40223",
+          "status": "Patched",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-40223",
+          "detail": "fixed-version",
+          "description": "fixed in 259.2"
+        },
+        {
+          "id": "CVE-2026-40224",
+          "status": "Patched",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-40224",
+          "detail": "fixed-version",
+          "description": "fixed in 259.3"
+        },
+        {
+          "id": "CVE-2026-40225",
+          "status": "Patched",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-40225",
+          "detail": "fixed-version",
+          "description": "fixed in 259.5"
+        },
+        {
+          "id": "CVE-2026-40226",
+          "status": "Patched",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-40226",
+          "detail": "fixed-version",
+          "description": "fixed in 259.4"
+        }
+      ]
+    },
+    {
+      "name": "net-tools",
+      "layer": "meta",
+      "version": "2.10",
+      "products": [
+        {
+          "product": "net-tools",
+          "cvesInRecord": "No"
+        }
+      ],
+      "cpes": [
+        "cpe:2.3:*:*:net-tools:2.10:*:*:*:*:*:*:*"
+      ],
+      "issue": [
+        {
+          "id": "CVE-2025-46836",
+          "status": "Patched",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2025-46836",
+          "detail": "fix-file-included",
+          "patch-file": [
+            "/workdir/layers/openembedded-core/meta/recipes-extended/net-tools/net-tools/CVE-2025-46836-01.patch",
+            "/workdir/layers/openembedded-core/meta/recipes-extended/net-tools/net-tools/CVE-2025-46836-02.patch"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "elfutils",
+      "layer": "meta",
+      "version": "0.194",
+      "products": [
+        {
+          "product": "elfutils",
+          "cvesInRecord": "No"
+        }
+      ],
+      "cpes": [
+        "cpe:2.3:*:*:elfutils:0.194:*:*:*:*:*:*:*"
+      ],
+      "issue": []
+    },
+    {
+      "name": "libtirpc",
+      "layer": "meta",
+      "version": "1.3.7",
+      "products": [
+        {
+          "product": "libtirpc",
+          "cvesInRecord": "No"
+        }
+      ],
+      "cpes": [
+        "cpe:2.3:*:*:libtirpc:1.3.7:*:*:*:*:*:*:*"
+      ],
+      "issue": []
+    },
+    {
+      "name": "grub",
+      "layer": "meta",
+      "version": "2.14",
+      "products": [
+        {
+          "product": "grub2",
+          "cvesInRecord": "No"
+        }
+      ],
+      "cpes": [
+        "cpe:2.3:*:*:grub2:2.14:*:*:*:*:*:*:*"
+      ],
+      "issue": [
+        {
+          "id": "CVE-2019-14865",
+          "status": "Ignored",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2019-14865",
+          "detail": "not-applicable-platform",
+          "description": "applies only to RHEL"
+        },
+        {
+          "id": "CVE-2023-4001",
+          "status": "Ignored",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2023-4001",
+          "detail": "not-applicable-platform",
+          "description": "Applies only to RHEL/Fedora"
+        },
+        {
+          "id": "CVE-2024-1048",
+          "status": "Ignored",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2024-1048",
+          "detail": "not-applicable-platform",
+          "description": "Applies only to RHEL/Fedora"
+        },
+        {
+          "id": "CVE-2024-2312",
+          "status": "Ignored",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2024-2312",
+          "detail": "not-applicable-platform",
+          "description": "Applies only to Ubuntu"
+        },
+        {
+          "id": "CVE-2024-49504",
+          "status": "Ignored",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2024-49504",
+          "detail": "not-applicable-platform",
+          "description": "Applies only to SUSE"
+        },
+        {
+          "id": "CVE-2025-54770",
+          "status": "Patched",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2025-54770",
+          "detail": "fixed-version",
+          "description": "fixed since 2.14"
+        },
+        {
+          "id": "CVE-2025-54771",
+          "status": "Patched",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2025-54771",
+          "detail": "fixed-version",
+          "description": "fixed since 2.14"
+        },
+        {
+          "id": "CVE-2025-61661",
+          "status": "Patched",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2025-61661",
+          "detail": "fixed-version",
+          "description": "fixed since 2.14"
+        },
+        {
+          "id": "CVE-2025-61662",
+          "status": "Patched",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2025-61662",
+          "detail": "fixed-version",
+          "description": "fixed since 2.14"
+        },
+        {
+          "id": "CVE-2025-61663",
+          "status": "Patched",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2025-61663",
+          "detail": "fixed-version",
+          "description": "fixed since 2.14"
+        },
+        {
+          "id": "CVE-2025-61664",
+          "status": "Patched",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2025-61664",
+          "detail": "fixed-version",
+          "description": "fixed since 2.14"
+        }
+      ]
+    },
+    {
+      "name": "kmod",
+      "layer": "meta",
+      "version": "34.2",
+      "products": [
+        {
+          "product": "kmod",
+          "cvesInRecord": "No"
+        }
+      ],
+      "cpes": [
+        "cpe:2.3:*:*:kmod:34.2:*:*:*:*:*:*:*"
+      ],
+      "issue": []
+    },
+    {
+      "name": "iproute2",
+      "layer": "meta",
+      "version": "6.19.0",
+      "products": [
+        {
+          "product": "iproute2",
+          "cvesInRecord": "No"
+        }
+      ],
+      "cpes": [
+        "cpe:2.3:*:*:iproute2:6.19.0:*:*:*:*:*:*:*"
+      ],
+      "issue": []
+    },
+    {
+      "name": "sed",
+      "layer": "meta",
+      "version": "4.10",
+      "products": [
+        {
+          "product": "sed",
+          "cvesInRecord": "No"
+        }
+      ],
+      "cpes": [
+        "cpe:2.3:*:*:sed:4.10:*:*:*:*:*:*:*"
+      ],
+      "issue": []
+    },
+    {
+      "name": "sqlite3",
+      "layer": "meta",
+      "version": "3_3.51.3",
+      "products": [
+        {
+          "product": "sqlite",
+          "cvesInRecord": "No"
+        }
+      ],
+      "cpes": [
+        "cpe:2.3:*:*:sqlite:3.51.3:*:*:*:*:*:*:*"
+      ],
+      "issue": [
+        {
+          "id": "CVE-2026-11822",
+          "status": "Patched",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-11822",
+          "detail": "fix-file-included",
+          "patch-file": [
+            "/workdir/layers/openembedded-core/meta/recipes-support/sqlite/sqlite3/CVE-2026-11822_CVE-2026-11824.patch"
+          ]
+        },
+        {
+          "id": "CVE-2026-11824",
+          "status": "Patched",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-11824",
+          "detail": "fix-file-included",
+          "patch-file": [
+            "/workdir/layers/openembedded-core/meta/recipes-support/sqlite/sqlite3/CVE-2026-11822_CVE-2026-11824.patch"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "systemd-serialgetty",
+      "layer": "meta",
+      "version": "1.0",
+      "products": [
+        {
+          "product": "systemd-serialgetty",
+          "cvesInRecord": "No"
+        }
+      ],
+      "cpes": [
+        "cpe:2.3:*:*:systemd-serialgetty:1.0:*:*:*:*:*:*:*"
+      ],
+      "issue": []
+    },
+    {
+      "name": "libarchive",
+      "layer": "meta",
+      "version": "3.8.7",
+      "products": [
+        {
+          "product": "libarchive",
+          "cvesInRecord": "No"
+        }
+      ],
+      "cpes": [
+        "cpe:2.3:*:*:libarchive:3.8.7:*:*:*:*:*:*:*"
+      ],
+      "issue": [
+        {
+          "id": "CVE-2026-4426",
+          "status": "Patched",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-4426",
+          "detail": "fixed-version",
+          "description": "fixed since 3.8.7"
+        },
+        {
+          "id": "CVE-2026-5121",
+          "status": "Patched",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-5121",
+          "detail": "fixed-version",
+          "description": "fixed since 3.8.7"
+        },
+        {
+          "id": "CVE-2026-5745",
+          "status": "Patched",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-5745",
+          "detail": "fixed-version",
+          "description": "fixed since 3.8.6"
+        }
+      ]
+    },
+    {
+      "name": "ethtool",
+      "layer": "meta",
+      "version": "6.19",
+      "products": [
+        {
+          "product": "ethtool",
+          "cvesInRecord": "No"
+        }
+      ],
+      "cpes": [
+        "cpe:2.3:*:*:ethtool:6.19:*:*:*:*:*:*:*"
+      ],
+      "issue": []
+    },
+    {
+      "name": "makedevs",
+      "layer": "meta",
+      "version": "1.0.1",
+      "products": [
+        {
+          "product": "makedevs",
+          "cvesInRecord": "No"
+        }
+      ],
+      "cpes": [
+        "cpe:2.3:*:*:makedevs:1.0.1:*:*:*:*:*:*:*"
+      ],
+      "issue": []
+    },
+    {
+      "name": "libsolv",
+      "layer": "meta",
+      "version": "0.7.36",
+      "products": [
+        {
+          "product": "libsolv",
+          "cvesInRecord": "No"
+        }
+      ],
+      "cpes": [
+        "cpe:2.3:*:*:libsolv:0.7.36:*:*:*:*:*:*:*"
+      ],
+      "issue": [
+        {
+          "id": "CVE-2026-9149",
+          "status": "Patched",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-9149",
+          "detail": "fix-file-included",
+          "patch-file": [
+            "/workdir/layers/openembedded-core/meta/recipes-extended/libsolv/libsolv/CVE-2026-9149.patch"
+          ]
+        },
+        {
+          "id": "CVE-2026-9150",
+          "status": "Patched",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-9150",
+          "detail": "fix-file-included",
+          "patch-file": [
+            "/workdir/layers/openembedded-core/meta/recipes-extended/libsolv/libsolv/CVE-2026-9150.patch"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "libpcre2",
+      "layer": "meta",
+      "version": "10.47",
+      "products": [
+        {
+          "product": "pcre2",
+          "cvesInRecord": "No"
+        }
+      ],
+      "cpes": [
+        "cpe:2.3:*:*:pcre2:10.47:*:*:*:*:*:*:*"
+      ],
+      "issue": []
+    },
+    {
+      "name": "packagegroup-core-boot",
+      "layer": "meta",
+      "version": "1.0",
+      "products": [],
+      "cpes": [],
+      "issue": []
+    },
+    {
+      "name": "acl",
+      "layer": "meta",
+      "version": "2.3.2",
+      "products": [
+        {
+          "product": "acl",
+          "cvesInRecord": "No"
+        }
+      ],
+      "cpes": [
+        "cpe:2.3:*:*:acl:2.3.2:*:*:*:*:*:*:*"
+      ],
+      "issue": []
+    },
+    {
+      "name": "coreutils",
+      "layer": "meta",
+      "version": "9.10",
+      "products": [
+        {
+          "product": "coreutils",
+          "cvesInRecord": "No"
+        }
+      ],
+      "cpes": [
+        "cpe:2.3:*:gnu:coreutils:9.10:*:*:*:*:*:*:*"
+      ],
+      "issue": [
+        {
+          "id": "CVE-2016-2781",
+          "status": "Ignored",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2016-2781",
+          "detail": "disputed",
+          "description": "runcon is not really a sandbox command, use `runcon ... setsid ...` to avoid this particular issue."
+        }
+      ]
+    },
+    {
+      "name": "grub-efi",
+      "layer": "meta",
+      "version": "2.14",
+      "products": [
+        {
+          "product": "grub2",
+          "cvesInRecord": "No"
+        }
+      ],
+      "cpes": [
+        "cpe:2.3:*:*:grub2:2.14:*:*:*:*:*:*:*"
+      ],
+      "issue": [
+        {
+          "id": "CVE-2019-14865",
+          "status": "Ignored",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2019-14865",
+          "detail": "not-applicable-platform",
+          "description": "applies only to RHEL"
+        },
+        {
+          "id": "CVE-2023-4001",
+          "status": "Ignored",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2023-4001",
+          "detail": "not-applicable-platform",
+          "description": "Applies only to RHEL/Fedora"
+        },
+        {
+          "id": "CVE-2024-1048",
+          "status": "Ignored",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2024-1048",
+          "detail": "not-applicable-platform",
+          "description": "Applies only to RHEL/Fedora"
+        },
+        {
+          "id": "CVE-2024-2312",
+          "status": "Ignored",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2024-2312",
+          "detail": "not-applicable-platform",
+          "description": "Applies only to Ubuntu"
+        },
+        {
+          "id": "CVE-2024-49504",
+          "status": "Ignored",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2024-49504",
+          "detail": "not-applicable-platform",
+          "description": "Applies only to SUSE"
+        },
+        {
+          "id": "CVE-2025-54770",
+          "status": "Patched",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2025-54770",
+          "detail": "fixed-version",
+          "description": "fixed since 2.14"
+        },
+        {
+          "id": "CVE-2025-54771",
+          "status": "Patched",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2025-54771",
+          "detail": "fixed-version",
+          "description": "fixed since 2.14"
+        },
+        {
+          "id": "CVE-2025-61661",
+          "status": "Patched",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2025-61661",
+          "detail": "fixed-version",
+          "description": "fixed since 2.14"
+        },
+        {
+          "id": "CVE-2025-61662",
+          "status": "Patched",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2025-61662",
+          "detail": "fixed-version",
+          "description": "fixed since 2.14"
+        },
+        {
+          "id": "CVE-2025-61663",
+          "status": "Patched",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2025-61663",
+          "detail": "fixed-version",
+          "description": "fixed since 2.14"
+        },
+        {
+          "id": "CVE-2025-61664",
+          "status": "Patched",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2025-61664",
+          "detail": "fixed-version",
+          "description": "fixed since 2.14"
+        }
+      ]
+    },
+    {
+      "name": "glib-2.0",
+      "layer": "meta",
+      "version": "1_2.88.2",
+      "products": [
+        {
+          "product": "glib",
+          "cvesInRecord": "No"
+        }
+      ],
+      "cpes": [
+        "cpe:2.3:*:*:glib:2.88.2:*:*:*:*:*:*:*"
+      ],
+      "issue": [
+        {
+          "id": "CVE-2026-58016",
+          "status": "Patched",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-58016",
+          "detail": "fix-file-included",
+          "patch-file": [
+            "/workdir/layers/openembedded-core/meta/recipes-core/glib-2.0/files/CVE-2026-58016-1.patch",
+            "/workdir/layers/openembedded-core/meta/recipes-core/glib-2.0/files/CVE-2026-58016-2.patch"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "packagegroup-core-full-cmdline",
+      "layer": "meta",
+      "version": "1.0",
+      "products": [],
+      "cpes": [],
+      "issue": []
+    },
+    {
+      "name": "zlib",
+      "layer": "meta",
+      "version": "1.3.2",
+      "products": [
+        {
+          "product": "zlib",
+          "cvesInRecord": "No"
+        }
+      ],
+      "cpes": [
+        "cpe:2.3:*:zlib:zlib:1.3.2:*:*:*:*:*:*:*",
+        "cpe:2.3:*:gnu:zlib:1.3.2:*:*:*:*:*:*:*"
+      ],
+      "issue": []
+    },
+    {
+      "name": "patch",
+      "layer": "meta",
+      "version": "2.8",
+      "products": [
+        {
+          "product": "patch",
+          "cvesInRecord": "No"
+        }
+      ],
+      "cpes": [
+        "cpe:2.3:*:*:patch:2.8:*:*:*:*:*:*:*"
+      ],
+      "issue": []
+    },
+    {
+      "name": "shared-mime-info",
+      "layer": "meta",
+      "version": "2.4",
+      "products": [
+        {
+          "product": "shared-mime-info",
+          "cvesInRecord": "No"
+        }
+      ],
+      "cpes": [
+        "cpe:2.3:*:*:shared-mime-info:2.4:*:*:*:*:*:*:*"
+      ],
+      "issue": []
+    },
+    {
+      "name": "grub-bootconf",
+      "layer": "meta",
+      "version": "1.00",
+      "products": [
+        {
+          "product": "grub-bootconf",
+          "cvesInRecord": "No"
+        }
+      ],
+      "cpes": [
+        "cpe:2.3:*:*:grub-bootconf:1.00:*:*:*:*:*:*:*"
+      ],
+      "issue": []
+    },
+    {
+      "name": "os-release",
+      "layer": "meta",
+      "version": "1.0",
+      "products": [
+        {
+          "product": "os-release",
+          "cvesInRecord": "No"
+        }
+      ],
+      "cpes": [
+        "cpe:2.3:*:*:os-release:1.0:*:*:*:*:*:*:*"
+      ],
+      "issue": []
+    },
+    {
+      "name": "libxcrypt",
+      "layer": "meta",
+      "version": "4.5.2",
+      "products": [
+        {
+          "product": "libxcrypt",
+          "cvesInRecord": "No"
+        }
+      ],
+      "cpes": [
+        "cpe:2.3:*:*:libxcrypt:4.5.2:*:*:*:*:*:*:*"
+      ],
+      "issue": []
+    },
+    {
+      "name": "libxdmcp",
+      "layer": "meta",
+      "version": "1_1.1.5",
+      "products": [
+        {
+          "product": "libxdmcp",
+          "cvesInRecord": "No"
+        }
+      ],
+      "cpes": [
+        "cpe:2.3:*:*:libxdmcp:1.1.5:*:*:*:*:*:*:*"
+      ],
+      "issue": []
+    },
+    {
+      "name": "grep",
+      "layer": "meta",
+      "version": "3.12",
+      "products": [
+        {
+          "product": "grep",
+          "cvesInRecord": "No"
+        }
+      ],
+      "cpes": [
+        "cpe:2.3:*:*:grep:3.12:*:*:*:*:*:*:*"
+      ],
+      "issue": []
+    },
+    {
+      "name": "perl",
+      "layer": "meta",
+      "version": "5.42.0",
+      "products": [
+        {
+          "product": "perl",
+          "cvesInRecord": "No"
+        }
+      ],
+      "cpes": [
+        "cpe:2.3:*:*:perl:5.42.0:*:*:*:*:*:*:*"
+      ],
+      "issue": [
+        {
+          "id": "CVE-2026-4176",
+          "status": "Ignored",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-4176",
+          "detail": "not-applicable-config",
+          "description": "we do not use the vendorered zlib"
+        },
+        {
+          "id": "CVE-2026-8376",
+          "status": "Patched",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-8376",
+          "detail": "fix-file-included",
+          "patch-file": [
+            "/workdir/layers/openembedded-core/meta/recipes-devtools/perl/files/CVE-2026-8376-01.patch",
+            "/workdir/layers/openembedded-core/meta/recipes-devtools/perl/files/CVE-2026-8376-02.patch"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "ed",
+      "layer": "meta",
+      "version": "1.22.5",
+      "products": [
+        {
+          "product": "ed",
+          "cvesInRecord": "No"
+        }
+      ],
+      "cpes": [
+        "cpe:2.3:*:gnu:ed:1.22.5:*:*:*:*:*:*:*"
+      ],
+      "issue": []
+    },
+    {
+      "name": "cracklib",
+      "layer": "meta",
+      "version": "2.10.3",
+      "products": [
+        {
+          "product": "cracklib",
+          "cvesInRecord": "No"
+        }
+      ],
+      "cpes": [
+        "cpe:2.3:*:*:cracklib:2.10.3:*:*:*:*:*:*:*"
+      ],
+      "issue": []
+    },
+    {
+      "name": "libpam",
+      "layer": "meta",
+      "version": "1.7.2",
+      "products": [
+        {
+          "product": "linux-pam",
+          "cvesInRecord": "No"
+        }
+      ],
+      "cpes": [
+        "cpe:2.3:*:*:linux-pam:1.7.2:*:*:*:*:*:*:*"
+      ],
+      "issue": [
+        {
+          "id": "CVE-2024-10041",
+          "status": "Patched",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2024-10041",
+          "detail": "fixed-version",
+          "description": "fixed since v1.6.1"
+        }
+      ]
+    },
+    {
+      "name": "opkg-utils",
+      "layer": "meta",
+      "version": "0.7.0",
+      "products": [
+        {
+          "product": "opkg-utils",
+          "cvesInRecord": "No"
+        }
+      ],
+      "cpes": [
+        "cpe:2.3:*:*:opkg-utils:0.7.0:*:*:*:*:*:*:*"
+      ],
+      "issue": []
+    },
+    {
+      "name": "psplash",
+      "layer": "meta",
+      "version": "0.1+git",
+      "products": [
+        {
+          "product": "psplash",
+          "cvesInRecord": "No"
+        }
+      ],
+      "cpes": [
+        "cpe:2.3:*:*:psplash:0.1:*:*:*:*:*:*:*"
+      ],
+      "issue": []
+    },
+    {
+      "name": "kbd",
+      "layer": "meta",
+      "version": "2.9.0",
+      "products": [
+        {
+          "product": "kbd",
+          "cvesInRecord": "No"
+        }
+      ],
+      "cpes": [
+        "cpe:2.3:*:*:kbd:2.9.0:*:*:*:*:*:*:*"
+      ],
+      "issue": []
+    },
+    {
+      "name": "libgcc",
+      "layer": "meta",
+      "version": "15.3.0",
+      "products": [
+        {
+          "product": "gcc",
+          "cvesInRecord": "No"
+        }
+      ],
+      "cpes": [
+        "cpe:2.3:*:*:gcc:15.3.0:*:*:*:*:*:*:*"
+      ],
+      "issue": [
+        {
+          "id": "CVE-2023-4039",
+          "status": "Patched",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2023-4039",
+          "detail": "fixed-version",
+          "description": "Fixed from version 14.0+"
+        }
+      ]
+    },
+    {
+      "name": "xz",
+      "layer": "meta",
+      "version": "5.8.2",
+      "products": [
+        {
+          "product": "xz",
+          "cvesInRecord": "No"
+        }
+      ],
+      "cpes": [
+        "cpe:2.3:*:*:xz:5.8.2:*:*:*:*:*:*:*"
+      ],
+      "issue": [
+        {
+          "id": "CVE-2024-47611",
+          "status": "Patched",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2024-47611",
+          "detail": "fixed-version",
+          "description": "fixed in 5.6.3 and Windows-specific"
+        },
+        {
+          "id": "CVE-2025-31115",
+          "status": "Patched",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2025-31115",
+          "detail": "fixed-version",
+          "description": "fixed in 5.8.1"
+        },
+        {
+          "id": "CVE-2025-58058",
+          "status": "Ignored",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2025-58058",
+          "detail": "cpe-incorrect",
+          "description": "this is specific to the Go xz module"
+        },
+        {
+          "id": "CVE-2026-34743",
+          "status": "Patched",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-34743",
+          "detail": "fix-file-included",
+          "patch-file": [
+            "/workdir/layers/openembedded-core/meta/recipes-extended/xz/xz/0001-liblzma-Fix-a-buffer-overflow-in-lzma_index_append.patch"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "openssh",
+      "layer": "meta",
+      "version": "10.3p1",
+      "products": [
+        {
+          "product": "openssh",
+          "cvesInRecord": "No"
+        }
+      ],
+      "cpes": [
+        "cpe:2.3:*:*:openssh:10.3p1:*:*:*:*:*:*:*"
+      ],
+      "issue": [
+        {
+          "id": "CVE-2007-2768",
+          "status": "Ignored",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2007-2768",
+          "detail": "not-applicable-config",
+          "description": "This CVE is specific to OpenSSH with the pam opie which we don't build/use here."
+        },
+        {
+          "id": "CVE-2008-3844",
+          "status": "Ignored",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2008-3844",
+          "detail": "not-applicable-platform",
+          "description": "Only applies to some distributed RHEL binaries."
+        },
+        {
+          "id": "CVE-2014-9278",
+          "status": "Ignored",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2014-9278",
+          "detail": "not-applicable-platform",
+          "description": "This CVE is specific to OpenSSH server, as used in Fedora and Red Hat Enterprise Linux 7 and when running in a Kerberos environment"
+        },
+        {
+          "id": "CVE-2023-51767",
+          "status": "Ignored",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2023-51767",
+          "detail": "upstream-wontfix",
+          "description": "It was demonstrated on modified sshd and does not exist in upstream openssh https://bugzilla.mindrot.org/show_bug.cgi?id=3656#c1."
+        },
+        {
+          "id": "CVE-2026-3497",
+          "status": "Ignored",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-3497",
+          "detail": "not-applicable-platform",
+          "description": "Only affects GSSAPI Key Exchange patches used by some Linux distributions and does not exist in upstream openssh."
+        },
+        {
+          "id": "CVE-2026-59995",
+          "status": "Patched",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-59995",
+          "detail": "fix-file-included",
+          "patch-file": [
+            "/workdir/layers/openembedded-core/meta/recipes-connectivity/openssh/openssh/CVE-2026-59995.patch"
+          ]
+        },
+        {
+          "id": "CVE-2026-59996",
+          "status": "Patched",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-59996",
+          "detail": "fix-file-included",
+          "patch-file": [
+            "/workdir/layers/openembedded-core/meta/recipes-connectivity/openssh/openssh/CVE-2026-59996.patch"
+          ]
+        },
+        {
+          "id": "CVE-2026-59997",
+          "status": "Patched",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-59997",
+          "detail": "fix-file-included",
+          "patch-file": [
+            "/workdir/layers/openembedded-core/meta/recipes-connectivity/openssh/openssh/CVE-2026-59997.patch"
+          ]
+        },
+        {
+          "id": "CVE-2026-59998",
+          "status": "Ignored",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-59998",
+          "detail": "not-applicable-config",
+          "description": "GSSAPI/Kerberos support is disabled in the default OpenSSH configuration"
+        },
+        {
+          "id": "CVE-2026-59999",
+          "status": "Patched",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-59999",
+          "detail": "fix-file-included",
+          "patch-file": [
+            "/workdir/layers/openembedded-core/meta/recipes-connectivity/openssh/openssh/CVE-2026-59999.patch"
+          ]
+        },
+        {
+          "id": "CVE-2026-60000",
+          "status": "Patched",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-60000",
+          "detail": "fix-file-included",
+          "patch-file": [
+            "/workdir/layers/openembedded-core/meta/recipes-connectivity/openssh/openssh/CVE-2026-60000.patch"
+          ]
+        },
+        {
+          "id": "CVE-2026-60001",
+          "status": "Patched",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-60001",
+          "detail": "fix-file-included",
+          "patch-file": [
+            "/workdir/layers/openembedded-core/meta/recipes-connectivity/openssh/openssh/CVE-2026-60001.patch"
+          ]
+        },
+        {
+          "id": "CVE-2026-60002",
+          "status": "Patched",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-60002",
+          "detail": "fix-file-included",
+          "patch-file": [
+            "/workdir/layers/openembedded-core/meta/recipes-connectivity/openssh/openssh/CVE-2026-60002.patch"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "bc",
+      "layer": "meta",
+      "version": "1.08.2",
+      "products": [
+        {
+          "product": "bc",
+          "cvesInRecord": "No"
+        }
+      ],
+      "cpes": [
+        "cpe:2.3:*:gnu:bc:1.08.2:*:*:*:*:*:*:*"
+      ],
+      "issue": []
+    },
+    {
+      "name": "rpcbind",
+      "layer": "meta",
+      "version": "1.2.8",
+      "products": [
+        {
+          "product": "rpcbind",
+          "cvesInRecord": "No"
+        }
+      ],
+      "cpes": [
+        "cpe:2.3:*:*:rpcbind:1.2.8:*:*:*:*:*:*:*"
+      ],
+      "issue": []
+    },
+    {
+      "name": "libcap",
+      "layer": "meta",
+      "version": "2.77",
+      "products": [
+        {
+          "product": "libcap",
+          "cvesInRecord": "No"
+        }
+      ],
+      "cpes": [
+        "cpe:2.3:*:*:libcap:2.77:*:*:*:*:*:*:*"
+      ],
+      "issue": [
+        {
+          "id": "CVE-2026-4878",
+          "status": "Patched",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-4878",
+          "detail": "fix-file-included",
+          "patch-file": [
+            "/workdir/layers/openembedded-core/meta/recipes-support/libcap/files/CVE-2026-4878.patch"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "linux-yocto",
+      "layer": "meta",
+      "version": "6.18.39+git",
+      "products": [
+        {
+          "product": "linux_kernel",
+          "cvesInRecord": "No"
+        },
+        {
+          "product": "linux",
+          "cvesInRecord": "No"
+        }
+      ],
+      "cpes": [
+        "cpe:2.3:*:*:linux_kernel:6.18.39:*:*:*:*:*:*:*",
+        "cpe:2.3:*:linux:linux:6.18.39:*:*:*:*:*:*:*"
+      ],
+      "issue": [
+        {
+          "id": "CVE-1999-0656",
+          "status": "Ignored",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-1999-0656",
+          "detail": "not-applicable-config",
+          "description": "specific to ugidd, part of the old user-mode NFS server"
+        },
+        {
+          "id": "CVE-2006-2932",
+          "status": "Ignored",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2006-2932",
+          "detail": "not-applicable-platform",
+          "description": "specific to RHEL"
+        },
+        {
+          "id": "CVE-2007-2764",
+          "status": "Ignored",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2007-2764",
+          "detail": "not-applicable-platform",
+          "description": "specific to Sun/Brocade SilkWorm switches"
+        },
+        {
+          "id": "CVE-2007-4998",
+          "status": "Ignored",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2007-4998",
+          "detail": "cpe-incorrect",
+          "description": "a historic cp bug, no longer an issue as per https://bugzilla.redhat.com/show_bug.cgi?id=356471#c5"
+        },
+        {
+          "id": "CVE-2008-2544",
+          "status": "Ignored",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2008-2544",
+          "detail": "disputed",
+          "description": "not an issue as per https://bugzilla.redhat.com/show_bug.cgi?id=449089#c22"
+        },
+        {
+          "id": "CVE-2010-0298",
+          "status": "Patched",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2010-0298",
+          "detail": "fixed-version",
+          "description": "2.6.34 (1871c6)"
+        },
+        {
+          "id": "CVE-2014-2648",
+          "status": "Ignored",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2014-2648",
+          "detail": "cpe-incorrect",
+          "description": "not Linux"
+        },
+        {
+          "id": "CVE-2014-8171",
+          "status": "Patched",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2014-8171",
+          "detail": "fixed-version",
+          "description": "Fixed from version 3.12rc1"
+        },
+        {
+          "id": "CVE-2016-0774",
+          "status": "Ignored",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2016-0774",
+          "detail": "ignored",
+          "description": "result of incomplete backport"
+        },
+        {
+          "id": "CVE-2016-3695",
+          "status": "Ignored",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2016-3695",
+          "detail": "not-applicable-platform",
+          "description": "specific to RHEL with securelevel patches"
+        },
+        {
+          "id": "CVE-2016-3699",
+          "status": "Ignored",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2016-3699",
+          "detail": "not-applicable-platform",
+          "description": "specific to RHEL with securelevel patches"
+        },
+        {
+          "id": "CVE-2017-1000255",
+          "status": "Patched",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2017-1000255",
+          "detail": "fixed-version",
+          "description": "Fixed from version 4.14rc5"
+        },
+        {
+          "id": "CVE-2017-1000377",
+          "status": "Ignored",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2017-1000377",
+          "detail": "not-applicable-platform",
+          "description": "GRSecurity specific"
+        },
+        {
+          "id": "CVE-2017-6264",
+          "status": "Ignored",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2017-6264",
+          "detail": "not-applicable-platform",
+          "description": "Android specific"
+        },
+        {
+          "id": "CVE-2018-10840",
+          "status": "Patched",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2018-10840",
+          "detail": "fixed-version",
+          "description": "Fixed from version 4.18rc1"
+        },
+        {
+          "id": "CVE-2018-10876",
+          "status": "Patched",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2018-10876",
+          "detail": "fixed-version",
+          "description": "Fixed from version 4.18rc4"
+        },
+        {
+          "id": "CVE-2018-10882",
+          "status": "Patched",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2018-10882",
+          "detail": "fixed-version",
+          "description": "Fixed from version 4.18rc4"
+        },
+        {
+          "id": "CVE-2018-10902",
+          "status": "Patched",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2018-10902",
+          "detail": "fixed-version",
+          "description": "Fixed from version 4.18rc6"
+        },
+        {
+          "id": "CVE-2018-14625",
+          "status": "Patched",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2018-14625",
+          "detail": "fixed-version",
+          "description": "Fixed from version 4.20rc6"
+        },
+        {
+          "id": "CVE-2018-6559",
+          "status": "Ignored",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2018-6559",
+          "detail": "not-applicable-platform",
+          "description": "Issue only affects Ubuntu"
+        },
+        {
+          "id": "CVE-2019-3016",
+          "status": "Patched",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2019-3016",
+          "detail": "fixed-version",
+          "description": "Fixed from version 5.6rc1"
+        },
+        {
+          "id": "CVE-2019-3819",
+          "status": "Patched",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2019-3819",
+          "detail": "fixed-version",
+          "description": "Fixed from version 5.0rc6"
+        },
+        {
+          "id": "CVE-2019-3887",
+          "status": "Patched",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2019-3887",
+          "detail": "fixed-version",
+          "description": "Fixed from version 5.1rc4"
+        },
+        {
+          "id": "CVE-2020-10742",
+          "status": "Patched",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2020-10742",
+          "detail": "fixed-version",
+          "description": "Fixed from version 3.16rc1"
+        },
+        {
+          "id": "CVE-2020-11935",
+          "status": "Ignored",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2020-11935",
+          "detail": "not-applicable-config",
+          "description": "Issue only affects aufs, which is not in linux-yocto"
+        },
+        {
+          "id": "CVE-2020-16119",
+          "status": "Patched",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2020-16119",
+          "detail": "fixed-version",
+          "description": "Fixed from version 5.15rc2"
+        },
+        {
+          "id": "CVE-2020-1749",
+          "status": "Patched",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2020-1749",
+          "detail": "fixed-version",
+          "description": "Fixed from version 5.5rc1"
+        },
+        {
+          "id": "CVE-2020-25672",
+          "status": "Patched",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2020-25672",
+          "detail": "fixed-version",
+          "description": "Fixed from version 5.12rc7"
+        },
+        {
+          "id": "CVE-2020-27815",
+          "status": "Patched",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2020-27815",
+          "detail": "fixed-version",
+          "description": "Fixed from version 5.11rc1"
+        },
+        {
+          "id": "CVE-2020-8834",
+          "status": "Patched",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2020-8834",
+          "detail": "fixed-version",
+          "description": "Fixed from version 4.18rc1"
+        },
+        {
+          "id": "CVE-2021-20194",
+          "status": "Patched",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2021-20194",
+          "detail": "fixed-version",
+          "description": "Fixed from version 5.10rc1"
+        },
+        {
+          "id": "CVE-2021-20265",
+          "status": "Patched",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2021-20265",
+          "detail": "fixed-version",
+          "description": "Fixed from version 4.5rc3"
+        },
+        {
+          "id": "CVE-2021-3564",
+          "status": "Patched",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2021-3564",
+          "detail": "fixed-version",
+          "description": "Fixed from version 5.13rc5"
+        },
+        {
+          "id": "CVE-2021-3669",
+          "status": "Patched",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2021-3669",
+          "detail": "fixed-version",
+          "description": "Fixed from version 5.15rc1"
+        },
+        {
+          "id": "CVE-2021-3759",
+          "status": "Patched",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2021-3759",
+          "detail": "fixed-version",
+          "description": "Fixed from version 5.15rc1"
+        },
+        {
+          "id": "CVE-2021-4218",
+          "status": "Patched",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2021-4218",
+          "detail": "fixed-version",
+          "description": "Fixed from version 5.8rc1"
+        },
+        {
+          "id": "CVE-2022-0286",
+          "status": "Patched",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2022-0286",
+          "detail": "fixed-version",
+          "description": "Fixed from version 5.14rc2"
+        },
+        {
+          "id": "CVE-2022-1462",
+          "status": "Patched",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2022-1462",
+          "detail": "fixed-version",
+          "description": "Fixed from version 5.19rc7"
+        },
+        {
+          "id": "CVE-2022-2308",
+          "status": "Patched",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2022-2308",
+          "detail": "fixed-version",
+          "description": "Fixed from version 6.0"
+        },
+        {
+          "id": "CVE-2022-2327",
+          "status": "Patched",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2022-2327",
+          "detail": "fixed-version",
+          "description": "Fixed from version 5.12rc1"
+        },
+        {
+          "id": "CVE-2022-2663",
+          "status": "Patched",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2022-2663",
+          "detail": "fixed-version",
+          "description": "Fixed from version 6.0rc5"
+        },
+        {
+          "id": "CVE-2022-2785",
+          "status": "Patched",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2022-2785",
+          "detail": "fixed-version",
+          "description": "Fixed from version 6.0rc1"
+        },
+        {
+          "id": "CVE-2022-3435",
+          "status": "Patched",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2022-3435",
+          "detail": "fixed-version",
+          "description": "Fixed from version 6.1rc1"
+        },
+        {
+          "id": "CVE-2022-3523",
+          "status": "Patched",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2022-3523",
+          "detail": "fixed-version",
+          "description": "Fixed from version 6.1rc1"
+        },
+        {
+          "id": "CVE-2022-3534",
+          "status": "Patched",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2022-3534",
+          "detail": "fixed-version",
+          "description": "Fixed from version 6.2rc1"
+        },
+        {
+          "id": "CVE-2022-3566",
+          "status": "Patched",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2022-3566",
+          "detail": "fixed-version",
+          "description": "Fixed from version 6.1rc1"
+        },
+        {
+          "id": "CVE-2022-3567",
+          "status": "Patched",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2022-3567",
+          "detail": "fixed-version",
+          "description": "Fixed from version 6.1rc1"
+        },
+        {
+          "id": "CVE-2022-3619",
+          "status": "Patched",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2022-3619",
+          "detail": "fixed-version",
+          "description": "Fixed from version 6.1rc4"
+        },
+        {
+          "id": "CVE-2022-3621",
+          "status": "Patched",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2022-3621",
+          "detail": "fixed-version",
+          "description": "Fixed from version 6.1rc1"
+        },
+        {
+          "id": "CVE-2022-3624",
+          "status": "Patched",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2022-3624",
+          "detail": "fixed-version",
+          "description": "Fixed from version 6.0rc1"
+        },
+        {
+          "id": "CVE-2022-3629",
+          "status": "Patched",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2022-3629",
+          "detail": "fixed-version",
+          "description": "Fixed from version 6.0rc1"
+        },
+        {
+          "id": "CVE-2022-3630",
+          "status": "Patched",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2022-3630",
+          "detail": "fixed-version",
+          "description": "Fixed from version 6.0rc1"
+        },
+        {
+          "id": "CVE-2022-3633",
+          "status": "Patched",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2022-3633",
+          "detail": "fixed-version",
+          "description": "Fixed from version 6.0rc1"
+        },
+        {
+          "id": "CVE-2022-3636",
+          "status": "Patched",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2022-3636",
+          "detail": "fixed-version",
+          "description": "Fixed from version 5.19rc1"
+        },
+        {
+          "id": "CVE-2022-36402",
+          "status": "Patched",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2022-36402",
+          "detail": "fixed-version",
+          "description": "Fixed from version 6.5"
+        },
+        {
+          "id": "CVE-2022-3646",
+          "status": "Patched",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2022-3646",
+          "detail": "fixed-version",
+          "description": "Fixed from version 6.1rc1"
+        },
+        {
+          "id": "CVE-2022-38096",
+          "status": "Patched",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2022-38096",
+          "detail": "fixed-version",
+          "description": "Fixed from 6.9"
+        },
+        {
+          "id": "CVE-2022-42895",
+          "status": "Patched",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2022-42895",
+          "detail": "fixed-version",
+          "description": "Fixed from version 6.1rc4"
+        },
+        {
+          "id": "CVE-2022-4382",
+          "status": "Patched",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2022-4382",
+          "detail": "fixed-version",
+          "description": "Fixed from version 6.2rc5"
+        },
+        {
+          "id": "CVE-2023-1073",
+          "status": "Patched",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2023-1073",
+          "detail": "fixed-version",
+          "description": "Fixed from version 6.2rc5"
+        },
+        {
+          "id": "CVE-2023-1074",
+          "status": "Patched",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2023-1074",
+          "detail": "fixed-version",
+          "description": "Fixed from version 6.2rc6"
+        },
+        {
+          "id": "CVE-2023-1075",
+          "status": "Patched",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2023-1075",
+          "detail": "fixed-version",
+          "description": "Fixed from version 6.2rc7"
+        },
+        {
+          "id": "CVE-2023-1076",
+          "status": "Patched",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2023-1076",
+          "detail": "fixed-version",
+          "description": "Fixed from version 6.3rc1"
+        },
+        {
+          "id": "CVE-2023-23005",
+          "status": "Ignored",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2023-23005",
+          "detail": "disputed",
+          "description": "There are no realistic cases in which a user can cause the alloc_memory_type error case to be reached. See: https://bugzilla.suse.com/show_bug.cgi?id=1208844#c2"
+        },
+        {
+          "id": "CVE-2023-2898",
+          "status": "Patched",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2023-2898",
+          "detail": "fixed-version",
+          "description": "Fixed from version 6.5rc1"
+        },
+        {
+          "id": "CVE-2023-3079",
+          "status": "Ignored",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2023-3079",
+          "detail": "not-applicable-config",
+          "description": "Issue only affects chromium, which is not in linux-yocto"
+        },
+        {
+          "id": "CVE-2023-3772",
+          "status": "Patched",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2023-3772",
+          "detail": "fixed-version",
+          "description": "Fixed from version 6.5rc7"
+        },
+        {
+          "id": "CVE-2023-3773",
+          "status": "Patched",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2023-3773",
+          "detail": "fixed-version",
+          "description": "Fixed from version 6.5rc7"
+        },
+        {
+          "id": "CVE-2023-39176",
+          "status": "Patched",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2023-39176",
+          "detail": "fixed-version",
+          "description": "Fixed from 6.5"
+        },
+        {
+          "id": "CVE-2023-39179",
+          "status": "Patched",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2023-39179",
+          "detail": "fixed-version",
+          "description": "Fixed from 6.5"
+        },
+        {
+          "id": "CVE-2023-39180",
+          "status": "Patched",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2023-39180",
+          "detail": "fixed-version",
+          "description": "Fixed from 6.5"
+        },
+        {
+          "id": "CVE-2023-4155",
+          "status": "Patched",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2023-4155",
+          "detail": "fixed-version",
+          "description": "Fixed from version 6.5rc6"
+        },
+        {
+          "id": "CVE-2023-53012",
+          "status": "Patched",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2023-53012",
+          "detail": "fixed-version",
+          "description": "Fixed from 6.2"
+        },
+        {
+          "id": "CVE-2023-53187",
+          "status": "Patched",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2023-53187",
+          "detail": "fixed-version",
+          "description": "Fixed from 6.5"
+        },
+        {
+          "id": "CVE-2023-6176",
+          "status": "Patched",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2023-6176",
+          "detail": "fixed-version",
+          "description": "Fixed from version 6.6rc2"
+        },
+        {
+          "id": "CVE-2023-6270",
+          "status": "Patched",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2023-6270",
+          "detail": "fixed-version",
+          "description": "Fixed from 6.9"
+        },
+        {
+          "id": "CVE-2023-6535",
+          "status": "Patched",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2023-6535",
+          "detail": "fixed-version",
+          "description": "Fixed from 6.8"
+        },
+        {
+          "id": "CVE-2023-6610",
+          "status": "Patched",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2023-6610",
+          "detail": "fixed-version",
+          "description": "Fixed from 6.7rc7"
+        },
+        {
+          "id": "CVE-2023-6679",
+          "status": "Patched",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2023-6679",
+          "detail": "fixed-version",
+          "description": "Fixed from 6.7rc6"
+        },
+        {
+          "id": "CVE-2023-7042",
+          "status": "Patched",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2023-7042",
+          "detail": "fixed-version",
+          "description": "Fixed from 6.9rc1"
+        },
+        {
+          "id": "CVE-2024-0193",
+          "status": "Patched",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2024-0193",
+          "detail": "fixed-version",
+          "description": "Fixed from 6.7"
+        },
+        {
+          "id": "CVE-2024-49854",
+          "status": "Patched",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2024-49854",
+          "detail": "fixed-version",
+          "description": "Fixed from 6.12"
+        },
+        {
+          "id": "CVE-2025-38656",
+          "status": "Patched",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2025-38656",
+          "detail": "fixed-version",
+          "description": "Fixed from 6.17"
+        },
+        {
+          "id": "CVE-2025-68195",
+          "status": "Patched",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2025-68195",
+          "detail": "fixed-version",
+          "description": "Fixed from 6.18"
+        },
+        {
+          "id": "CVE-2025-71145",
+          "status": "Patched",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2025-71145",
+          "detail": "cpe-stable-backport",
+          "description": "Fixed from v6.18.3"
+        }
+      ]
+    },
+    {
+      "name": "libxml2",
+      "layer": "meta",
+      "version": "2.15.2",
+      "products": [
+        {
+          "product": "libxml2",
+          "cvesInRecord": "No"
+        }
+      ],
+      "cpes": [
+        "cpe:2.3:*:*:libxml2:2.15.2:*:*:*:*:*:*:*"
+      ],
+      "issue": [
+        {
+          "id": "CVE-2025-6170",
+          "status": "Patched",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2025-6170",
+          "detail": "fixed-version",
+          "description": "fixed in version 2.14.5"
+        },
+        {
+          "id": "CVE-2026-11979",
+          "status": "Patched",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-11979",
+          "detail": "fix-file-included",
+          "patch-file": [
+            "/workdir/layers/openembedded-core/meta/recipes-core/libxml/libxml2/CVE-2026-11979.patch"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "sysklogd",
+      "layer": "meta",
+      "version": "2.7.2",
+      "products": [
+        {
+          "product": "sysklogd",
+          "cvesInRecord": "No"
+        }
+      ],
+      "cpes": [
+        "cpe:2.3:*:*:sysklogd:2.7.2:*:*:*:*:*:*:*"
+      ],
+      "issue": []
+    },
+    {
+      "name": "keymaps",
+      "layer": "meta",
+      "version": "1.0",
+      "products": [
+        {
+          "product": "keymaps",
+          "cvesInRecord": "No"
+        }
+      ],
+      "cpes": [
+        "cpe:2.3:*:*:keymaps:1.0:*:*:*:*:*:*:*"
+      ],
+      "issue": []
+    },
+    {
+      "name": "cpio",
+      "layer": "meta",
+      "version": "2.15",
+      "products": [
+        {
+          "product": "cpio",
+          "cvesInRecord": "No"
+        }
+      ],
+      "cpes": [
+        "cpe:2.3:*:*:cpio:2.15:*:*:*:*:*:*:*"
+      ],
+      "issue": [
+        {
+          "id": "CVE-2010-4226",
+          "status": "Ignored",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2010-4226",
+          "detail": "not-applicable-platform",
+          "description": "Issue applies to use of cpio in SUSE/OBS"
+        },
+        {
+          "id": "CVE-2023-7216",
+          "status": "Ignored",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2023-7216",
+          "detail": "disputed",
+          "description": "intended behaviour, see https://lists.gnu.org/archive/html/bug-cpio/2024-03/msg00000.html"
+        }
+      ]
+    },
+    {
+      "name": "time",
+      "layer": "meta",
+      "version": "1.9",
+      "products": [
+        {
+          "product": "time",
+          "cvesInRecord": "No"
+        }
+      ],
+      "cpes": [
+        "cpe:2.3:*:*:time:1.9:*:*:*:*:*:*:*"
+      ],
+      "issue": []
+    },
+    {
+      "name": "lzlib",
+      "layer": "meta",
+      "version": "1.16",
+      "products": [
+        {
+          "product": "lzlib",
+          "cvesInRecord": "No"
+        }
+      ],
+      "cpes": [
+        "cpe:2.3:*:*:lzlib:1.16:*:*:*:*:*:*:*"
+      ],
+      "issue": []
+    },
+    {
+      "name": "procps",
+      "layer": "meta",
+      "version": "4.0.6",
+      "products": [
+        {
+          "product": "procps",
+          "cvesInRecord": "No"
+        }
+      ],
+      "cpes": [
+        "cpe:2.3:*:*:procps:4.0.6:*:*:*:*:*:*:*"
+      ],
+      "issue": []
+    },
+    {
+      "name": "diffutils",
+      "layer": "meta",
+      "version": "3.12",
+      "products": [
+        {
+          "product": "diffutils",
+          "cvesInRecord": "No"
+        }
+      ],
+      "cpes": [
+        "cpe:2.3:*:*:diffutils:3.12:*:*:*:*:*:*:*"
+      ],
+      "issue": []
+    },
+    {
+      "name": "mc",
+      "layer": "meta",
+      "version": "4.8.33",
+      "products": [
+        {
+          "product": "mc",
+          "cvesInRecord": "No"
+        }
+      ],
+      "cpes": [
+        "cpe:2.3:*:*:mc:4.8.33:*:*:*:*:*:*:*"
+      ],
+      "issue": []
+    },
+    {
+      "name": "libmnl",
+      "layer": "meta",
+      "version": "1.0.5",
+      "products": [
+        {
+          "product": "libmnl",
+          "cvesInRecord": "No"
+        }
+      ],
+      "cpes": [
+        "cpe:2.3:*:*:libmnl:1.0.5:*:*:*:*:*:*:*"
+      ],
+      "issue": []
+    },
+    {
+      "name": "libx11",
+      "layer": "meta",
+      "version": "1_1.8.13",
+      "products": [
+        {
+          "product": "libx11",
+          "cvesInRecord": "No"
+        }
+      ],
+      "cpes": [
+        "cpe:2.3:*:*:libx11:1.8.13:*:*:*:*:*:*:*"
+      ],
+      "issue": []
+    },
+    {
+      "name": "openssl",
+      "layer": "meta",
+      "version": "3.5.7",
+      "products": [
+        {
+          "product": "openssl",
+          "cvesInRecord": "No"
+        }
+      ],
+      "cpes": [
+        "cpe:2.3:*:openssl:openssl:3.5.7:*:*:*:*:*:*:*"
+      ],
+      "issue": []
+    },
+    {
+      "name": "less",
+      "layer": "meta",
+      "version": "692",
+      "products": [
+        {
+          "product": "less",
+          "cvesInRecord": "No"
+        }
+      ],
+      "cpes": [
+        "cpe:2.3:*:*:less:692:*:*:*:*:*:*:*"
+      ],
+      "issue": []
+    },
+    {
+      "name": "iputils",
+      "layer": "meta",
+      "version": "20250605",
+      "products": [
+        {
+          "product": "iputils",
+          "cvesInRecord": "No"
+        }
+      ],
+      "cpes": [
+        "cpe:2.3:*:*:iputils:20250605:*:*:*:*:*:*:*"
+      ],
+      "issue": [
+        {
+          "id": "CVE-2000-1213",
+          "status": "Patched",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2000-1213",
+          "detail": "fixed-version",
+          "description": "Fixed in 2000-10-10, but the versioning of iputils breaks the version order."
+        },
+        {
+          "id": "CVE-2000-1214",
+          "status": "Patched",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2000-1214",
+          "detail": "fixed-version",
+          "description": "Fixed in 2000-10-10, but the versioning of iputils breaks the version order."
+        }
+      ]
+    },
+    {
+      "name": "netbase",
+      "layer": "meta",
+      "version": "1_6.5",
+      "products": [
+        {
+          "product": "netbase",
+          "cvesInRecord": "No"
+        }
+      ],
+      "cpes": [
+        "cpe:2.3:*:*:netbase:6.5:*:*:*:*:*:*:*"
+      ],
+      "issue": []
+    },
+    {
+      "name": "libxau",
+      "layer": "meta",
+      "version": "1_1.0.12",
+      "products": [
+        {
+          "product": "libxau",
+          "cvesInRecord": "No"
+        }
+      ],
+      "cpes": [
+        "cpe:2.3:*:*:libxau:1.0.12:*:*:*:*:*:*:*"
+      ],
+      "issue": []
+    },
+    {
+      "name": "libxcb",
+      "layer": "meta",
+      "version": "1.17.0",
+      "products": [
+        {
+          "product": "libxcb",
+          "cvesInRecord": "No"
+        }
+      ],
+      "cpes": [
+        "cpe:2.3:*:*:libxcb:1.17.0:*:*:*:*:*:*:*"
+      ],
+      "issue": []
+    },
+    {
+      "name": "busybox",
+      "layer": "meta",
+      "version": "1.37.0",
+      "products": [
+        {
+          "product": "busybox",
+          "cvesInRecord": "No"
+        }
+      ],
+      "cpes": [
+        "cpe:2.3:*:*:busybox:1.37.0:*:*:*:*:*:*:*"
+      ],
+      "issue": [
+        {
+          "id": "CVE-2022-28391",
+          "status": "Patched",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2022-28391",
+          "detail": "fix-file-included",
+          "patch-file": [
+            "/workdir/layers/openembedded-core/meta/recipes-core/busybox/busybox/0001-libbb-sockaddr2str-ensure-only-printable-characters-.patch",
+            "/workdir/layers/openembedded-core/meta/recipes-core/busybox/busybox/0002-nslookup-sanitize-all-printed-strings-with-printable.patch"
+          ]
+        },
+        {
+          "id": "CVE-2023-39810",
+          "status": "Patched",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2023-39810",
+          "detail": "fix-file-included",
+          "patch-file": [
+            "/workdir/layers/openembedded-core/meta/recipes-core/busybox/busybox/0001-archival-disallow-path-traversals-CVE-2023-39810.patch"
+          ]
+        },
+        {
+          "id": "CVE-2024-58251",
+          "status": "Patched",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2024-58251",
+          "detail": "fix-file-included",
+          "patch-file": [
+            "/workdir/layers/openembedded-core/meta/recipes-core/busybox/busybox/CVE-2024-58251.patch"
+          ]
+        },
+        {
+          "id": "CVE-2025-46394",
+          "status": "Patched",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2025-46394",
+          "detail": "fix-file-included",
+          "patch-file": [
+            "/workdir/layers/openembedded-core/meta/recipes-core/busybox/busybox/CVE-2025-46394-01.patch",
+            "/workdir/layers/openembedded-core/meta/recipes-core/busybox/busybox/CVE-2025-46394-02.patch"
+          ]
+        },
+        {
+          "id": "CVE-2025-60876",
+          "status": "Patched",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2025-60876",
+          "detail": "fix-file-included",
+          "patch-file": [
+            "/workdir/layers/openembedded-core/meta/recipes-core/busybox/busybox/CVE-2025-60876.patch"
+          ]
+        },
+        {
+          "id": "CVE-2026-26157",
+          "status": "Patched",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-26157",
+          "detail": "fix-file-included",
+          "patch-file": [
+            "/workdir/layers/openembedded-core/meta/recipes-core/busybox/busybox/0001-tar-strip-unsafe-hardlink-components-GNU-tar-does-th.patch",
+            "/workdir/layers/openembedded-core/meta/recipes-core/busybox/busybox/0002-tar-only-strip-unsafe-components-from-hardlinks-not-.patch"
+          ]
+        },
+        {
+          "id": "CVE-2026-26158",
+          "status": "Patched",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-26158",
+          "detail": "fix-file-included",
+          "patch-file": [
+            "/workdir/layers/openembedded-core/meta/recipes-core/busybox/busybox/0001-tar-strip-unsafe-hardlink-components-GNU-tar-does-th.patch",
+            "/workdir/layers/openembedded-core/meta/recipes-core/busybox/busybox/0002-tar-only-strip-unsafe-components-from-hardlinks-not-.patch"
+          ]
+        },
+        {
+          "id": "CVE-2026-29004",
+          "status": "Patched",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-29004",
+          "detail": "fix-file-included",
+          "patch-file": [
+            "/workdir/layers/openembedded-core/meta/recipes-core/busybox/busybox/CVE-2026-29004-01.patch",
+            "/workdir/layers/openembedded-core/meta/recipes-core/busybox/busybox/CVE-2026-29004-02.patch"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "logrotate",
+      "layer": "meta",
+      "version": "3.22.0",
+      "products": [
+        {
+          "product": "logrotate",
+          "cvesInRecord": "No"
+        }
+      ],
+      "cpes": [
+        "cpe:2.3:*:*:logrotate:3.22.0:*:*:*:*:*:*:*"
+      ],
+      "issue": [
+        {
+          "id": "CVE-2011-1548",
+          "status": "Ignored",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2011-1548",
+          "detail": "not-applicable-platform",
+          "description": "CVE is debian, gentoo or SUSE specific on the way logrotate was installed/used"
+        },
+        {
+          "id": "CVE-2011-1549",
+          "status": "Ignored",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2011-1549",
+          "detail": "not-applicable-platform",
+          "description": "CVE is debian, gentoo or SUSE specific on the way logrotate was installed/used"
+        },
+        {
+          "id": "CVE-2011-1550",
+          "status": "Ignored",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2011-1550",
+          "detail": "not-applicable-platform",
+          "description": "CVE is debian, gentoo or SUSE specific on the way logrotate was installed/used"
+        }
+      ]
+    },
+    {
+      "name": "opkg-arch-config",
+      "layer": "meta",
+      "version": "1.0",
+      "products": [
+        {
+          "product": "opkg-arch-config",
+          "cvesInRecord": "No"
+        }
+      ],
+      "cpes": [
+        "cpe:2.3:*:*:opkg-arch-config:1.0:*:*:*:*:*:*:*"
+      ],
+      "issue": []
+    },
+    {
+      "name": "zstd",
+      "layer": "meta",
+      "version": "1.5.7",
+      "products": [
+        {
+          "product": "zstandard",
+          "cvesInRecord": "No"
+        }
+      ],
+      "cpes": [
+        "cpe:2.3:*:*:zstandard:1.5.7:*:*:*:*:*:*:*"
+      ],
+      "issue": []
+    },
+    {
+      "name": "libcap-ng",
+      "layer": "meta",
+      "version": "0.9.1",
+      "products": [
+        {
+          "product": "libcap-ng",
+          "cvesInRecord": "No"
+        }
+      ],
+      "cpes": [
+        "cpe:2.3:*:*:libcap-ng:0.9.1:*:*:*:*:*:*:*"
+      ],
+      "issue": []
+    },
+    {
+      "name": "readline",
+      "layer": "meta",
+      "version": "8.3",
+      "products": [
+        {
+          "product": "readline",
+          "cvesInRecord": "No"
+        }
+      ],
+      "cpes": [
+        "cpe:2.3:*:*:readline:8.3:*:*:*:*:*:*:*"
+      ],
+      "issue": []
+    },
+    {
+      "name": "at",
+      "layer": "meta",
+      "version": "3.2.5",
+      "products": [
+        {
+          "product": "at",
+          "cvesInRecord": "No"
+        }
+      ],
+      "cpes": [
+        "cpe:2.3:*:*:at:3.2.5:*:*:*:*:*:*:*"
+      ],
+      "issue": []
+    },
+    {
+      "name": "util-linux",
+      "layer": "meta",
+      "version": "2.41.5",
+      "products": [
+        {
+          "product": "util-linux",
+          "cvesInRecord": "No"
+        }
+      ],
+      "cpes": [
+        "cpe:2.3:*:*:util-linux:2.41.5:*:*:*:*:*:*:*"
+      ],
+      "issue": []
+    },
+    {
+      "name": "tar",
+      "layer": "meta",
+      "version": "1.35",
+      "products": [
+        {
+          "product": "tar",
+          "cvesInRecord": "No"
+        }
+      ],
+      "cpes": [
+        "cpe:2.3:*:gnu:tar:1.35:*:*:*:*:*:*:*"
+      ],
+      "issue": [
+        {
+          "id": "CVE-2025-45582",
+          "status": "Ignored",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2025-45582",
+          "detail": "disputed",
+          "description": ""
+        },
+        {
+          "id": "CVE-2026-5704",
+          "status": "Patched",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-5704",
+          "detail": "fix-file-included",
+          "patch-file": [
+            "/workdir/layers/openembedded-core/meta/recipes-extended/tar/tar/CVE-2026-5704-dependent_p1.patch",
+            "/workdir/layers/openembedded-core/meta/recipes-extended/tar/tar/CVE-2026-5704-dependent_p2.patch",
+            "/workdir/layers/openembedded-core/meta/recipes-extended/tar/tar/CVE-2026-5704.patch",
+            "/workdir/layers/openembedded-core/meta/recipes-extended/tar/tar/CVE-2026-5704-regression.patch"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "volatile-binds",
+      "layer": "meta",
+      "version": "1.0",
+      "products": [
+        {
+          "product": "volatile-binds",
+          "cvesInRecord": "No"
+        }
+      ],
+      "cpes": [
+        "cpe:2.3:*:*:volatile-binds:1.0:*:*:*:*:*:*:*"
+      ],
+      "issue": []
+    },
+    {
+      "name": "ncurses",
+      "layer": "meta",
+      "version": "6.6",
+      "products": [
+        {
+          "product": "ncurses",
+          "cvesInRecord": "No"
+        }
+      ],
+      "cpes": [
+        "cpe:2.3:*:*:ncurses:6.6:*:*:*:*:*:*:*"
+      ],
+      "issue": []
+    },
+    {
+      "name": "findutils",
+      "layer": "meta",
+      "version": "4.10.0",
+      "products": [
+        {
+          "product": "findutils",
+          "cvesInRecord": "No"
+        }
+      ],
+      "cpes": [
+        "cpe:2.3:*:*:findutils:4.10.0:*:*:*:*:*:*:*"
+      ],
+      "issue": []
+    },
+    {
+      "name": "gcc-runtime",
+      "layer": "meta",
+      "version": "15.3.0",
+      "products": [
+        {
+          "product": "gcc",
+          "cvesInRecord": "No"
+        }
+      ],
+      "cpes": [
+        "cpe:2.3:*:*:gcc:15.3.0:*:*:*:*:*:*:*"
+      ],
+      "issue": [
+        {
+          "id": "CVE-2023-4039",
+          "status": "Patched",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2023-4039",
+          "detail": "fixed-version",
+          "description": "Fixed from version 14.0+"
+        }
+      ]
+    },
+    {
+      "name": "expat",
+      "layer": "meta",
+      "version": "2.7.5",
+      "products": [
+        {
+          "product": "expat",
+          "cvesInRecord": "No"
+        },
+        {
+          "product": "libexpat",
+          "cvesInRecord": "No"
+        }
+      ],
+      "cpes": [
+        "cpe:2.3:*:*:expat:2.7.5:*:*:*:*:*:*:*",
+        "cpe:2.3:*:*:libexpat:2.7.5:*:*:*:*:*:*:*"
+      ],
+      "issue": [
+        {
+          "id": "CVE-2026-41080",
+          "status": "Patched",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-41080",
+          "detail": "fix-file-included",
+          "patch-file": [
+            "/workdir/layers/openembedded-core/meta/recipes-core/expat/expat/CVE-2026-41080-1.patch",
+            "/workdir/layers/openembedded-core/meta/recipes-core/expat/expat/CVE-2026-41080-2.patch"
+          ]
+        },
+        {
+          "id": "CVE-2026-45186",
+          "status": "Patched",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-45186",
+          "detail": "fix-file-included",
+          "patch-file": [
+            "/workdir/layers/openembedded-core/meta/recipes-core/expat/expat/CVE-2026-45186-01.patch",
+            "/workdir/layers/openembedded-core/meta/recipes-core/expat/expat/CVE-2026-45186-02.patch",
+            "/workdir/layers/openembedded-core/meta/recipes-core/expat/expat/CVE-2026-45186-03.patch",
+            "/workdir/layers/openembedded-core/meta/recipes-core/expat/expat/CVE-2026-45186-04.patch",
+            "/workdir/layers/openembedded-core/meta/recipes-core/expat/expat/CVE-2026-45186-05.patch",
+            "/workdir/layers/openembedded-core/meta/recipes-core/expat/expat/CVE-2026-45186-06.patch",
+            "/workdir/layers/openembedded-core/meta/recipes-core/expat/expat/CVE-2026-45186-07.patch"
+          ]
+        },
+        {
+          "id": "CVE-2026-56132",
+          "status": "Patched",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-56132",
+          "detail": "fix-file-included",
+          "patch-file": [
+            "/workdir/layers/openembedded-core/meta/recipes-core/expat/expat/CVE-2026-56132_p1.patch",
+            "/workdir/layers/openembedded-core/meta/recipes-core/expat/expat/CVE-2026-56132_p2.patch",
+            "/workdir/layers/openembedded-core/meta/recipes-core/expat/expat/CVE-2026-56132_p3.patch",
+            "/workdir/layers/openembedded-core/meta/recipes-core/expat/expat/CVE-2026-56132_p4.patch",
+            "/workdir/layers/openembedded-core/meta/recipes-core/expat/expat/CVE-2026-56132_p5.patch"
+          ]
+        },
+        {
+          "id": "CVE-2026-56403",
+          "status": "Patched",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-56403",
+          "detail": "fix-file-included",
+          "patch-file": [
+            "/workdir/layers/openembedded-core/meta/recipes-core/expat/expat/CVE-2026-56403_p1.patch",
+            "/workdir/layers/openembedded-core/meta/recipes-core/expat/expat/CVE-2026-56403_p2.patch"
+          ]
+        },
+        {
+          "id": "CVE-2026-56404",
+          "status": "Patched",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-56404",
+          "detail": "fix-file-included",
+          "patch-file": [
+            "/workdir/layers/openembedded-core/meta/recipes-core/expat/expat/CVE-2026-56404.patch"
+          ]
+        },
+        {
+          "id": "CVE-2026-56405",
+          "status": "Patched",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-56405",
+          "detail": "fix-file-included",
+          "patch-file": [
+            "/workdir/layers/openembedded-core/meta/recipes-core/expat/expat/CVE-2026-56405.patch"
+          ]
+        },
+        {
+          "id": "CVE-2026-56406",
+          "status": "Patched",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-56406",
+          "detail": "fix-file-included",
+          "patch-file": [
+            "/workdir/layers/openembedded-core/meta/recipes-core/expat/expat/CVE-2026-56406-dependent.patch",
+            "/workdir/layers/openembedded-core/meta/recipes-core/expat/expat/CVE-2026-56406.patch"
+          ]
+        },
+        {
+          "id": "CVE-2026-56407",
+          "status": "Patched",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-56407",
+          "detail": "fix-file-included",
+          "patch-file": [
+            "/workdir/layers/openembedded-core/meta/recipes-core/expat/expat/CVE-2026-56407.patch"
+          ]
+        },
+        {
+          "id": "CVE-2026-56408",
+          "status": "Patched",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-56408",
+          "detail": "fix-file-included",
+          "patch-file": [
+            "/workdir/layers/openembedded-core/meta/recipes-core/expat/expat/CVE-2026-56408.patch"
+          ]
+        },
+        {
+          "id": "CVE-2026-56409",
+          "status": "Patched",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-56409",
+          "detail": "fix-file-included",
+          "patch-file": [
+            "/workdir/layers/openembedded-core/meta/recipes-core/expat/expat/CVE-2026-56409.patch"
+          ]
+        },
+        {
+          "id": "CVE-2026-56410",
+          "status": "Patched",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-56410",
+          "detail": "fix-file-included",
+          "patch-file": [
+            "/workdir/layers/openembedded-core/meta/recipes-core/expat/expat/CVE-2026-56410_p1.patch",
+            "/workdir/layers/openembedded-core/meta/recipes-core/expat/expat/CVE-2026-56410_p2.patch"
+          ]
+        },
+        {
+          "id": "CVE-2026-56411",
+          "status": "Patched",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-56411",
+          "detail": "fix-file-included",
+          "patch-file": [
+            "/workdir/layers/openembedded-core/meta/recipes-core/expat/expat/CVE-2026-56411.patch"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "cronie",
+      "layer": "meta",
+      "version": "1.7.2",
+      "products": [
+        {
+          "product": "cronie",
+          "cvesInRecord": "No"
+        }
+      ],
+      "cpes": [
+        "cpe:2.3:*:*:cronie:1.7.2:*:*:*:*:*:*:*"
+      ],
+      "issue": []
+    },
+    {
+      "name": "gawk",
+      "layer": "meta",
+      "version": "5.4.0",
+      "products": [
+        {
+          "product": "gawk",
+          "cvesInRecord": "No"
+        }
+      ],
+      "cpes": [
+        "cpe:2.3:*:*:gawk:5.4.0:*:*:*:*:*:*:*"
+      ],
+      "issue": [
+        {
+          "id": "CVE-2026-40467",
+          "status": "Patched",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-40467",
+          "detail": "fix-file-included",
+          "patch-file": [
+            "/workdir/layers/openembedded-core/meta/recipes-extended/gawk/gawk/CVE-2026-40467.patch"
+          ]
+        },
+        {
+          "id": "CVE-2026-40468",
+          "status": "Patched",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-40468",
+          "detail": "fix-file-included",
+          "patch-file": [
+            "/workdir/layers/openembedded-core/meta/recipes-extended/gawk/gawk/CVE-2026-40468.patch"
+          ]
+        },
+        {
+          "id": "CVE-2026-40469",
+          "status": "Patched",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-40469",
+          "detail": "fix-file-included",
+          "patch-file": [
+            "/workdir/layers/openembedded-core/meta/recipes-extended/gawk/gawk/CVE-2026-40469.patch"
+          ]
+        },
+        {
+          "id": "CVE-2026-40553",
+          "status": "Patched",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-40553",
+          "detail": "fix-file-included",
+          "patch-file": [
+            "/workdir/layers/openembedded-core/meta/recipes-extended/gawk/gawk/CVE-2026-40553_p1.patch",
+            "/workdir/layers/openembedded-core/meta/recipes-extended/gawk/gawk/CVE-2026-40553_p2.patch"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "e2fsprogs",
+      "layer": "meta",
+      "version": "1.47.4",
+      "products": [
+        {
+          "product": "e2fsprogs",
+          "cvesInRecord": "No"
+        }
+      ],
+      "cpes": [
+        "cpe:2.3:*:*:e2fsprogs:1.47.4:*:*:*:*:*:*:*"
+      ],
+      "issue": []
+    },
+    {
+      "name": "opkg",
+      "layer": "meta",
+      "version": "1_0.9.0",
+      "products": [
+        {
+          "product": "opkg",
+          "cvesInRecord": "No"
+        }
+      ],
+      "cpes": [
+        "cpe:2.3:*:*:opkg:0.9.0:*:*:*:*:*:*:*"
+      ],
+      "issue": []
+    },
+    {
+      "name": "attr",
+      "layer": "meta",
+      "version": "2.5.2",
+      "products": [
+        {
+          "product": "attr",
+          "cvesInRecord": "No"
+        }
+      ],
+      "cpes": [
+        "cpe:2.3:*:*:attr:2.5.2:*:*:*:*:*:*:*"
+      ],
+      "issue": []
+    },
+    {
+      "name": "base-passwd",
+      "layer": "meta",
+      "version": "3.6.8",
+      "products": [
+        {
+          "product": "base-passwd",
+          "cvesInRecord": "No"
+        }
+      ],
+      "cpes": [
+        "cpe:2.3:*:*:base-passwd:3.6.8:*:*:*:*:*:*:*"
+      ],
+      "issue": []
+    },
+    {
+      "name": "popt",
+      "layer": "meta",
+      "version": "1.19",
+      "products": [
+        {
+          "product": "popt",
+          "cvesInRecord": "No"
+        }
+      ],
+      "cpes": [
+        "cpe:2.3:*:*:popt:1.19:*:*:*:*:*:*:*"
+      ],
+      "issue": []
+    },
+    {
+      "name": "make",
+      "layer": "meta",
+      "version": "4.4.1",
+      "products": [
+        {
+          "product": "make",
+          "cvesInRecord": "No"
+        }
+      ],
+      "cpes": [
+        "cpe:2.3:*:*:make:4.4.1:*:*:*:*:*:*:*"
+      ],
+      "issue": []
+    },
+    {
+      "name": "bzip2",
+      "layer": "meta",
+      "version": "1.0.8",
+      "products": [
+        {
+          "product": "bzip2",
+          "cvesInRecord": "No"
+        }
+      ],
+      "cpes": [
+        "cpe:2.3:*:bzip:bzip2:1.0.8:*:*:*:*:*:*:*"
+      ],
+      "issue": []
+    },
+    {
+      "name": "mpfr",
+      "layer": "meta",
+      "version": "4.2.2",
+      "products": [
+        {
+          "product": "gnu_mpfr",
+          "cvesInRecord": "No"
+        }
+      ],
+      "cpes": [
+        "cpe:2.3:*:*:gnu_mpfr:4.2.2:*:*:*:*:*:*:*"
+      ],
+      "issue": []
+    },
+    {
+      "name": "glibc-locale",
+      "layer": "meta",
+      "version": "2.43+git",
+      "products": [],
+      "cpes": [],
+      "issue": []
+    },
+    {
+      "name": "libffi",
+      "layer": "meta",
+      "version": "3.5.2",
+      "products": [
+        {
+          "product": "libffi",
+          "cvesInRecord": "No"
+        }
+      ],
+      "cpes": [
+        "cpe:2.3:*:*:libffi:3.5.2:*:*:*:*:*:*:*"
+      ],
+      "issue": []
+    },
+    {
+      "name": "systemd-conf",
+      "layer": "meta",
+      "version": "1_1.0",
+      "products": [
+        {
+          "product": "systemd-conf",
+          "cvesInRecord": "No"
+        }
+      ],
+      "cpes": [
+        "cpe:2.3:*:*:systemd-conf:1.0:*:*:*:*:*:*:*"
+      ],
+      "issue": []
+    },
+    {
+      "name": "dbus",
+      "layer": "meta",
+      "version": "1.16.2",
+      "products": [
+        {
+          "product": "d-bus",
+          "cvesInRecord": "No"
+        },
+        {
+          "product": "dbus",
+          "cvesInRecord": "No"
+        },
+        {
+          "product": "libdbus",
+          "cvesInRecord": "No"
+        }
+      ],
+      "cpes": [
+        "cpe:2.3:*:d-bus_project:d-bus:1.16.2:*:*:*:*:*:*:*",
+        "cpe:2.3:*:freedesktop:dbus:1.16.2:*:*:*:*:*:*:*",
+        "cpe:2.3:*:freedesktop:libdbus:1.16.2:*:*:*:*:*:*:*"
+      ],
+      "issue": []
+    },
+    {
+      "name": "psmisc",
+      "layer": "meta",
+      "version": "23.7",
+      "products": [
+        {
+          "product": "psmisc",
+          "cvesInRecord": "No"
+        }
+      ],
+      "cpes": [
+        "cpe:2.3:*:*:psmisc:23.7:*:*:*:*:*:*:*"
+      ],
+      "issue": []
+    },
+    {
+      "name": "libseccomp",
+      "layer": "meta",
+      "version": "2.6.0",
+      "products": [
+        {
+          "product": "libseccomp",
+          "cvesInRecord": "No"
+        }
+      ],
+      "cpes": [
+        "cpe:2.3:*:*:libseccomp:2.6.0:*:*:*:*:*:*:*"
+      ],
+      "issue": []
+    },
+    {
+      "name": "gmp",
+      "layer": "meta",
+      "version": "6.3.0",
+      "products": [
+        {
+          "product": "gmp",
+          "cvesInRecord": "No"
+        }
+      ],
+      "cpes": [
+        "cpe:2.3:*:*:gmp:6.3.0:*:*:*:*:*:*:*"
+      ],
+      "issue": []
+    },
+    {
+      "name": "glibc",
+      "layer": "meta",
+      "version": "2.43+git",
+      "products": [
+        {
+          "product": "glibc",
+          "cvesInRecord": "No"
+        }
+      ],
+      "cpes": [
+        "cpe:2.3:*:*:glibc:2.43:*:*:*:*:*:*:*"
+      ],
+      "issue": [
+        {
+          "id": "CVE-2019-1010022",
+          "status": "Ignored",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2019-1010022",
+          "detail": "disputed",
+          "description": "Upstream glibc maintainers dispute there is any issue and have no plans to address it further. this is being treated as a non-security bug and no real threat."
+        },
+        {
+          "id": "CVE-2019-1010023",
+          "status": "Ignored",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2019-1010023",
+          "detail": "disputed",
+          "description": "Upstream glibc maintainers dispute there is any issue and have no plans to address it further. this is being treated as a non-security bug and no real threat."
+        },
+        {
+          "id": "CVE-2019-1010024",
+          "status": "Ignored",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2019-1010024",
+          "detail": "disputed",
+          "description": "Upstream glibc maintainers dispute there is any issue and have no plans to address it further. this is being treated as a non-security bug and no real threat."
+        },
+        {
+          "id": "CVE-2019-1010025",
+          "status": "Ignored",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2019-1010025",
+          "detail": "disputed",
+          "description": "Allows for ASLR bypass so can bypass some hardening, not an exploit in itself, may allow easier access for another. 'ASLR bypass itself is not a vulnerability.'"
+        },
+        {
+          "id": "CVE-2025-15281",
+          "status": "Patched",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2025-15281",
+          "detail": "cpe-stable-backport",
+          "description": "fix available in used git hash"
+        },
+        {
+          "id": "CVE-2026-0861",
+          "status": "Patched",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-0861",
+          "detail": "cpe-stable-backport",
+          "description": "fix available in used git hash"
+        },
+        {
+          "id": "CVE-2026-0915",
+          "status": "Patched",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-0915",
+          "detail": "cpe-stable-backport",
+          "description": "fix available in used git hash"
+        },
+        {
+          "id": "CVE-2026-4046",
+          "status": "Patched",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-4046",
+          "detail": "cpe-stable-backport",
+          "description": "fix available in used git hash"
+        },
+        {
+          "id": "CVE-2026-4437",
+          "status": "Patched",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-4437",
+          "detail": "cpe-stable-backport",
+          "description": "fix available in used git hash"
+        },
+        {
+          "id": "CVE-2026-4438",
+          "status": "Patched",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-4438",
+          "detail": "cpe-stable-backport",
+          "description": "fix available in used git hash"
+        }
+      ]
+    },
+    {
+      "name": "libevent",
+      "layer": "meta",
+      "version": "2.1.12",
+      "products": [
+        {
+          "product": "libevent",
+          "cvesInRecord": "No"
+        }
+      ],
+      "cpes": [
+        "cpe:2.3:*:*:libevent:2.1.12:*:*:*:*:*:*:*"
+      ],
+      "issue": []
+    },
+    {
+      "name": "util-linux-libuuid",
+      "layer": "meta",
+      "version": "2.41.5",
+      "products": [
+        {
+          "product": "util-linux",
+          "cvesInRecord": "No"
+        }
+      ],
+      "cpes": [
+        "cpe:2.3:*:*:util-linux:2.41.5:*:*:*:*:*:*:*"
+      ],
+      "issue": []
+    },
+    {
+      "name": "iptables",
+      "layer": "meta",
+      "version": "1.8.13",
+      "products": [
+        {
+          "product": "iptables",
+          "cvesInRecord": "No"
+        }
+      ],
+      "cpes": [
+        "cpe:2.3:*:*:iptables:1.8.13:*:*:*:*:*:*:*"
+      ],
+      "issue": []
+    },
+    {
+      "name": "packagegroup-core-ssh-openssh",
+      "layer": "meta",
+      "version": "1.0",
+      "products": [],
+      "cpes": [],
+      "issue": []
+    },
+    {
+      "name": "shadow-securetty",
+      "layer": "meta",
+      "version": "4.6",
+      "products": [
+        {
+          "product": "shadow-securetty",
+          "cvesInRecord": "No"
+        }
+      ],
+      "cpes": [
+        "cpe:2.3:*:*:shadow-securetty:4.6:*:*:*:*:*:*:*"
+      ],
+      "issue": []
+    },
+    {
+      "name": "m4",
+      "layer": "meta",
+      "version": "1.4.21",
+      "products": [
+        {
+          "product": "m4",
+          "cvesInRecord": "No"
+        }
+      ],
+      "cpes": [
+        "cpe:2.3:*:*:m4:1.4.21:*:*:*:*:*:*:*"
+      ],
+      "issue": []
+    },
+    {
+      "name": "shadow",
+      "layer": "meta",
+      "version": "4.19.4",
+      "products": [
+        {
+          "product": "shadow",
+          "cvesInRecord": "No"
+        }
+      ],
+      "cpes": [
+        "cpe:2.3:*:debian:shadow:4.19.4:*:*:*:*:*:*:*",
+        "cpe:2.3:*:shadow_project:shadow:4.19.4:*:*:*:*:*:*:*"
+      ],
+      "issue": [
+        {
+          "id": "CVE-2013-4235",
+          "status": "Ignored",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2013-4235",
+          "detail": "upstream-wontfix",
+          "description": "Severity is low and marked as closed and won't fix."
+        }
+      ]
+    },
+    {
+      "name": "file",
+      "layer": "meta",
+      "version": "5.47",
+      "products": [
+        {
+          "product": "file",
+          "cvesInRecord": "No"
+        }
+      ],
+      "cpes": [
+        "cpe:2.3:*:*:file:5.47:*:*:*:*:*:*:*"
+      ],
+      "issue": []
+    },
+    {
+      "name": "gzip",
+      "layer": "meta",
+      "version": "1.14",
+      "products": [
+        {
+          "product": "gzip",
+          "cvesInRecord": "No"
+        }
+      ],
+      "cpes": [
+        "cpe:2.3:*:*:gzip:1.14:*:*:*:*:*:*:*"
+      ],
+      "issue": [
+        {
+          "id": "CVE-2026-41991",
+          "status": "Patched",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-41991",
+          "detail": "fix-file-included",
+          "patch-file": [
+            "/workdir/layers/openembedded-core/meta/recipes-extended/gzip/gzip-1.14/CVE-2026-41991.patch"
+          ]
+        },
+        {
+          "id": "CVE-2026-41992",
+          "status": "Patched",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-41992",
+          "detail": "fix-file-included",
+          "patch-file": [
+            "/workdir/layers/openembedded-core/meta/recipes-extended/gzip/gzip-1.14/CVE-2026-41992.patch"
+          ]
+        }
+      ]
+    }
+  ]
+}

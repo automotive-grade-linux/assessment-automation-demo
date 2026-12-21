@@ -1,0 +1,126 @@
+From 6c7aa6f8f6449b7fe0137ee8be65fcd239bd7d6a Mon Sep 17 00:00:00 2001
+From: Billy Brumley <bbb@iki.fi>
+Date: Tue, 4 Aug 2026 07:35:48 -0400
+Subject: [PATCH] Check the tag on EVP_Cipher() finalize: Poly1305 and OCB
+ AEADs
+
+For the affected OpenSSL built-in provider AEAD implementations,
+EVP_Cipher(ctx, out, NULL, 0) reaches the ccipher callback as a
+NULL-input terminal call. OCB and ChaCha20-Poly1305 took an early exit
+on an empty message, with or without AAD, and returned success without
+comparing an explicitly supplied tag. Consequently a corrupted tag was
+accepted before this change.
+
+Make these built-in callbacks perform their terminal tag operation,
+aligning their explicit-tag handling with the streaming Final path
+without defining NULL input as part of the generic EVP_Cipher()
+contract.
+
+AES-GCM-SIV also failed to generate a tag when Final was its first
+empty-message operation. Generate the tag in that case and propagate
+failures from the matching empty-message decrypt operation.
+
+OpenSSL 4.0 already has a dedicated ChaCha20-Poly1305 Update callback,
+so keep zero-length Update as a no-op there while allowing the
+NULL-input ccipher call to perform the terminal tag operation.
+
+Follow-up to #31555
+Fixes #32258
+Fixes CVE-2026-75803
+
+Assisted-by: Claude:claude-opus-4-8
+Assisted-by: Codex:gpt-5.6-sol
+
+(cherry picked from commit 5741d29a5f356e05262cd0936a472a9961398d53)
+
+Co-authored-by: Mounir IDRASSI <mounir.idrassi@amcrypto.jp>
+Reviewed-by: Milan Broz <mbroz@openssl.org>
+Reviewed-by: Tomas Mraz <tomas@openssl.foundation>
+Merge-date: Wed Aug 19 15:56:02 2026
+Merged-from: https://github.com/openssl/openssl/pull/32300
+---
+ .../ciphers/cipher_aes_gcm_siv_hw.c             | 17 +++++++++++++----
+ .../implementations/ciphers/cipher_aes_ocb.c    |  8 ++++++++
+ .../ciphers/cipher_chacha20_poly1305.c          | 14 +++++++++-----
+ 3 files changed, 30 insertions(+), 9 deletions(-)
+
+diff --git a/providers/implementations/ciphers/cipher_aes_gcm_siv_hw.c b/providers/implementations/ciphers/cipher_aes_gcm_siv_hw.c
+index 452c9f00fea9d..a5f9202799291 100644
+--- a/providers/implementations/ciphers/cipher_aes_gcm_siv_hw.c
++++ b/providers/implementations/ciphers/cipher_aes_gcm_siv_hw.c
+@@ -267,11 +267,20 @@ static int aes_gcm_siv_finish(PROV_AES_GCM_SIV_CTX *ctx)
+ {
+     int ret = 0;
+ 
+-    if (ctx->enc)
++    if (ctx->enc) {
++        /*
++         * generate the tag on FINAL so an init/final with no update
++         * (an empty message) still produces it, matching the other AEADs
++         */
++        if (ctx->generated_tag == 0
++            && aes_gcm_siv_encrypt(ctx, NULL, NULL, 0) == 0)
++            return 0;
+         return ctx->generated_tag;
+-    if (!ctx->generated_tag)
+-        aes_gcm_siv_decrypt(ctx, NULL, NULL, 0);
+-    ret = !CRYPTO_memcmp(ctx->tag, ctx->user_tag, sizeof(ctx->tag));
++    }
++    if (ctx->generated_tag == 0
++        && aes_gcm_siv_decrypt(ctx, NULL, NULL, 0) == 0)
++        return 0;
++    ret = CRYPTO_memcmp(ctx->tag, ctx->user_tag, sizeof(ctx->tag)) == 0;
+     ret &= ctx->have_user_tag;
+     return ret;
+ }
+diff --git a/providers/implementations/ciphers/cipher_aes_ocb.c b/providers/implementations/ciphers/cipher_aes_ocb.c
+index 329d4bfa3e17c..a0e920c6b4248 100644
+--- a/providers/implementations/ciphers/cipher_aes_ocb.c
++++ b/providers/implementations/ciphers/cipher_aes_ocb.c
+@@ -493,6 +493,14 @@ static int aes_ocb_cipher(void *vctx, unsigned char *out, size_t *outl,
+     if (!ossl_prov_is_running())
+         return 0;
+ 
++    /*
++     * EVP_Cipher() MUST CHECK THE TAG
++     * in == NULL indicates finalize, so hand it to the finalize path
++     * (which checks the tag on decrypt / produces it on encrypt)
++     */
++    if (in == NULL)
++        return aes_ocb_block_final(vctx, out, outl, outsize);
++
+     if (outsize < inl) {
+         ERR_raise(ERR_LIB_PROV, PROV_R_OUTPUT_BUFFER_TOO_SMALL);
+         return 0;
+diff --git a/providers/implementations/ciphers/cipher_chacha20_poly1305.c b/providers/implementations/ciphers/cipher_chacha20_poly1305.c
+index 5f14d1b92d7b8..e24a4dc9ceb74 100644
+--- a/providers/implementations/ciphers/cipher_chacha20_poly1305.c
++++ b/providers/implementations/ciphers/cipher_chacha20_poly1305.c
+@@ -291,11 +291,6 @@ static int chacha20_poly1305_cipher(void *vctx, unsigned char *out,
+     if (!ossl_prov_is_running())
+         return 0;
+ 
+-    if (inl == 0) {
+-        *outl = 0;
+-        return 1;
+-    }
+-
+     if (outsize < inl) {
+         ERR_raise(ERR_LIB_PROV, PROV_R_OUTPUT_BUFFER_TOO_SMALL);
+         return 0;
+@@ -316,6 +311,15 @@ static int chacha20_poly1305_update(void *vctx, unsigned char *out,
+     if (ctx->iv_state == IV_STATE_FINISHED)
+         return 0;
+ 
++    /*
++     * a zero-length update is a nop, ALWAYS SUCCEED via early exit
++     * NB: ONLY EVP_Cipher() / final produce or check the tag
++     */
++    if (inl == 0) {
++        *outl = 0;
++        return 1;
++    }
++
+     return chacha20_poly1305_cipher(vctx, out, outl, outsize, in, inl);
+ }
+ 

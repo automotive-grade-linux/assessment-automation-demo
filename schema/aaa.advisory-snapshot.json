@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:assessment-automation:schema:aaa.advisory-snapshot/1",
+  "title": "The advisory data one generation was assessed against",
+  "description": "EPSS is republished daily and KEV changes without notice, so a run pins them and records a guarantee per source: what can be re-fetched, what exists only as our copy. Derived for one build: another build's scan in here would report its findings as this build's.",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "aaa.advisory-snapshot/1"
+    },
+    "snapshot": {
+      "type": "string",
+      "description": "the snapshot's date, and its directory name"
+    },
+    "derived_for_build": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{16}$"
+    },
+    "synthetic": {
+      "type": "boolean",
+      "description": "true for a fixture. A synthetic snapshot says so in itself"
+    },
+    "contents": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "digests": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "urn:assessment-automation:schema:aaa.common/1#/$defs/digest"
+      }
+    },
+    "sources": {
+      "type": "object",
+      "description": "per source: where it came from and how strongly it can be pinned",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "guarantee": {
+            "enum": [
+              "covered_by_advisory_pin",
+              "dated_publication",
+              "mirrored_copy",
+              "synthetic"
+            ]
+          }
+        }
+      }
+    },
+    "queue": {
+      "type": "object",
+      "description": "how many candidates this snapshot carries"
+    },
+    "note": {
+      "type": "string"
+    },
+    "coverage": {
+      "type": "object"
+    }
+  },
+  "required": [
+    "schema",
+    "snapshot",
+    "derived_for_build",
+    "digests",
+    "sources"
+  ],
+  "additionalProperties": false
+}

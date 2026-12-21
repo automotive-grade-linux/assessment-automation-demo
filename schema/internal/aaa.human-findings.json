@@ -1,0 +1,73 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "urn:assessment-automation:schema:aaa.human-findings/1",
+ "title": "What a person established by investigating, per component",
+ "description": "The evidence a machine cannot supply. Two of the three justifications policy marks decidable_by human require ids marked satisfied_by human_statement, and this is where those statements live: durable, signed, and pinned by the manifest so a verdict resting on one is re-derivable. Internal rather than part of the bundle specification: a consumer reads the conclusion in the VEX document, not the reviewer's working notes, and no producer of a bundle supplies these - a person does.",
+ "type": "object",
+ "required": ["schema", "component", "findings"],
+ "properties": {
+  "schema": {
+   "const": "aaa.human-findings/1"
+  },
+  "component": {
+   "$ref": "urn:assessment-automation:schema:aaa.common/1#/$defs/componentName"
+  },
+  "findings": {
+   "type": "array",
+   "description": "in the order they were recorded. A person who changes their mind records another statement rather than editing one, so the list is the history and the last statement about an evidence id is the one in force",
+   "items": {
+    "type": "object",
+    "required": ["cve", "evidence_id", "for_justification", "confirmed", "statement", "by", "at"],
+    "properties": {
+     "cve": {
+      "type": "string",
+      "description": "scoped to one vulnerability. A wider statement would be a wider claim, and a claim about one CVE must not complete the argument for another"
+     },
+     "evidence_id": {
+      "type": "string",
+      "description": "from policy/evidence-requirements.yaml, and only an id that policy marks satisfied_by human_statement"
+     },
+     "for_justification": {
+      "$ref": "urn:assessment-automation:schema:aaa.common/1#/$defs/policyJustification",
+      "description": "the claim this statement is evidence for. Named by the person rather than derived, so nobody's answer to one question completes an argument they did not make"
+     },
+     "confirmed": {
+      "type": "boolean",
+      "description": "true supports the justification, false contradicts it. The same field a Skill's evidence item carries, with the same meaning, so one checker reads both"
+     },
+     "statement": {
+      "type": "string",
+      "minLength": 1,
+      "description": "what was established, in the person's own words"
+     },
+     "looked_at": {
+      "type": ["string", "null"],
+      "description": "where they looked. Not a replayable citation - that is what a brokered read is for - and a reviewer reading this later needs to know what was consulted"
+     },
+     "by": {
+      "type": "string",
+      "minLength": 1,
+      "description": "no default anywhere in the write path: a statement nobody signed is not a human statement"
+     },
+     "at": {
+      "$ref": "urn:assessment-automation:schema:aaa.common/1#/$defs/timestamp"
+     },
+     "stated_against": {
+      "type": "object",
+      "description": "the build the statement was established against. A later build that changed the answer is then visible rather than assumed: tools/aaa/human_findings.py flags a statement made against another build instead of refusing it, because \"nothing in this product starts sshd\" usually still holds and a reviewer approving it should be told",
+      "properties": {
+       "build_id": {
+        "type": ["string", "null"]
+       },
+       "registration_digest": {
+        "type": ["string", "null"]
+       }
+      }
+     }
+    },
+    "additionalProperties": false
+   }
+  }
+ },
+ "additionalProperties": false
+}

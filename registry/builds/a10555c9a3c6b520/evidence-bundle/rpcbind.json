@@ -1,0 +1,69 @@
+{
+ "components": [
+  "rpcbind"
+ ],
+ "fetched_but_not_listable": [],
+ "git_sources": [],
+ "inline_files": {
+  "COPYING": "/*\n * Copyright (c) Copyright (c) Bull S.A.  2005  All Rights Reserved.\n * Redistribution and use in source and binary forms, with or without\n * modification, are permitted provided that the following conditions\n * are met:\n * 1. Redistributions of source code must retain the above copyright\n *    notice, this list of conditions and the following disclaimer.\n * 2. Redistributions in binary form must reproduce the above copyright\n *    notice, this list of conditions and the following disclaimer in the\n *    documentation and/or other materials provided with the distribution.\n * 3. The name of the author may not be used to endorse or promote products\n *    derived from this software without specific prior written permission.\n *\n * THIS SOFTWARE IS PROVIDED BY THE AUTHOR ``AS IS'' AND ANY EXPRESS OR\n * IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES\n * OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.\n * IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY DIRECT, INDIRECT,\n * INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT\n * NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,\n * DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY\n * THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT\n * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF\n * THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.\n */\n",
+  "configure.ac": "AC_INIT(rpcbind, 1.2.8)\n \nAM_INIT_AUTOMAKE\nAC_CONFIG_SRCDIR([src/rpcbind.c])\nAC_PREFIX_DEFAULT(/usr)\nAC_PROG_CC\n\nAC_ARG_ENABLE([libwrap],\n  AS_HELP_STRING([--enable-libwrap], [Enables host name checking through tcpd @<:@default=no@:>@]))\nAM_CONDITIONAL(LIBWRAP, test x$enable_libwrap = xyes)\n\nAC_ARG_ENABLE([debug],\n  AS_HELP_STRING([--enable-debug], [Turns on rpcbind debugging @<:@default=no@:>@]))\nAM_CONDITIONAL(DEBUG, test x$enable_debug = xyes)\nif test x\"$enable_debug\" = xyes; then\n\tAC_CHECK_LIB([tirpc], [libtirpc_set_debug], [lib_setdebug=yes])\nfi\nAM_CONDITIONAL(LIBSETDEBUG, test x$lib_setdebug = xyes)\n\nAC_ARG_ENABLE([warmstarts],\n  AS_HELP_STRING([--enable-warmstarts], [Enables Warm Starts @<:@default=no@:>@]))\nAM_CONDITIONAL(WARMSTART, test x$enable_warmstarts = xyes)\nAS_IF([test x$enable_warmstarts = xyes], [\n\twarmstarts_opt=-w\n], [\n\twarmstarts_opt=\n])\nAC_SUBST([warmstarts_opt], [$warmstarts_opt])\n\nAC_ARG_ENABLE([rmtcalls],\n  AS_HELP_STRING([--enable-rmtcalls], [Enables Remote Calls @<:@default=no@:>@]))\nAM_CONDITIONAL(RMTCALLS, test x$enable_rmtcalls = xyes)\n\nAC_ARG_WITH([statedir],\n  AS_HELP_STRING([--with-statedir=ARG], [use ARG as state dir @<:@default=/run/rpcbind@:>@])\n  ,, [with_statedir=/run/rpcbind])\nAC_SUBST([statedir], [$with_statedir])\n\nAC_ARG_WITH([rpcuser],\n  AS_HELP_STRING([--with-rpcuser=ARG], [use ARG for RPC @<:@default=root@:>@])\n  ,, [with_rpcuser=root])\nAC_SUBST([rpcuser], [$with_rpcuser])\n \nAC_ARG_WITH([nss_modules],\n  AS_HELP_STRING([--with-nss-modules=NSS_MODULES]\n  , [Sets the nss module search list to the given space-delimited string.\n     For example --with-nss-modules=\"files altfiles\" @<:@default=files@:>@])\n  ,, [with_nss_modules=files])\nAC_SUBST([nss_modules], [$with_nss_modules])\n\nPKG_CHECK_MODULES([TIRPC], [libtirpc])\n\nCPPFLAGS=$TIRPC_CFLAGS\nAC_MSG_CHECKING([for abstract socket support in libtirpc])\nAC_COMPILE_IFELSE([AC_LANG_PROGRAM([\n#include <rpc/rpc.h>\n],[\nchar *path = _PATH_RPCBINDSOCK_ABSTRACT;\n])], [have_abstract=yes], [have_abstract=no])\nCPPFLAGS=\nAC_MSG_RESULT([$have_abstract])\nAM_CONDITIONAL(ABSTRACT, [ test \"x$have_abstract\" = \"xyes\" ])\n\nPKG_PROG_PKG_CONFIG\nAC_ARG_WITH([systemdsystemunitdir],\n  AS_HELP_STRING([--with-systemdsystemunitdir=DIR], [Directory for systemd service files]),\n  [], [with_systemdsystemunitdir=$($PKG_CONFIG --variable=systemdsystemunitdir systemd)])\n  if test \"x$with_systemdsystemunitdir\" != xno; then\n    AC_SUBST([systemdsystemunitdir], [$with_systemdsystemunitdir])\n     PKG_CHECK_MODULES([SYSTEMD], [libsystemd], [],\n\t   [PKG_CHECK_MODULES([SYSTEMD], [libsystemd-daemon], [],\n\t   AC_MSG_ERROR([libsystemd support requested but found]))])\n  fi\nAM_CONDITIONAL(SYSTEMD, [test -n \"$with_systemdsystemunitdir\" -a \"x$with_systemdsystemunitdir\" != xno ])\n\nAS_IF([test x$enable_libwrap = xyes], [\n\tAC_CHECK_LIB([wrap], [hosts_access], ,\n\t\tAC_MSG_ERROR([libwrap support requested but unable to find libwrap]))\n])\n\nAC_SEARCH_LIBS([pthread_create], [pthread])\n\nAC_CHECK_HEADERS([nss.h])\n\n# make sbindir available for substitution in config file\n# 2 \"evals\" needed to expand variable names\nAC_SUBST([_sbindir])\nAC_CONFIG_COMMANDS_PRE([eval eval _sbindir=$sbindir])\n\nAC_OUTPUT([Makefile systemd/rpcbind.service systemd/rpcbind.socket])\n"
+ },
+ "path_count": 37,
+ "paths": [
+  ".gitignore",
+  "AUTHORS",
+  "COPYING",
+  "ChangeLog",
+  "INSTALL",
+  "Makefile.am",
+  "Makefile.in",
+  "NEWS",
+  "README",
+  "aclocal.m4",
+  "autogen.sh",
+  "compile",
+  "configure",
+  "configure.ac",
+  "depcomp",
+  "install-sh",
+  "man/rpcbind-fr.8",
+  "man/rpcbind.8",
+  "man/rpcinfo.8",
+  "missing",
+  "src/check_bound.c",
+  "src/pmap_svc.c",
+  "src/rpcb_stat.c",
+  "src/rpcb_svc.c",
+  "src/rpcb_svc_4.c",
+  "src/rpcb_svc_com.c",
+  "src/rpcbind.c",
+  "src/rpcbind.h",
+  "src/rpcinfo.c",
+  "src/security.c",
+  "src/util.c",
+  "src/warmstart.c",
+  "src/xlog.c",
+  "src/xlog.h",
+  "systemd/rpcbind.service.in",
+  "systemd/rpcbind.socket",
+  "systemd/rpcbind.socket.in"
+ ],
+ "paths_digest": "sha256:93e3391daeaa4cee9b85ff0fdd72e87c4220ec798718380aa3ea94008b139ae4",
+ "recipe": "rpcbind",
+ "recipe_vars": {
+  "HOMEPAGE": "http://sourceforge.net/projects/rpcbind/",
+  "LICENSE": "BSD-3-Clause",
+  "PACKAGECONFIG": "systemd",
+  "S": "${WORKDIR}/sources/rpcbind-1.2.8",
+  "SRCREV": "INVALID",
+  "SRC_URI": "https://downloads.sourceforge.net/rpcbind/rpcbind-1.2.8.tar.bz2 file://init.d file://rpcbind.conf file://rpcbind.tmpfiles file://rpcbind.systemd file://rpcbind_add_option_to_fix_port_number.patch file://0001-systemd-use-EnvironmentFile.patch"
+ },
+ "sources": [
+  {
+   "artefact": "rpcbind-1.2.8.tar.bz2",
+   "bytes": 129079,
+   "kind": "archive",
+   "sha256": "sha256:964132c389918e8964d7334936b6dd10ef025b300c6b29e693ba0f29550e3de5"
+  }
+ ]
+}

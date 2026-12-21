@@ -1,0 +1,72 @@
+name: register-scenario-build
+
+# The scenario run's entry point on GitHub, and it enters at the pipeline's interface:
+# REGISTRATION IS
+# THE TRIGGER. This workflow registers the synthetic fixture into registry/ on
+# the default branch, exactly the way a real build lands there via
+# extract-and-register.yml, then dispatches the assessment.
+#
+# (The direct dispatch is needed because pushes made with GITHUB_TOKEN do not
+# fire push-triggered workflows. Registering a build by pushing with any other
+# credential: a person, a PAT, a build machine, starts assess.yml through its
+# own push trigger, with no dispatch involved.)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+# `shell: bash` rather than the default, which is `bash -e {0}` and has no
+# pipefail: a failure on the left of a pipe is then reported as the success of
+# whatever was on the right. `shell: bash` is `bash --noprofile --norc -eo
+# pipefail {0}`.
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  register:
+    # The label a fresh repository has is not the label an organisation uses, and a
+    # job asking for a runner nobody provides queues for ever without an error, which
+    # on a first push looks like the push having done nothing. Set the repository
+    # variable AAA_RUNNER to use your own pool.
+    # The runner label comes from the repository variable CI_RUNNER
+    runs-on: ${{ vars.CI_RUNNER || 'ubuntu-latest' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+
+      - name: Build and register the synthetic fixture
+        id: register
+        run: |
+          python3 scenarios/register_fixture.py --registry registry | tee register.out
+          {
+            grep '^build_id=' register.out
+            grep '^advisory_snapshot=' register.out
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Commit the registration
+        run: |
+          git config user.name "aaa-bot[bot]"
+          git config user.email "aaa-bot@users.noreply.github.com"
+          git add registry
+          if git diff --cached --quiet; then
+            echo "already registered with identical content (registration is idempotent)"
+          else
+            git commit -m "register scenario build ${{ steps.register.outputs.build_id }}"
+            git push
+          fi
+
+      - name: Trigger the assessment
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh workflow run assess.yml \
+            -f build_id="${{ steps.register.outputs.build_id }}" \
+            -f trigger=new_build
+          echo "registered \`${{ steps.register.outputs.build_id }}\` and dispatched assess.yml" >> "$GITHUB_STEP_SUMMARY"

@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="740" viewBox="0 0 1040 740" font-family="sans-serif">
+  <title>The completeness gate</title>
+  <desc>Three conditions in the verify direction and five in propose. A condition that cannot be established sends the record to under_investigation, never to not_affected.</desc>
+
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#555"/>
+    </marker>
+    <marker id="arrowRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#8a2b2b"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2d5f3e"/>
+    </marker>
+  </defs>
+
+  <rect width="1040" height="740" fill="#ffffff"/>
+
+  <text x="30" y="36" font-size="20" font-weight="bold" fill="#111">The completeness gate (tools/aaa/gate.py)</text>
+  <text x="30" y="58" font-size="12.5" fill="#444">One question, asked in two directions: is that source list really a list of compiled sources?</text>
+  <text x="30" y="76" font-size="12.5" fill="#444">Absence of evidence is not evidence of absence, and this module is what enforces it.</text>
+
+  <!-- ============ verify ============ -->
+  <rect x="30" y="96" width="470" height="288" rx="6" fill="#eaf1f8" stroke="#1f4e79" stroke-width="2"/>
+  <text x="265" y="120" font-size="14" font-weight="bold" text-anchor="middle">verify — check the not_affected upstream stated</text>
+  <text x="265" y="138" font-size="11" text-anchor="middle" fill="#333">assessments.jsonl → verified.jsonl</text>
+  <text x="44" y="160" font-size="10.5" fill="#555">Only status = Ignored, reason_class = not-applicable-config,</text>
+  <text x="44" y="174" font-size="10.5" fill="#555">derived_by = tool. A judgement a person wrote in the recipe passes as not_applicable.</text>
+
+  <text x="44" y="200" font-size="12" font-weight="bold" fill="#1f4e79">three conditions</text>
+  <g font-size="11.5" fill="#222">
+    <rect x="44" y="208" width="442" height="34" rx="3" fill="#ffffff" stroke="#9fb8d0"/>
+    <text x="54" y="223" font-weight="bold">1. gate.compiled_sources_enabled</text>
+    <text x="54" y="236" font-size="10.5" fill="#555">Was it enabled for this component? No record is a fail, not an unknown.</text>
+
+    <rect x="44" y="248" width="442" height="34" rx="3" fill="#ffffff" stroke="#9fb8d0"/>
+    <text x="54" y="263" font-weight="bold">2. gate.index_sanity</text>
+    <text x="54" y="276" font-size="10.5" fill="#555">File count, maximum depth, ratio of compilable extensions. Kernel: marker path.</text>
+
+    <rect x="44" y="288" width="442" height="34" rx="3" fill="#ffffff" stroke="#9fb8d0"/>
+    <text x="54" y="303" font-weight="bold">3. gate.affected_files_known</text>
+    <text x="54" y="316" font-size="10.5" fill="#555">The only condition that can be unknown. Upstream had the set; we cannot check it.</text>
+  </g>
+  <text x="44" y="344" font-size="11" fill="#555">Upstream's affected-file set is taken as given: it needed one to reach a verdict at all.</text>
+  <text x="44" y="360" font-size="10.5" fill="#555">What cannot be inferred is whether the source list it compared</text>
+  <text x="44" y="374" font-size="10.5" fill="#555">that set against was a compiled-sources list in the first place.</text>
+
+  <!-- ============ propose ============ -->
+  <rect x="540" y="96" width="470" height="288" rx="6" fill="#eaf1f8" stroke="#1f4e79" stroke-width="2"/>
+  <text x="775" y="120" font-size="14" font-weight="bold" text-anchor="middle">propose — state a not_affected of our own</text>
+  <text x="775" y="138" font-size="11" text-anchor="middle" fill="#333">gated.jsonl + affected-files.json + evidence-bundle → proposed.jsonl</text>
+  <text x="554" y="160" font-size="11" fill="#555">Only the residual set: entry_state = residual, the records nobody spoke about.</text>
+  <text x="554" y="175" font-size="11" fill="#555">Upstream is silent here, so there is nothing to verify — only to derive.</text>
+
+  <text x="554" y="200" font-size="12" font-weight="bold" fill="#1f4e79">five conditions</text>
+  <g font-size="11.5" fill="#222">
+    <rect x="554" y="208" width="442" height="18" rx="3" fill="#ffffff" stroke="#9fb8d0"/>
+    <text x="564" y="221">1. gate.compiled_sources_enabled</text>
+    <rect x="554" y="230" width="442" height="18" rx="3" fill="#ffffff" stroke="#9fb8d0"/>
+    <text x="564" y="243">2. gate.index_sanity</text>
+    <rect x="554" y="252" width="442" height="18" rx="3" fill="#ffffff" stroke="#9fb8d0"/>
+    <text x="564" y="265">3. gate.affected_files_known</text>
+
+    <rect x="554" y="274" width="442" height="34" rx="3" fill="#ffffff" stroke="#1f4e79" stroke-width="1.6"/>
+    <text x="564" y="289" font-weight="bold">4. gate.affected_files_exist_upstream</text>
+    <text x="564" y="302" font-size="10.5" fill="#555">tools.aaa.broker asks the evidence bundle. No bundle, no pass.</text>
+
+    <rect x="554" y="314" width="442" height="34" rx="3" fill="#ffffff" stroke="#1f4e79" stroke-width="1.6"/>
+    <text x="564" y="329" font-weight="bold">5. gate.no_affected_file_in_index</text>
+    <text x="564" y="342" font-size="10.5" fill="#555">Not one affected file appears in the compiled set.</text>
+  </g>
+  <text x="554" y="368" font-size="11" fill="#8a2b2b">Without 4, a file missing through a bad derivation reads as a file that is not there.</text>
+
+  <!-- bundle question -->
+  <rect x="30" y="404" width="980" height="62" rx="6" fill="#f5f5f5" stroke="#666"/>
+  <text x="44" y="425" font-size="12.5" font-weight="bold">Two questions, two different sources. Confusing them inverts a verdict.</text>
+  <text x="44" y="443" font-size="11.5" fill="#222">evidence-bundle : does this path exist upstream at all?   /   compiled-index : was this path compiled into the image?</text>
+  <text x="44" y="459" font-size="11.5" fill="#222">"Exists but was not compiled" is evidence. "Does not exist" means the derivation was wrong.</text>
+
+  <!-- outcomes -->
+  <g stroke="#555" fill="none" marker-end="url(#arrow)">
+    <path d="M 165 384 V 400"/><path d="M 265 384 V 400"/><path d="M 375 384 V 400"/>
+    <path d="M 675 384 V 400"/><path d="M 875 384 V 400"/>
+  </g>
+  <g stroke="#555" fill="none" marker-end="url(#arrow)">
+    <path d="M 165 466 V 494"/><path d="M 430 466 V 494"/><path d="M 700 466 V 494"/><path d="M 900 466 V 494"/>
+  </g>
+
+  <rect x="30" y="494" width="240" height="96" rx="5" fill="#e9f4ec" stroke="#2d5f3e" stroke-width="2"/>
+  <text x="150" y="514" font-size="12.5" font-weight="bold" text-anchor="middle">pass</text>
+  <text x="42" y="533" font-size="11" fill="#222">verify: adopt upstream's verdict,</text>
+  <text x="42" y="549" font-size="11" fill="#222">sampled to a person by policy.</text>
+  <text x="42" y="567" font-size="11" fill="#222">propose: 5 of 5 proposes a</text>
+  <text x="42" y="582" font-size="11" fill="#222">not_affected with its justification.</text>
+
+  <rect x="290" y="494" width="280" height="96" rx="5" fill="#fdf3e3" stroke="#7a4b00" stroke-dasharray="5 3"/>
+  <text x="430" y="514" font-size="12.5" font-weight="bold" text-anchor="middle">incomplete (verify only)</text>
+  <text x="302" y="533" font-size="11" fill="#222">A condition is still unknown.</text>
+  <text x="302" y="549" font-size="11" fill="#222">The status does not move. The next</text>
+  <text x="302" y="565" font-size="11" fill="#222">generation re-assesses it once the</text>
+  <text x="302" y="582" font-size="10.5" fill="#555">affected-file set is there. Not a verdict.</text>
+
+  <rect x="590" y="494" width="200" height="96" rx="5" fill="#fbecec" stroke="#8a2b2b" stroke-width="2"/>
+  <text x="690" y="514" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#8a2b2b">fail</text>
+  <text x="602" y="533" font-size="11" fill="#222">One failed condition refuses</text>
+  <text x="602" y="549" font-size="11" fill="#222">not_affected and sends the</text>
+  <text x="602" y="565" font-size="11" font-weight="bold" fill="#8a2b2b">record to under_investigation.</text>
+  <text x="602" y="582" font-size="10.5" fill="#555">The refusal is the product.</text>
+
+  <rect x="810" y="494" width="200" height="96" rx="5" fill="#fbecec" stroke="#8a2b2b" stroke-width="2"/>
+  <text x="910" y="514" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#8a2b2b">affected</text>
+  <text x="822" y="533" font-size="11" fill="#222">When an affected file turns</text>
+  <text x="822" y="549" font-size="11" fill="#222">out to have been compiled.</text>
+  <text x="822" y="565" font-size="11" fill="#555">Raising the stated risk needs</text>
+  <text x="822" y="580" font-size="11" fill="#555">no evidence and no approval.</text>
+
+  <!-- the invariant -->
+  <rect x="30" y="608" width="980" height="76" rx="6" fill="#fff8f8" stroke="#8a2b2b" stroke-width="2"/>
+  <text x="44" y="630" font-size="13" font-weight="bold" fill="#8a2b2b">One unmet condition, and the record does not become not_affected.</text>
+  <text x="44" y="650" font-size="12" fill="#222">A condition that cannot be established sends the record to under_investigation — or to affected, when an affected file</text>
+  <text x="44" y="666" font-size="12" fill="#222">turns out to have been compiled. There is no path from an unmet condition to not_affected.</text>
+  <text x="44" y="682" font-size="11" fill="#555">tools/aaa/overlay.py drops it a second time at write time: a statement without its justification, evidence set and human approval is discarded.</text>
+
+  <text x="30" y="712" font-size="11" fill="#555">Upstream sanity-checks the source list for the Linux kernel and accepts it unchecked everywhere else. That is why this module exists.</text>
+  <text x="30" y="728" font-size="11" fill="#555">libpam's flat nine-file list is what that produced: a vulnerableCodeNotPresent resting on "the file was not where I looked".</text>
+</svg>

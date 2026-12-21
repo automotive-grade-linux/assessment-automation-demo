@@ -1,0 +1,77 @@
+{
+ "components": [
+  "liblz1",
+  "lzlib",
+  "lzlib-native"
+ ],
+ "fetched_but_not_listable": [],
+ "git_sources": [],
+ "inline_files": {
+  "COPYING": "   Lzlib - Compression library for the lzip format\n   Copyright (C) Antonio Diaz Diaz.\n\n   This library is free software. Redistribution and use in source and\n   binary forms, with or without modification, are permitted provided\n   that the following conditions are met:\n\n   1. Redistributions of source code must retain the above copyright\n   notice, this list of conditions, and the following disclaimer.\n\n   2. Redistributions in binary form must reproduce the above copyright\n   notice, this list of conditions, and the following disclaimer in the\n   documentation and/or other materials provided with the distribution.\n\n   This library is distributed in the hope that it will be useful,\n   but WITHOUT ANY WARRANTY; without even the implied warranty of\n   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n"
+ },
+ "path_count": 44,
+ "paths": [
+  "AUTHORS",
+  "COPYING",
+  "COPYING.GPL",
+  "ChangeLog",
+  "INSTALL",
+  "Makefile.in",
+  "NEWS",
+  "README",
+  "bbexample.c",
+  "carg_parser.c",
+  "carg_parser.h",
+  "cbuffer.c",
+  "configure",
+  "decoder.c",
+  "decoder.h",
+  "doc/lzlib.info",
+  "doc/lzlib.texi",
+  "doc/minilzip.1",
+  "encoder.c",
+  "encoder.h",
+  "encoder_base.c",
+  "encoder_base.h",
+  "fast_encoder.c",
+  "fast_encoder.h",
+  "ffexample.c",
+  "lzcheck.c",
+  "lzip.h",
+  "lzlib.c",
+  "lzlib.h",
+  "minilzip.c",
+  "testsuite/check.sh",
+  "testsuite/fox.lz",
+  "testsuite/fox_bcrc.lz",
+  "testsuite/fox_crc0.lz",
+  "testsuite/fox_das46.lz",
+  "testsuite/fox_de20.lz",
+  "testsuite/fox_lf",
+  "testsuite/fox_mes81.lz",
+  "testsuite/fox_nz.lz",
+  "testsuite/fox_s11.lz",
+  "testsuite/fox_v2.lz",
+  "testsuite/test.txt",
+  "testsuite/test.txt.lz",
+  "testsuite/test_sync.lz"
+ ],
+ "paths_digest": "sha256:b28ebd447d183328845ffe43656166f420c9ccba5c46f06af3d407c8c778bb17",
+ "recipe": "lzlib",
+ "recipe_vars": {
+  "HOMEPAGE": "https://www.nongnu.org/lzip/lzlib.html",
+  "LICENSE": "BSD-2-Clause",
+  "PACKAGECONFIG": null,
+  "S": "${WORKDIR}/sources/lzlib-1.16",
+  "SRCREV": "INVALID",
+  "SRC_URI": "https://download.savannah.gnu.org/releases/lzip/lzlib/lzlib-1.16.tar.gz"
+ },
+ "sources": [
+  {
+   "artefact": "lzlib-1.16.tar.gz",
+   "bytes": 117718,
+   "kind": "archive",
+   "sha256": "sha256:203228de911780309dad6813e51541d7ea89469784f01cb661edba080ff1b038"
+  }
+ ]
+}

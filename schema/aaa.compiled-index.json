@@ -1,0 +1,99 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:assessment-automation:schema:aaa.compiled-index/1",
+  "title": "Which source paths a component actually compiled",
+  "description": "The evidence a completeness gate needs to tell 'the vulnerable file was not built' from 'we cannot tell'. A path list alone does not say which: features describes the shape of the list so a sanity check can refuse a list that is not a source tree.",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "aaa.compiled-index/1"
+    },
+    "content_digest": {
+      "$ref": "urn:assessment-automation:schema:aaa.common/1#/$defs/digest"
+    },
+    "generated_at": {
+      "$ref": "urn:assessment-automation:schema:aaa.common/1#/$defs/timestamp"
+    },
+    "source_sbom_digest": {
+      "$ref": "urn:assessment-automation:schema:aaa.common/1#/$defs/digest"
+    },
+    "components": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "build_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "compiled_sources_enabled": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "description": "null means nobody captured it, which is not false"
+          },
+          "paths": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "paths_digest": {
+            "$ref": "urn:assessment-automation:schema:aaa.common/1#/$defs/digest"
+          },
+          "features": {
+            "type": "object",
+            "description": "the shape of the path set, for the sanity check. Thresholds live in policy/, never here",
+            "properties": {
+              "path_count": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "max_depth": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "compiled_extension_count": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "compiled_extension_ratio": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "header_extension_count": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "top_extensions": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "integer"
+                }
+              }
+            },
+            "required": [
+              "path_count",
+              "max_depth",
+              "compiled_extension_ratio"
+            ]
+          }
+        },
+        "required": [
+          "features",
+          "paths_digest"
+        ]
+      }
+    }
+  },
+  "required": [
+    "schema",
+    "content_digest",
+    "components"
+  ],
+  "additionalProperties": false
+}

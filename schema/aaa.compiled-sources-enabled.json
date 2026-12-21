@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:assessment-automation:schema:aaa.compiled-sources-enabled/1",
+  "title": "Which components had compiled-source capture on",
+  "description": "Read back from the build rather than from the configuration file: a per-recipe override can turn it off, and the gate depends on what happened rather than on what was asked for.",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "aaa.compiled-sources-enabled/1"
+    },
+    "variable": {
+      "type": "string",
+      "x-producer": "yocto",
+      "description": "the build variable this was read from",
+      "x-neutral-concept": "the build setting this was read back from, by its name in the producer"
+    },
+    "default": {
+      "type": [
+        "boolean",
+        "string",
+        "null"
+      ]
+    },
+    "recipes": {
+      "type": "object",
+      "additionalProperties": {
+        "type": [
+          "boolean",
+          "string",
+          "null"
+        ]
+      }
+    }
+  },
+  "required": [
+    "schema",
+    "recipes"
+  ],
+  "additionalProperties": false
+}

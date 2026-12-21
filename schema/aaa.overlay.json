@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:assessment-automation:schema:aaa.overlay/1",
+  "title": "Our statements, in a document of their own",
+  "description": "The primary VEX is never rewritten. Our statements live here and reference the SBOM by digest, so the producer's claims and ours never merge into one artefact. A move toward not_affected that lacks its evidence set is dropped at write time rather than trusted to an attentive reviewer.",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "aaa.overlay/1"
+    },
+    "run_id": {
+      "type": "string"
+    },
+    "generation": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "content_digest": {
+      "$ref": "urn:assessment-automation:schema:aaa.common/1#/$defs/digest"
+    },
+    "manifest_digest": {
+      "$ref": "urn:assessment-automation:schema:aaa.common/1#/$defs/digest"
+    },
+    "assessment_sbom_digest": {
+      "$ref": "urn:assessment-automation:schema:aaa.common/1#/$defs/digest"
+    },
+    "statements": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "vulnerability": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "$ref": "urn:assessment-automation:schema:aaa.common/1#/$defs/cveId"
+              }
+            },
+            "required": [
+              "name"
+            ]
+          },
+          "products": {
+            "type": "array",
+            "minItems": 1
+          },
+          "status": {
+            "$ref": "urn:assessment-automation:schema:aaa.common/1#/$defs/vexStatus"
+          },
+          "justification": {
+            "anyOf": [
+              {
+                "$ref": "urn:assessment-automation:schema:aaa.common/1#/$defs/policyJustification"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "policy's spelling. The OpenVEX document written from this overlay carries the OpenVEX spelling of the same term"
+          },
+          "status_notes": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "aaa": {
+            "type": "object",
+            "description": "our own trail: who proposed it, on what evidence, and what the checks found"
+          }
+        },
+        "required": [
+          "vulnerability",
+          "products",
+          "status"
+        ]
+      }
+    },
+    "note": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema",
+    "run_id",
+    "generation",
+    "content_digest",
+    "manifest_digest",
+    "statements"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:assessment-automation:schema:aaa.skill-subjects/1",
+  "title": "What one Skill was asked about, and how much was available",
+  "description": "The subject list bounds the answer. A run that asked about twelve of eighty-three subjects and one that asked about all of them produce outputs that look alike, so a partial run records what it skipped and cannot be read as a whole one.\n\nInternal: our pipeline writes this for itself. It is not part of the bundle specification, and no consumer's decision rests on it.",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "aaa.skill-subjects/1"
+    },
+    "skill": {
+      "type": "string"
+    },
+    "source": {
+      "type": "string"
+    },
+    "available": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "subjects": {
+      "type": "array"
+    }
+  },
+  "required": [
+    "schema",
+    "skill",
+    "available",
+    "subjects"
+  ],
+  "additionalProperties": false
+}

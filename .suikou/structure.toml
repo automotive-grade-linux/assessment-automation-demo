@@ -1,0 +1,39 @@
+# 文書の型。suikou の型ごとの構造規則がこれを見る。キーはパスの接頭辞で、長いものが勝つ。
+#
+# 型は文書が何をするかで決める。読者に何をさせる文書かを `suikou doctype` の問いに当てると
+# 決まり、型ごとの節と書き方は `suikou brief --doctype <型>` が出す。型に無い節を要求されるのは
+# 型の取り違えなので、ページではなくこの表を直す。
+#
+# `README.md` は readme、入口は overview、設計を論ずるページは design、手順は howto、
+# 何があるかを並べるページは reference、作業の一覧は log である。`pipeline/index.md` は段の
+# 一覧、`verify/repository.md` は設定項目の一覧なので reference とし、`status.md` は実装状況と
+# 未決の論点を束ねた作業の一覧、`findings/open.md` はまだ計測していないことの一覧なので log と
+# する。`findings/` の他のページは測定値を並べるので reference である。
+# `AGENTS.md` と `.claude/skills/README.md` は作業の覚え書きで、読み物ではないので入れない。
+[paths]
+"README.md" = "readme"
+
+"docs/content/index.md" = "overview"
+"docs/content/en/index.md" = "overview"
+"docs/content/en/status.md" = "log"
+"docs/content/en/design/" = "design"
+"docs/content/en/pipeline/split.md" = "design"
+"docs/content/en/pipeline/" = "reference"
+"docs/content/en/sbom/" = "reference"
+"docs/content/en/findings/open.md" = "log"
+"docs/content/en/findings/" = "reference"
+"docs/content/en/verify/repository.md" = "reference"
+"docs/content/en/verify/" = "howto"
+"docs/content/en/reference/" = "reference"
+
+"docs/content/ja/index.md" = "overview"
+"docs/content/ja/status.md" = "log"
+"docs/content/ja/design/" = "design"
+"docs/content/ja/pipeline/split.md" = "design"
+"docs/content/ja/pipeline/" = "reference"
+"docs/content/ja/sbom/" = "reference"
+"docs/content/ja/findings/open.md" = "log"
+"docs/content/ja/findings/" = "reference"
+"docs/content/ja/verify/repository.md" = "reference"
+"docs/content/ja/verify/" = "howto"
+"docs/content/ja/reference/" = "reference"

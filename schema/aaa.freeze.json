@@ -1,0 +1,94 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "urn:assessment-automation:schema:aaa.freeze/1",
+ "title": "One generation's inputs, frozen",
+ "description": "A generation is the unit that can be re-derived, so every input it read is named here with the strongest identifier that input has. content_digest covers the body; frozen_at sits outside it. Two database revisions are recorded separately - the one the primary assessment used and the one this generation pinned - because merging them makes movement unattributable.",
+ "type": "object",
+ "properties": {
+  "schema": {
+   "const": "aaa.freeze/1"
+  },
+  "run_id": {
+   "type": "string",
+   "description": "<build id>-gen<n>"
+  },
+  "trigger": {
+   "enum": [
+    "new_build",
+    "advisory_data_advanced",
+    "policy_change",
+    "policy_changed",
+    "skill_update",
+    "skill_updated",
+    "new_advisory_data",
+    "manual",
+    "human_finding"
+   ]
+  },
+  "content_digest": {
+   "$ref": "urn:assessment-automation:schema:aaa.common/1#/$defs/digest"
+  },
+  "frozen_at": {
+   "$ref": "urn:assessment-automation:schema:aaa.common/1#/$defs/timestamp"
+  },
+  "inputs": {
+   "type": "object",
+   "description": "each input with how strongly it is pinned. A digest, a git revision and a dated publication are different promises",
+   "additionalProperties": {
+    "type": "object",
+    "properties": {
+     "guarantee": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "content_digest": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "sha256": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "path": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "revision": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "model": {
+      "type": [
+       "string",
+       "null"
+      ]
+     }
+    }
+   }
+  },
+  "previous_overlay": {
+   "type": [
+    "object",
+    "null"
+   ]
+  }
+ },
+ "required": [
+  "schema",
+  "run_id",
+  "trigger",
+  "content_digest",
+  "inputs"
+ ],
+ "additionalProperties": false
+}

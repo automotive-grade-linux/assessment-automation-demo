@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:assessment-automation:schema:aaa.package-view/1",
+  "title": "One row per package, for a reviewer who thinks in packages",
+  "description": "A record is a (component, CVE) pair, and a person deciding what to look at first thinks about a package. This aggregates without deciding: the signals are shown beside each other rather than combined into a number that would hide which one fired.",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "aaa.package-view/1"
+    },
+    "content_digest": {
+      "$ref": "urn:assessment-automation:schema:aaa.common/1#/$defs/digest"
+    },
+    "packages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "component": {
+            "$ref": "urn:assessment-automation:schema:aaa.common/1#/$defs/componentName"
+          },
+          "versions": {
+            "type": "array"
+          },
+          "identifiers": {
+            "type": [
+              "array",
+              "object"
+            ]
+          },
+          "counts": {
+            "type": "object",
+            "description": "counts per axis, each axis its own breakdown. Flattening them into one number is what hides which axis moved",
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "integer"
+                  }
+                }
+              ]
+            }
+          },
+          "reason_classes": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "integer"
+            }
+          },
+          "signals": {
+            "type": [
+              "object",
+              "array"
+            ]
+          },
+          "residual_without_affected_files": {
+            "type": [
+              "integer",
+              "array"
+            ]
+          }
+        },
+        "required": [
+          "component",
+          "counts"
+        ]
+      }
+    },
+    "summary": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "integer"
+      }
+    },
+    "note": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema",
+    "content_digest",
+    "packages"
+  ],
+  "additionalProperties": false
+}

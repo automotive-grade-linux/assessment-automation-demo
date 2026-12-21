@@ -1,0 +1,471 @@
+{
+ "components": {
+  "binutils-cross-x86_64": {
+   "cves": {
+    "CVE-2026-4647": [
+     "CVE-2026-4647.patch"
+    ],
+    "CVE-2026-6846": [
+     "CVE-2026-6846.patch"
+    ]
+   },
+   "patch_count": 14
+  },
+  "busybox": {
+   "cves": {
+    "CVE-2022-28391": [
+     "0001-libbb-sockaddr2str-ensure-only-printable-characters-.patch",
+     "0002-nslookup-sanitize-all-printed-strings-with-printable.patch"
+    ],
+    "CVE-2023-39810": [
+     "0001-archival-disallow-path-traversals-CVE-2023-39810.patch"
+    ],
+    "CVE-2024-58251": [
+     "CVE-2024-58251.patch"
+    ],
+    "CVE-2025-46394": [
+     "CVE-2025-46394-01.patch",
+     "CVE-2025-46394-02.patch"
+    ],
+    "CVE-2025-60876": [
+     "CVE-2025-60876.patch"
+    ],
+    "CVE-2026-26157": [
+     "0001-tar-strip-unsafe-hardlink-components-GNU-tar-does-th.patch",
+     "0002-tar-only-strip-unsafe-components-from-hardlinks-not-.patch"
+    ],
+    "CVE-2026-26158": [
+     "0001-tar-strip-unsafe-hardlink-components-GNU-tar-does-th.patch",
+     "0002-tar-only-strip-unsafe-components-from-hardlinks-not-.patch"
+    ],
+    "CVE-2026-29004": [
+     "CVE-2026-29004-01.patch",
+     "CVE-2026-29004-02.patch"
+    ]
+   },
+   "patch_count": 28
+  },
+  "bzip2": {
+   "cves": {
+    "CVE-2026-42250": [
+     "CVE-2026-42250.patch"
+    ]
+   },
+   "patch_count": 2
+  },
+  "curl": {
+   "cves": {
+    "CVE-2026-5545": [
+     "CVE-2026-5545.patch"
+    ],
+    "CVE-2026-5773": [
+     "CVE-2026-5773.patch"
+    ],
+    "CVE-2026-6253": [
+     "CVE-2026-6253.patch"
+    ],
+    "CVE-2026-6276": [
+     "CVE-2026-6276.patch"
+    ],
+    "CVE-2026-6429": [
+     "CVE-2026-6429-dependent.patch",
+     "CVE-2026-6429.patch"
+    ],
+    "CVE-2026-7168": [
+     "CVE-2026-7168.patch"
+    ]
+   },
+   "patch_count": 9
+  },
+  "expat": {
+   "cves": {
+    "CVE-2026-41080": [
+     "CVE-2026-41080-1.patch",
+     "CVE-2026-41080-2.patch"
+    ],
+    "CVE-2026-45186": [
+     "CVE-2026-45186-01.patch",
+     "CVE-2026-45186-02.patch",
+     "CVE-2026-45186-03.patch",
+     "CVE-2026-45186-04.patch",
+     "CVE-2026-45186-05.patch",
+     "CVE-2026-45186-06.patch",
+     "CVE-2026-45186-07.patch"
+    ],
+    "CVE-2026-56132": [
+     "CVE-2026-56132_p1.patch",
+     "CVE-2026-56132_p2.patch",
+     "CVE-2026-56132_p3.patch",
+     "CVE-2026-56132_p4.patch",
+     "CVE-2026-56132_p5.patch"
+    ],
+    "CVE-2026-56403": [
+     "CVE-2026-56403_p1.patch",
+     "CVE-2026-56403_p2.patch"
+    ],
+    "CVE-2026-56404": [
+     "CVE-2026-56404.patch"
+    ],
+    "CVE-2026-56405": [
+     "CVE-2026-56405.patch"
+    ],
+    "CVE-2026-56406": [
+     "CVE-2026-56406-dependent.patch",
+     "CVE-2026-56406.patch"
+    ],
+    "CVE-2026-56407": [
+     "CVE-2026-56407.patch"
+    ],
+    "CVE-2026-56408": [
+     "CVE-2026-56408.patch"
+    ],
+    "CVE-2026-56409": [
+     "CVE-2026-56409.patch"
+    ],
+    "CVE-2026-56410": [
+     "CVE-2026-56410_p1.patch",
+     "CVE-2026-56410_p2.patch"
+    ],
+    "CVE-2026-56411": [
+     "CVE-2026-56411.patch"
+    ]
+   },
+   "patch_count": 26
+  },
+  "gawk": {
+   "cves": {
+    "CVE-2026-40467": [
+     "CVE-2026-40467.patch"
+    ],
+    "CVE-2026-40468": [
+     "CVE-2026-40468.patch"
+    ],
+    "CVE-2026-40469": [
+     "CVE-2026-40469.patch"
+    ],
+    "CVE-2026-40553": [
+     "CVE-2026-40553_p1.patch",
+     "CVE-2026-40553_p2.patch"
+    ]
+   },
+   "patch_count": 6
+  },
+  "glib-2.0": {
+   "cves": {
+    "CVE-2026-58016": [
+     "CVE-2026-58016-1.patch",
+     "CVE-2026-58016-2.patch"
+    ]
+   },
+   "patch_count": 10
+  },
+  "gnutls": {
+   "cves": {
+    "CVE-2026-33846": [
+     "0001-tests-mini-dtls-fragments-implement-a-basic-DTLS-tes.patch",
+     "0002-buffers-shorten-merge_handshake_packet-using-recv_bu.patch",
+     "0003-buffers-add-more-checks-to-DTLS-reassembly.patch",
+     "0004-tests-mini-dtls-fragments-extend-with-a-1816-reprodu.patch",
+     "0005-tests-mini-dtls-fragments-extend-with-fragmenting-Cl.patch",
+     "0006-buffers-match-DTLS-datagrams-by-sequence-number.patch",
+     "0007-tests-mini-dtls-fragments-1839-mismatching-message_s.patch"
+    ],
+    "CVE-2026-3832": [
+     "CVE-2026-3832_p1.patch",
+     "CVE-2026-3832_p2.patch"
+    ],
+    "CVE-2026-3833": [
+     "CVE-2026-3833.patch"
+    ],
+    "CVE-2026-42009": [
+     "CVE-2026-42009_p1.patch",
+     "CVE-2026-42009_p2.patch"
+    ]
+   },
+   "patch_count": 17
+  },
+  "gzip": {
+   "cves": {
+    "CVE-2026-41991": [
+     "CVE-2026-41991.patch"
+    ],
+    "CVE-2026-41992": [
+     "CVE-2026-41992.patch"
+    ]
+   },
+   "patch_count": 3
+  },
+  "libcap": {
+   "cves": {
+    "CVE-2026-4878": [
+     "CVE-2026-4878.patch"
+    ]
+   },
+   "patch_count": 1
+  },
+  "libgcrypt": {
+   "cves": {
+    "CVE-2026-41989": [
+     "CVE-2026-41989.patch"
+    ],
+    "CVE-2026-41990": [
+     "CVE-2026-41990.patch"
+    ]
+   },
+   "patch_count": 7
+  },
+  "libmicrohttpd": {
+   "cves": {
+    "CVE-2025-59777": [
+     "0001-Remove-broken-experimental-code.patch"
+    ],
+    "CVE-2025-62689": [
+     "0001-Remove-broken-experimental-code.patch"
+    ]
+   },
+   "patch_count": 1
+  },
+  "libpng-native": {
+   "cves": {
+    "CVE-2026-34757": [
+     "CVE-2026-34757_p1.patch",
+     "CVE-2026-34757_p2.patch"
+    ]
+   },
+   "patch_count": 2
+  },
+  "libsolv": {
+   "cves": {
+    "CVE-2026-9149": [
+     "CVE-2026-9149.patch"
+    ],
+    "CVE-2026-9150": [
+     "CVE-2026-9150.patch"
+    ]
+   },
+   "patch_count": 3
+  },
+  "libxml2": {
+   "cves": {
+    "CVE-2026-11979": [
+     "CVE-2026-11979.patch"
+    ]
+   },
+   "patch_count": 3
+  },
+  "net-tools": {
+   "cves": {
+    "CVE-2025-46836": [
+     "CVE-2025-46836-01.patch",
+     "CVE-2025-46836-02.patch"
+    ]
+   },
+   "patch_count": 3
+  },
+  "openssh": {
+   "cves": {
+    "CVE-2026-59995": [
+     "CVE-2026-59995.patch"
+    ],
+    "CVE-2026-59996": [
+     "CVE-2026-59996.patch"
+    ],
+    "CVE-2026-59997": [
+     "CVE-2026-59997.patch"
+    ],
+    "CVE-2026-59999": [
+     "CVE-2026-59999.patch"
+    ],
+    "CVE-2026-60000": [
+     "CVE-2026-60000.patch"
+    ],
+    "CVE-2026-60001": [
+     "CVE-2026-60001.patch"
+    ],
+    "CVE-2026-60002": [
+     "CVE-2026-60002.patch"
+    ]
+   },
+   "patch_count": 8
+  },
+  "perl": {
+   "cves": {
+    "CVE-2026-8376": [
+     "CVE-2026-8376-01.patch",
+     "CVE-2026-8376-02.patch"
+    ]
+   },
+   "patch_count": 10
+  },
+  "python3": {
+   "cves": {
+    "CVE-2026-11940": [
+     "CVE-2026-11940.patch"
+    ],
+    "CVE-2026-11972": [
+     "CVE-2026-11972.patch"
+    ]
+   },
+   "patch_count": 24
+  },
+  "python3-setuptools-native": {
+   "cves": {
+    "CVE-2026-59890": [
+     "CVE-2026-59890.patch"
+    ]
+   },
+   "patch_count": 2
+  },
+  "qemu-native": {
+   "cves": {
+    "CVE-2024-6519": [
+     "CVE-2024-6519.patch"
+    ],
+    "CVE-2025-14876": [
+     "CVE-2025-14876_p1.patch",
+     "CVE-2025-14876_p2.patch"
+    ],
+    "CVE-2026-0665": [
+     "CVE-2026-0665.patch"
+    ],
+    "CVE-2026-2243": [
+     "CVE-2026-2243.patch"
+    ]
+   },
+   "patch_count": 17
+  },
+  "re2c-native": {
+   "cves": {
+    "CVE-2026-2903": [
+     "CVE-2026-2903.patch"
+    ]
+   },
+   "patch_count": 1
+  },
+  "rsync-native": {
+   "cves": {
+    "CVE-2025-10158": [
+     "CVE-2025-10158.patch"
+    ]
+   },
+   "patch_count": 4
+  },
+  "sqlite3": {
+   "cves": {
+    "CVE-2026-11822": [
+     "CVE-2026-11822_CVE-2026-11824.patch"
+    ],
+    "CVE-2026-11824": [
+     "CVE-2026-11822_CVE-2026-11824.patch"
+    ]
+   },
+   "patch_count": 2
+  },
+  "sudo": {
+   "cves": {
+    "CVE-2026-35535": [
+     "CVE-2026-35535.patch"
+    ]
+   },
+   "patch_count": 3
+  },
+  "tar": {
+   "cves": {
+    "CVE-2026-5704": [
+     "CVE-2026-5704-dependent_p1.patch",
+     "CVE-2026-5704-dependent_p2.patch",
+     "CVE-2026-5704-regression.patch",
+     "CVE-2026-5704.patch"
+    ]
+   },
+   "patch_count": 7
+  },
+  "unzip-native": {
+   "cves": {
+    "CVE-2014-8139": [
+     "09-cve-2014-8139-crc-overflow.patch"
+    ],
+    "CVE-2014-8140": [
+     "10-cve-2014-8140-test-compr-eb.patch"
+    ],
+    "CVE-2014-8141": [
+     "11-cve-2014-8141-getzip64data.patch"
+    ],
+    "CVE-2014-9636": [
+     "cve-2014-9636.patch"
+    ],
+    "CVE-2014-9913": [
+     "18-cve-2014-9913-unzip-buffer-overflow.patch"
+    ],
+    "CVE-2015-1315": [
+     "06-unzip60-alt-iconv-utf8_CVE-2015-1315.patch"
+    ],
+    "CVE-2015-7696": [
+     "CVE-2015-7696.patch"
+    ],
+    "CVE-2015-7697": [
+     "CVE-2015-7697.patch"
+    ],
+    "CVE-2016-9844": [
+     "19-cve-2016-9844-zipinfo-buffer-overflow.patch"
+    ],
+    "CVE-2018-1000035": [
+     "0001-unzip-fix-CVE-2018-1000035.patch"
+    ],
+    "CVE-2018-18384": [
+     "CVE-2018-18384.patch"
+    ],
+    "CVE-2019-13232": [
+     "CVE-2019-13232_p1.patch",
+     "CVE-2019-13232_p2.patch",
+     "CVE-2019-13232_p3.patch"
+    ],
+    "CVE-2021-4217": [
+     "CVE-2021-4217.patch"
+    ],
+    "CVE-2022-0529": [
+     "CVE-2022-0529.patch"
+    ],
+    "CVE-2022-0530": [
+     "CVE-2022-0530.patch"
+    ]
+   },
+   "patch_count": 26
+  },
+  "xz": {
+   "cves": {
+    "CVE-2026-34743": [
+     "0001-liblzma-Fix-a-buffer-overflow-in-lzma_index_append.patch"
+    ]
+   },
+   "patch_count": 1
+  }
+ },
+ "content_digest": "sha256:5c46782057b437a71a654067e095d48d81621ab7fd6e1b8121c6d9c2b6f6db36",
+ "note": "A patch naming a CVE is evidence that this build addressed it. Whether the fix is complete is a judgement and is not made here.",
+ "patch_names_in_several_layers": [
+  "autoconf-native:remove-usr-local-lib-from-m4.patch",
+  "bison-native:autoconf-2.73.patch",
+  "coreutils:remove-usr-local-lib-from-m4.patch",
+  "e2fsprogs:ptest.patch",
+  "elfutils:ptest.patch",
+  "ethtool:avoid_parallel_tests.patch",
+  "flex:0001-tests-add-a-target-for-building-tests-without-runnin.patch",
+  "gdbm:ptest.patch",
+  "m4:serial-tests-config.patch",
+  "perl:determinism.patch",
+  "perlcross-native:determinism.patch",
+  "readline:norpath.patch",
+  "sudo:0001-m4-Backport-ax_prog_cc_for_build.m4-macros.patch",
+  "unzip-native:fix-security-format.patch",
+  "util-linux:avoid_parallel_tests.patch",
+  "util-linux:ptest.patch"
+ ],
+ "patches_not_scanned": [],
+ "rules": {
+  "contents": "lines beginning with 'CVE:'",
+  "filename": ".*(CVE-\\d{4}-\\d{4,}) (case-insensitive, last match only)",
+  "source": "oe-core/meta/lib/oe/cve_check.py"
+ },
+ "schema": "aaa.patched-cves/1"
+}

@@ -1,0 +1,46 @@
+{
+ "components": [
+  "util-macros"
+ ],
+ "fetched_but_not_listable": [],
+ "git_sources": [],
+ "inline_files": {
+  "COPYING": "Copyright 2005 Red Hat, Inc.\n\nPermission to use, copy, modify, distribute, and sell this software\nand its documentation for any purpose is hereby granted without\nfee, provided that the above copyright notice appear in all copies\nand that both that copyright notice and this permission notice\nappear in supporting documentation, and that the name of Red Hat\nnot be used in advertising or publicity pertaining to distribution\nof the software without specific, written prior permission.  Red\nHat makes no representations about the suitability of this software\nfor any purpose.  It is provided \"as is\" without express or implied\nwarranty.\n\nRED HAT DISCLAIMS ALL WARRANTIES WITH REGARD TO THIS SOFTWARE,\nINCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS, IN\nNO EVENT SHALL RED HAT BE LIABLE FOR ANY SPECIAL, INDIRECT OR\nCONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS\nOF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT,\nNEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR IN\nCONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.\n\n----------------------------------------------------------------------------\n\nCopyright (c) 2005, 2023, Oracle and/or its affiliates.\n\nPermission is hereby granted, free of charge, to any person obtaining a\ncopy of this software and associated documentation files (the \"Software\"),\nto deal in the Software without restriction, including without limitation\nthe rights to use, copy, modify, merge, publish, distribute, sublicense,\nand/or sell copies of the Software, and to permit persons to whom the\nSoftware is furnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice (including the next\nparagraph) shall be included in all copies or substantial portions of the\nSoftware.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.  IN NO EVENT SHALL\nTHE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING\nFROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER\nDEALINGS IN THE SOFTWARE.\n",
+  "configure.ac": "dnl  Copyright 2005 Red Hat, Inc.\ndnl\ndnl  Permission to use, copy, modify, distribute, and sell this software\ndnl  and its documentation for any purpose is hereby granted without\ndnl  fee, provided that the above copyright notice appear in all copies\ndnl  and that both that copyright notice and this permission notice\ndnl  appear in supporting documentation, and that the name of Red Hat\ndnl  not be used in advertising or publicity pertaining to distribution\ndnl  of the software without specific, written prior permission.  Red\ndnl  Hat makes no representations about the suitability of this software\ndnl  for any purpose.  It is provided \"as is\" without express or implied\ndnl  warranty.\ndnl\ndnl  RED HAT DISCLAIMS ALL WARRANTIES WITH REGARD TO THIS SOFTWARE,\ndnl  INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS, IN\ndnl  NO EVENT SHALL RED HAT BE LIABLE FOR ANY SPECIAL, INDIRECT OR\ndnl  CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS\ndnl  OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT,\ndnl  NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR IN\ndnl  CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.\ndnl\ndnl Process this file with autoconf to create configure.\n\nAC_PREREQ([2.62])\nAC_INIT([util-macros],\n        [1.20.2],\n        [https://gitlab.freedesktop.org/xorg/util/macros/-/issues],\n        [util-macros])\nAC_CONFIG_SRCDIR([Makefile.am])\nAM_INIT_AUTOMAKE([foreign dist-xz])\n\n# Checks for programs.\nAC_PROG_INSTALL\n\n# This is the package that installs xorgversion.m4 as part of xorg-macros.m4.\n# In order to use xorgversion.m4 here, we include it explicitly.\nm4_include([xorgversion.m4])\n\nXORG_RELEASE_VERSION\nXORG_CHANGELOG\n\nAC_CONFIG_FILES([xorg-macros.pc\n                 Makefile xorg-macros.m4:xorg-macros.m4.in:xorgversion.m4])\nAC_OUTPUT\n"
+ },
+ "path_count": 14,
+ "paths": [
+  "COPYING",
+  "ChangeLog",
+  "INSTALL",
+  "Makefile.am",
+  "Makefile.in",
+  "README.md",
+  "aclocal.m4",
+  "configure",
+  "configure.ac",
+  "install-sh",
+  "missing",
+  "xorg-macros.m4.in",
+  "xorg-macros.pc.in",
+  "xorgversion.m4"
+ ],
+ "paths_digest": "sha256:d6c5c082346b854169a97d6e45180453741c5d86804adc3e4f0068d41d274631",
+ "recipe": "util-macros",
+ "recipe_vars": {
+  "HOMEPAGE": "http://www.x.org",
+  "LICENSE": "MIT",
+  "PACKAGECONFIG": null,
+  "S": "${WORKDIR}/sources/util-macros-1.20.2",
+  "SRCREV": "INVALID",
+  "SRC_URI": "https://www.x.org/releases//individual/util/util-macros-1.20.2.tar.gz file://0001-xorg-macros.m4.in-do-not-run-AC_CANONICAL_HOST-in-ma.patch"
+ },
+ "sources": [
+  {
+   "artefact": "util-macros-1.20.2.tar.gz",
+   "bytes": 105410,
+   "kind": "archive",
+   "sha256": "sha256:f642f8964d81acdf06653fdf9dbc210c43ce4bd308bd644a8d573148d0ced76b"
+  }
+ ]
+}

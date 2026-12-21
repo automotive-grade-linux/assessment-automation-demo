@@ -1,0 +1,144 @@
+# What each justification requires before a not_affected may stand.
+#
+# The vocabulary is the OpenVEX / CISA set, which is why this file is portable:
+# the requirement frame is standard and only the evidence sources below are
+# specific to Yocto. Moving toward affected or under_investigation needs nothing
+# from this file — raising the stated risk is always free.
+#
+# decidable_by:
+#   deterministic  a script can settle it; no human approval per item, sampled
+#   human          only a person can settle it; the agent may prepare evidence
+# agent_may:
+#   assemble_evidence  gather and cite facts, propose the justification
+#   summarise_only     restate what the record says, propose nothing
+# evidence_ids:
+#   satisfied_by:
+#     brokered_read    a Skill may confirm it, and a confirmation has to cite a call
+#                      that can be re-run. An uncited confirmation counts toward nothing
+#     human_statement  only a person can supply it. The machine's role is the opposite
+#                      one: look for a fact that contradicts the claim
+#   machine_may:
+#     confirm          gather it and count it
+#     contradict_only  a positive finding refuses the justification. There is no
+#                      finding that confirms it, so absence is never support
+schema: aaa.evidence-requirements/1
+
+justifications:
+  componentNotPresent:
+    decidable_by: deterministic
+    requires:
+      - absent_from_image_sbom
+    evidence_sources:
+      - IMAGE_INSTALL and the rootfs package set
+      - the image SBOM versus the build SBOM
+
+  vulnerableCodeNotPresent:
+    decidable_by: deterministic
+    requires:
+      - compiled_sources_enabled
+      - index_sanity_pass
+      - affected_files_known
+      - affected_files_exist_upstream
+      - no_affected_file_in_index
+    evidence_sources:
+      - compiled-sources index derived from SPDX_INCLUDE_COMPILED_SOURCES
+      - evidence bundle file manifest, from the DL_DIR snapshot
+      - CVE List V5 containers[].affected[].programFiles
+      - affected files derived from the upstream fix commit
+    note: >
+      Two separate questions, two separate sources. The evidence bundle says
+      whether a path exists upstream; the compiled-sources index says whether it
+      was compiled. Only "exists but was not compiled" is evidence. "Does not
+      exist" means the derivation was wrong, and reading that as absence of
+      compiled code inverts the meaning.
+
+      Upstream applies a sanity check to the source list for the Linux kernel
+      only. Without index_sanity_pass a sparse list of fetched artefacts is
+      indistinguishable from proof that the vulnerable file was not compiled.
+
+  vulnerableCodeNotInExecutePath:
+    decidable_by: human
+    agent_may: assemble_evidence
+    requires:
+      - packageconfig_state
+      - entry_point_evidence
+      - init_unit_evidence
+    evidence_sources:
+      - PACKAGECONFIG and the configure arguments actually used
+      - systemd units and init scripts shipped in the image
+      - the product's documented invocation of the component
+    note: >
+      PACKAGECONFIG is recorded unexpanded in the SBOM for a large share of
+      recipes, so its state usually has to be recovered from the build rather
+      than read off the artefact. tools/yocto/recipe_vars.py captures the expanded
+      value per run, and the evidence bundle records null where it was not
+      captured: null is not an empty configuration, and packageconfig_state is
+      not satisfied by it.
+
+      Two of the three ids are human statements, and that is not a gap to be
+      closed by looking harder. Showing that something is *not* called cannot be
+      done from an image: execution starts from init, from socket and D-Bus
+      activation, from timers, from udev, from a shell, and from another process
+      that links the library - and for a library nothing names it at all. What can
+      be shown is the opposite, that it *is* reached, and that refuses the
+      justification rather than supporting it. So the machine looks for the
+      contradiction and a person supplies the claim.
+
+  vulnerableCodeCannotBeControlledByAdversary:
+    decidable_by: human
+    agent_may: summarise_only
+    requires:
+      - cvss_vector
+      - deployment_boundary_statement
+    evidence_sources:
+      - the CVSS vector from the advisory
+      - the product's own boundary and threat description
+    note: >
+      This depends on facts that are not in the SBOM at all. The agent restates
+      the advisory and stops.
+
+  inlineMitigationsAlreadyExist:
+    decidable_by: human
+    agent_may: summarise_only
+    requires:
+      - mitigation_statement
+      - kernel_or_runtime_config
+    evidence_sources:
+      - kernel configuration captured in the build
+      - sandboxing and privilege separation as configured in the product
+
+# Reason classes that upstream emits but for which no standard justification
+# term exists. They cannot be expressed as a conformant not_affected at all,
+# which is a limitation of the VEX vocabulary rather than of the toolchain.
+# What each evidence id is, and who may settle it. An id absent from this table is
+# `brokered_read` / `confirm`, which is the ordinary case: a Skill reads something the
+# broker serves and cites the call.
+evidence_ids:
+  init_unit_evidence:
+    satisfied_by: human_statement
+    machine_may: contradict_only
+    means: >
+      Whether anything the image starts reaches the affected code. A search that finds
+      no systemd unit naming the component is not this: for a library no unit ever
+      names it, because the code runs inside whatever process links it. A positive
+      finding - a unit, timer, socket unit or script that does reach it - refuses
+      `vulnerableCodeNotInExecutePath`.
+  entry_point_evidence:
+    satisfied_by: human_statement
+    machine_may: contradict_only
+    means: >
+      Whether the product calls the affected entry point. The SBOM does not say what a
+      product does with a library, so this is the integration team's answer. A positive
+      finding that the entry point is reached refuses the justification.
+  deployment_boundary_statement:
+    satisfied_by: human_statement
+    machine_may: confirm
+    means: >
+      The product's own boundary and threat description. Not in any SBOM; the Skill
+      restates the CVSS vector and stops.
+
+unmappable_reason_classes:
+  - cpe-incorrect
+  - disputed
+  - upstream-wontfix
+  - ignored

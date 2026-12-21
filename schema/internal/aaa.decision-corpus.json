@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:assessment-automation:schema:aaa.decision-corpus/1",
+  "title": "One decision a human already made, as a regression case",
+  "description": "Whether a Skill got smarter is not testable. Whether it changed a decision a human already made is, and the evidence fingerprint is what separates a flip from an answer that changed because the evidence did.\n\nInternal: our pipeline writes this for itself. It is not part of the bundle specification, and no consumer's decision rests on it.",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "aaa.decision-corpus/1"
+    },
+    "key": {
+      "type": "string"
+    },
+    "cve": {
+      "$ref": "urn:assessment-automation:schema:aaa.common/1#/$defs/cveId"
+    },
+    "component": {
+      "$ref": "urn:assessment-automation:schema:aaa.common/1#/$defs/componentName"
+    },
+    "evidence_fingerprint": {
+      "type": "string"
+    },
+    "status": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "justification": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "approved_by": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "approved_at": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "schema",
+    "key",
+    "component",
+    "evidence_fingerprint"
+  ],
+  "additionalProperties": true
+}

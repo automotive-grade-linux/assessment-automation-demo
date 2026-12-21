@@ -1,0 +1,107 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:assessment-automation:schema:aaa.assessment/1",
+  "title": "One (component, CVE) record, as it moves through the stages",
+  "description": "The same record is rewritten by each stage, and each stage adds its own key rather than editing another's. So a reader can see who decided what: upstream said, the gate verified, routing chose a layer, scoring ordered it, and only then is there a proposal.",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "aaa.assessment/1"
+    },
+    "run_id": {
+      "type": "string"
+    },
+    "cve": {
+      "$ref": "urn:assessment-automation:schema:aaa.common/1#/$defs/cveId"
+    },
+    "component": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "$ref": "urn:assessment-automation:schema:aaa.common/1#/$defs/componentName"
+        },
+        "element": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "name"
+      ]
+    },
+    "entry_state": {
+      "enum": [
+        "asserted",
+        "residual",
+        "unassessed"
+      ],
+      "description": "asserted: the producer stated a status. residual: it left one open. unassessed: nothing matched it at all"
+    },
+    "product_scope": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "native means it cannot be in the product"
+    },
+    "upstream": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "description": "what the primary assessment said, unedited"
+    },
+    "gate": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "description": "the completeness gate's result and the conditions it read"
+    },
+    "checks": {
+      "type": "array"
+    },
+    "crosscheck": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "description": "the labelled union with a second scanner, never an AND"
+    },
+    "routing": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "score": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "proposal": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "description": "a proposal, never a decision: a human turns it into one"
+    },
+    "decision": {
+      "type": [
+        "object",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "schema",
+    "run_id",
+    "cve",
+    "component",
+    "entry_state"
+  ],
+  "additionalProperties": false
+}

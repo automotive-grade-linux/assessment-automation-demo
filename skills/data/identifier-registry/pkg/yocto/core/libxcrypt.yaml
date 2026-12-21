@@ -1,0 +1,11 @@
+accepted:
+- approved_by: reviewer-a
+  derived_for_version: v4.4.36
+  evidence:
+  - src_uri_host
+  - license_match
+  identifier: pkg:github/besser82/libxcrypt
+  use: identity
+component: libxcrypt
+rejected: []
+schema: aaa.identifier-registry/1

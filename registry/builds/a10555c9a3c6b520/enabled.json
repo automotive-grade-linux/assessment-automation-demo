@@ -1,0 +1,32 @@
+{
+ "default": true,
+ "recipes": {
+  "acl": true,
+  "attr": true,
+  "busybox": true,
+  "coreutils": true,
+  "cpio": true,
+  "curl": true,
+  "diffutils": true,
+  "expat": true,
+  "glibc": true,
+  "gnutls": true,
+  "libevent": true,
+  "libgcrypt": true,
+  "libpam": true,
+  "libsolv": true,
+  "libxml2": true,
+  "linux-yocto": true,
+  "openssh": true,
+  "openssl": true,
+  "patch": true,
+  "perl": true,
+  "popt": true,
+  "python3": true,
+  "tar": true,
+  "util-linux": true,
+  "util-linux-libuuid": true
+ },
+ "schema": "aaa.compiled-sources-enabled/1",
+ "variable": "SPDX_INCLUDE_COMPILED_SOURCES"
+}

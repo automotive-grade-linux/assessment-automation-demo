@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:assessment-automation:schema:aaa.interpretation/1",
+  "title": "What the scanner's own output already explains",
+  "description": "A finding whose cause the scanner recorded itself - a wildcard CPE, an unparsed version - is settled here, before any model runs. What remains is what inference is actually asked about, and the count of each is worth more than a false-positive rate.\n\nInternal: our pipeline writes this for itself. It is not part of the bundle specification, and no consumer's decision rests on it.",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "aaa.interpretation/1"
+    },
+    "source": {
+      "type": "string"
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "component": {
+            "$ref": "urn:assessment-automation:schema:aaa.common/1#/$defs/componentName"
+          },
+          "cve": {
+            "$ref": "urn:assessment-automation:schema:aaa.common/1#/$defs/cveId"
+          },
+          "version": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "matchers": {
+            "type": "array"
+          },
+          "mechanically_settled_cause": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "searched_by_cpes": {
+            "type": "array"
+          },
+          "wildcard_cpes": {
+            "type": "array"
+          },
+          "awkward_version_markers": {
+            "type": "array"
+          }
+        },
+        "required": [
+          "component",
+          "cve"
+        ]
+      }
+    },
+    "summary": {
+      "type": "object"
+    }
+  },
+  "required": [
+    "schema",
+    "findings",
+    "summary"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,99 @@
+{
+ "artefacts": {
+  "core-image-full-cmdline-genericx86-64.rootfs.sbom-cve-check.spdx.json": {
+   "bytes": 1167953669,
+   "sha256": "sha256:c09051822aece07c9228f4e30ac9ed42d755ceedd02f71f55dc91f4510709310",
+   "travels": false
+  },
+  "core-image-full-cmdline-genericx86-64.rootfs.sbom-cve-check.yocto.json": {
+   "bytes": 29754262,
+   "location": "core-image-full-cmdline-genericx86-64.rootfs.sbom-cve-check.yocto.json",
+   "sha256": "sha256:604918a989785e09e05bab6b0a5db6a377cec96d42e7928e588bafadf8ba2441",
+   "travels": true
+  },
+  "core-image-full-cmdline-genericx86-64.rootfs.spdx.json": {
+   "bytes": 1092575205,
+   "sha256": "sha256:25d2aedae92e42836b68ac9fbe0186bdecba831d50516a35b3305a1e54c309de",
+   "travels": false
+  },
+  "core-image-full-cmdline-genericx86-64.rootfs.vex.json": {
+   "bytes": 87823,
+   "location": "core-image-full-cmdline-genericx86-64.rootfs.vex.json",
+   "sha256": "sha256:14f7ba9533d4a976877849e67b05dd66614ea93444d3431c3e4cfd101f7a9d7e",
+   "travels": true
+  }
+ },
+ "autorev_recipes": [],
+ "build_id": "a10555c9a3c6b520",
+ "config": {
+  "BB_GENERATE_MIRROR_TARBALLS": "1",
+  "BB_NO_NETWORK": null,
+  "BB_SRCREV_POLICY": "cache",
+  "DISTRO": "poky-altcfg",
+  "DISTRO_VERSION": "6.0.1",
+  "MACHINE": "genericx86-64",
+  "SPDX_INCLUDE_BUILD_VARIABLES": "1",
+  "SPDX_INCLUDE_COMPILED_SOURCES": "1",
+  "SPDX_INCLUDE_PACKAGECONFIG": "1",
+  "SPDX_INCLUDE_SOURCES": "1",
+  "SPDX_INCLUDE_VEX": "all",
+  "SPDX_PRETTY": "0"
+ },
+ "content_digest": "sha256:a10555c9a3c6b52003ef1e0d4d42a7d2891f3275246d8eb292c7cb3e5b07f7f7",
+ "extracted_at": "2026-09-03T07:00:19+00:00",
+ "image": "core-image-full-cmdline",
+ "layers": [
+  {
+   "describe": "yocto-6.0.2-159-g205888d71e",
+   "dirty": true,
+   "head_committed_at": "2026-08-28T19:43:12+09:00",
+   "layer": "core",
+   "revision": "205888d71ed27d8edf2b88888938fb6427a13e34"
+  },
+  {
+   "describe": "yocto-6.0-1-g8251bdad",
+   "dirty": false,
+   "head_committed_at": "2026-05-21T17:56:55+01:00",
+   "layer": "yoctobsp",
+   "revision": "8251bdad5fda780a000fb41e6eda82eadf0fa39e"
+  }
+ ],
+ "locations": {
+  "artefacts": {
+   "core-image-full-cmdline-genericx86-64.rootfs.sbom-cve-check.spdx.json": "/workdir/build/tmp/deploy/images/genericx86-64/core-image-full-cmdline-genericx86-64.rootfs-20260903053211.sbom-cve-check.spdx.json",
+   "core-image-full-cmdline-genericx86-64.rootfs.spdx.json": "/workdir/build/tmp/deploy/images/genericx86-64/core-image-full-cmdline-genericx86-64.rootfs-20260903053211.spdx.json"
+  },
+  "dl_dir": "${DL_DIR}",
+  "layers": {
+   "core": "${LAYERDIR:core}",
+   "yoctobsp": "${LAYERDIR:yoctobsp}"
+  },
+  "note": "not covered by content_digest: where things sat. Paths are canonical (the role each played) so the record says nothing about one machine; only the artefacts keep a real path, because they have to be retrievable.",
+  "vulnerability_databases": {
+   "cvelist": "${DB_DIR}/cvelist",
+   "nvd-fkie": "${DB_DIR}/nvd-fkie"
+  }
+ },
+ "machine": "genericx86-64",
+ "schema": "aaa.extraction/1",
+ "tooling": {
+  "bitbake": "BitBake Build Tool Core version 2.18.0",
+  "sbom_cve_check": null
+ },
+ "vulnerability_databases": {
+  "cvelist": {
+   "describe": "cve_2026-08-26_1000Z",
+   "dirty": true,
+   "head_committed_at": "2026-08-26T10:28:18+00:00",
+   "resolved_from": "AUTOREV",
+   "revision": "add4ed974f25b886f76db486b32bd2ca9c21b8f3"
+  },
+  "nvd-fkie": {
+   "describe": "v2026.08.26-000009",
+   "dirty": true,
+   "head_committed_at": "2026-08-26T00:00:17+00:00",
+   "resolved_from": "AUTOREV",
+   "revision": "63d26bd784d741348d4cf515057a239da08b4fc7"
+  }
+ }
+}

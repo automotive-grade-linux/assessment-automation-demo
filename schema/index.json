@@ -1,0 +1,463 @@
+{
+ "schema": "aaa.schema-index/1",
+ "note": "The bundle specification is the first two groups: what a build has to hand over, and what one assessment generation adds to it. `internal` marks an artefact our pipeline writes for itself - another producer has no reason to write one, and a consumer's decision does not rest on it, so it is deliberately not specified. A file carries the current version only and declares it in its $id; an older version is in that file's history.",
+ "groups": {
+  "registration_bundle": [
+   "aaa.bundle/1",
+   "aaa.registry-entry/1",
+   "aaa.registration/1",
+   "aaa.extraction/1",
+   "aaa.artefact-pointers/1",
+   "aaa.normalized-sbom/1",
+   "aaa.compiled-index/1",
+   "aaa.compiled-sources-enabled/1",
+   "aaa.evidence-bundle/1",
+   "aaa.evidence-bundle-component/1",
+   "aaa.license-evidence/1",
+   "aaa.patched-cves/1",
+   "aaa.spdx-validation/1",
+   "aaa.installed-files/1"
+  ],
+  "generation": [
+   "aaa.advisory-snapshot/1",
+   "aaa.affected-files/1",
+   "aaa.assessment/1",
+   "aaa.freeze/1",
+   "aaa.overlay/1",
+   "aaa.patch-corpus/1",
+   "aaa.release-readiness/1",
+   "aaa.severity-snapshot/1",
+   "aaa.vex-approval/1"
+  ],
+  "shared_definitions": [
+   "aaa.common/1"
+  ],
+  "declared_absent": {
+   "note": "elements the evidence vocabulary asks a machine for that no bundle supplies yet. They have no schema on purpose: a format nobody writes is a wish, and the shape is decided by the extraction that fills it. tools/aaa/bundle.py holds the list with the evidence each one blocks",
+   "elements": [
+    "component_artefact_digests",
+    "runtime_config"
+   ]
+  }
+ },
+ "artefacts": {
+  "aaa.advisory-snapshot/1": {
+   "file": "aaa.advisory-snapshot.json",
+   "status": "defined",
+   "written_by": [
+    "tools/aaa/snapshot_record.py"
+   ],
+   "in_the_registration_bundle": false,
+   "note": "the advisory data one generation was assessed against"
+  },
+  "aaa.affected-files/1": {
+   "file": "aaa.affected-files.json",
+   "status": "defined",
+   "written_by": [
+    "tools/sbom/affected_files.py",
+    "tools/sbom/affected_merge.py"
+   ],
+   "in_the_registration_bundle": false,
+   "note": "which files a CVE affects, and how that was learned"
+  },
+  "aaa.artefact-pointers/1": {
+   "file": "aaa.artefact-pointers.json",
+   "status": "defined",
+   "written_by": [
+    "tools/aaa/bundle.py",
+    "tools/aaa/register.py"
+   ],
+   "in_the_registration_bundle": true,
+   "note": "the files too large to travel, by digest"
+  },
+  "aaa.assessment/1": {
+   "file": "aaa.assessment.json",
+   "status": "defined",
+   "written_by": [
+    "tools/aaa/record_approval.py",
+    "tools/sbom/crosscheck.py",
+    "tools/yocto/partition.py"
+   ],
+   "in_the_registration_bundle": false,
+   "note": "one (component, CVE) record through the stages. JSON lines"
+  },
+  "aaa.bundle/1": {
+   "file": "aaa.bundle.json",
+   "status": "defined",
+   "written_by": [
+    "tools/aaa/bundle.py"
+   ],
+   "in_the_registration_bundle": true,
+   "note": "the entry document: what the build handed over, and what it did not"
+  },
+  "aaa.common/1": {
+   "file": "aaa.common.json",
+   "status": "defined",
+   "written_by": null,
+   "in_the_registration_bundle": false,
+   "note": null
+  },
+  "aaa.compiled-index/1": {
+   "file": "aaa.compiled-index.json",
+   "status": "defined",
+   "written_by": [
+    "tools/aaa/bundle.py",
+    "tools/yocto/sbom_index.py"
+   ],
+   "in_the_registration_bundle": true,
+   "note": "which source paths a component compiled"
+  },
+  "aaa.compiled-sources-enabled/1": {
+   "file": "aaa.compiled-sources-enabled.json",
+   "status": "defined",
+   "written_by": [
+    "tools/aaa/bundle.py",
+    "tools/yocto/select_recipes.py"
+   ],
+   "in_the_registration_bundle": true,
+   "note": "read back from the build, not from the configuration"
+  },
+  "aaa.crosscheck/1": {
+   "file": "internal/aaa.crosscheck.json",
+   "status": "internal",
+   "written_by": [
+    "tools/sbom/crosscheck.py"
+   ],
+   "in_the_registration_bundle": false,
+   "note": "the labelled union, inside an assessment record"
+  },
+  "aaa.decision-corpus/1": {
+   "file": "internal/aaa.decision-corpus.json",
+   "status": "internal",
+   "written_by": [
+    "tools/aaa/regress.py"
+   ],
+   "in_the_registration_bundle": false,
+   "note": "the corpus a regression runs against"
+  },
+  "aaa.evidence-bundle-component/1": {
+   "file": "aaa.evidence-bundle-component.json",
+   "status": "defined",
+   "written_by": [
+    "tools/yocto/evidence_bundle.py"
+   ],
+   "in_the_registration_bundle": true,
+   "note": "one component's manifest. Written per component and carries no schema field of its own yet, so schema_check needs --as for it"
+  },
+  "aaa.evidence-bundle/1": {
+   "file": "aaa.evidence-bundle.json",
+   "status": "defined",
+   "written_by": [
+    "tools/aaa/bundle.py",
+    "tools/yocto/evidence_bundle.py"
+   ],
+   "in_the_registration_bundle": true,
+   "note": "the index of what a Skill may look at"
+  },
+  "aaa.extraction/1": {
+   "file": "aaa.extraction.json",
+   "status": "defined",
+   "written_by": [
+    "tools/aaa/bundle.py",
+    "tools/yocto/extract.py"
+   ],
+   "in_the_registration_bundle": true,
+   "note": "the only artefact a build directory is needed to write"
+  },
+  "aaa.freeze/1": {
+   "file": "aaa.freeze.json",
+   "status": "defined",
+   "written_by": [
+    "tools/aaa/freeze.py"
+   ],
+   "in_the_registration_bundle": false,
+   "note": "one generation's inputs, frozen"
+  },
+  "aaa.identifier-registry/1": {
+   "file": "internal/aaa.identifier-registry.json",
+   "status": "internal",
+   "written_by": [
+    "tools/aaa/registry_accept.py",
+    "tools/aaa/registry_note.py"
+   ],
+   "in_the_registration_bundle": false,
+   "note": "the approved identifier mappings, a shared input"
+  },
+  "aaa.identity-proposals/1": {
+   "file": "internal/aaa.identity-proposals.json",
+   "status": "internal",
+   "written_by": [
+    "tools/aaa/identity_proposals.py"
+   ],
+   "in_the_registration_bundle": false,
+   "note": "the check on an identity Skill's answer"
+  },
+  "aaa.identity-queue/1": {
+   "file": "internal/aaa.identity-queue.json",
+   "status": "internal",
+   "written_by": [
+    "tools/aaa/identity_queue.py"
+   ],
+   "in_the_registration_bundle": false,
+   "note": "our work queue: what nobody has answered yet"
+  },
+  "aaa.installed-files/1": {
+   "file": "aaa.installed-files.json",
+   "status": "defined",
+   "written_by": [
+    "tools/yocto/installed_files.py"
+   ],
+   "in_the_registration_bundle": true,
+   "note": "what each component put into the product. Makes the init-unit contradiction checkable by a machine"
+  },
+  "aaa.integrated-assessment-check/1": {
+   "file": "internal/aaa.integrated-assessment-check.json",
+   "status": "internal",
+   "written_by": [
+    "tools/aaa/integrated_check.py"
+   ],
+   "in_the_registration_bundle": false,
+   "note": "the check on an integrated assessment"
+  },
+  "aaa.interpretation/1": {
+   "file": "internal/aaa.interpretation.json",
+   "status": "internal",
+   "written_by": [
+    "tools/aaa/reconcile.py"
+   ],
+   "in_the_registration_bundle": false,
+   "note": "how we read a scanner's output before any model runs"
+  },
+  "aaa.justification-proposals/1": {
+   "file": "internal/aaa.justification-proposals.json",
+   "status": "internal",
+   "written_by": [
+    "tools/aaa/justification_proposals.py"
+   ],
+   "in_the_registration_bundle": false,
+   "note": "the recount of a reasoning Skill's own claims"
+  },
+  "aaa.license-evidence/1": {
+   "file": "aaa.license-evidence.json",
+   "status": "defined",
+   "written_by": [
+    "tools/aaa/bundle.py",
+    "tools/yocto/license_evidence.py"
+   ],
+   "in_the_registration_bundle": true,
+   "note": "file-level licence evidence, lifted out of the SBOM"
+  },
+  "aaa.normalized-sbom/1": {
+   "file": "aaa.normalized-sbom.json",
+   "status": "defined",
+   "written_by": [
+    "tools/aaa/bundle.py",
+    "tools/sbom/normalize.py"
+   ],
+   "in_the_registration_bundle": true,
+   "note": "the component-scope view the loop reads"
+  },
+  "aaa.openvex-consumer/1": {
+   "file": "internal/aaa.openvex-consumer.json",
+   "status": "internal",
+   "written_by": [
+    "tools/aaa/vex_consumer.py"
+   ],
+   "in_the_registration_bundle": false,
+   "note": "our self-test: can a consumer act on what we wrote"
+  },
+  "aaa.overlay/1": {
+   "file": "aaa.overlay.json",
+   "status": "defined",
+   "written_by": [
+    "tools/aaa/overlay.py"
+   ],
+   "in_the_registration_bundle": false,
+   "note": "our statements, in a document of their own"
+  },
+  "aaa.package-view/1": {
+   "file": "internal/aaa.package-view.json",
+   "status": "internal",
+   "written_by": [
+    "tools/aaa/package_view.py"
+   ],
+   "in_the_registration_bundle": false,
+   "note": "a view for the review pages"
+  },
+  "aaa.patch-corpus/1": {
+   "file": "aaa.patch-corpus.json",
+   "status": "defined",
+   "written_by": [
+    "scripts/prefetch-patches.py"
+   ],
+   "in_the_registration_bundle": false,
+   "note": "upstream fixes kept as evidence, addressed by digest"
+  },
+  "aaa.patched-cves/1": {
+   "file": "aaa.patched-cves.json",
+   "status": "defined",
+   "written_by": [
+    "tools/aaa/bundle.py",
+    "tools/yocto/patch_cves.py"
+   ],
+   "in_the_registration_bundle": true,
+   "note": "which CVEs the build patches, read from the patches"
+  },
+  "aaa.recipe-vars/1": {
+   "file": "internal/aaa.recipe-vars.json",
+   "status": "internal",
+   "written_by": [
+    "tools/yocto/recipe_vars.py"
+   ],
+   "in_the_registration_bundle": false,
+   "note": "expanded build variables, an intermediate on the build machine. A bundle carries them inside the evidence surface"
+  },
+  "aaa.reconciliation/1": {
+   "file": "internal/aaa.reconciliation.json",
+   "status": "internal",
+   "written_by": [
+    "tools/aaa/reconcile.py"
+   ],
+   "in_the_registration_bundle": false,
+   "note": "the reconciliation of two tools' output"
+  },
+  "aaa.registration/1": {
+   "file": "aaa.registration.json",
+   "status": "defined",
+   "written_by": [
+    "tools/aaa/register.py"
+   ],
+   "in_the_registration_bundle": true,
+   "note": "the freeze, and what registration_digest covers"
+  },
+  "aaa.registry-application/1": {
+   "file": "internal/aaa.registry-application.json",
+   "status": "internal",
+   "written_by": [
+    "tools/aaa/registry.py"
+   ],
+   "in_the_registration_bundle": false,
+   "note": "which identifier corrections were applied to a run"
+  },
+  "aaa.registry-entry/1": {
+   "file": "aaa.registry-entry.json",
+   "status": "defined",
+   "written_by": [
+    "tools/aaa/register.py"
+   ],
+   "in_the_registration_bundle": true,
+   "note": "one line of registry/builds/index.jsonl"
+  },
+  "aaa.release-readiness/1": {
+   "file": "aaa.release-readiness.json",
+   "status": "defined",
+   "written_by": [
+    "tools/aaa/finalize.py"
+   ],
+   "in_the_registration_bundle": false,
+   "note": "whether this generation may ship, and why not"
+  },
+  "aaa.score/1": {
+   "file": "internal/aaa.score.json",
+   "status": "internal",
+   "written_by": [
+    "tools/aaa/score.py"
+   ],
+   "in_the_registration_bundle": false,
+   "note": "the two scores, which order a queue and decide nothing"
+  },
+  "aaa.severity-snapshot/1": {
+   "file": "aaa.severity-snapshot.json",
+   "status": "defined",
+   "written_by": [
+    "tools/sbom/severity.py"
+   ],
+   "in_the_registration_bundle": false,
+   "note": "CVSS, EPSS and KEV pinned for one run"
+  },
+  "aaa.skill-change-request/1": {
+   "file": "internal/aaa.skill-change-request.json",
+   "status": "internal",
+   "written_by": [
+    "tools/aaa/skill_improvement.py"
+   ],
+   "in_the_registration_bundle": false,
+   "note": "a review comment turned into a request"
+  },
+  "aaa.skill-subjects/1": {
+   "file": "internal/aaa.skill-subjects.json",
+   "status": "internal",
+   "written_by": [
+    "tools/aaa/skill_request.py"
+   ],
+   "in_the_registration_bundle": false,
+   "note": "what one Skill was asked, at the Skill boundary"
+  },
+  "aaa.spdx-validation/1": {
+   "file": "aaa.spdx-validation.json",
+   "status": "defined",
+   "written_by": [
+    "tools/aaa/bundle.py",
+    "tools/sbom/spdx_validate.py"
+   ],
+   "in_the_registration_bundle": true,
+   "note": "an independent implementation's verdict"
+  },
+  "aaa.vex-approval/1": {
+   "file": "aaa.vex-approval.json",
+   "status": "defined",
+   "written_by": [
+    "tools/aaa/register_vex.py"
+   ],
+   "in_the_registration_bundle": false,
+   "note": "a person's approval, recorded so a program can check it"
+  },
+  "openvex.check/1": {
+   "file": "internal/openvex.check.json",
+   "status": "internal",
+   "written_by": [
+    "tools/sbom/openvex.py"
+   ],
+   "in_the_registration_bundle": false,
+   "note": "our conformance self-check on our own OpenVEX document"
+  },
+  "aaa.human-findings/1": {
+   "file": "internal/aaa.human-findings.json",
+   "status": "internal",
+   "written_by": [
+    "tools/aaa/record_finding.py"
+   ],
+   "in_the_registration_bundle": false,
+   "note": "what a person established by investigating, a shared input the manifest pins"
+  },
+  "aaa.evidence-requirements/1": {
+   "status": "not defined yet",
+   "written_by": [
+    "policy/ is edited by hand, and by tools/aaa/policy_edit.py"
+   ],
+   "in_the_registration_bundle": false,
+   "note": "what each justification requires, and how each evidence id may be settled. Read by tools/aaa/overlay.py, gate.py, justification_proposals.py, human_findings.py and the review pages. Declared by the file itself and not written down here yet: the shape is large and every field in it is load-bearing"
+  },
+  "aaa.scoring/1": {
+   "status": "not defined yet",
+   "written_by": [
+    "policy/ is edited by hand, and by tools/aaa/policy_edit.py"
+   ],
+   "in_the_registration_bundle": false,
+   "note": "the weights and thresholds behind an applicability and a priority score. Declared by the file itself and not written down here yet: the shape is large and every field in it is load-bearing"
+  },
+  "aaa.triage-policy/1": {
+   "status": "not defined yet",
+   "written_by": [
+    "policy/ is edited by hand, and by tools/aaa/policy_edit.py"
+   ],
+   "in_the_registration_bundle": false,
+   "note": "which components a run assesses, which tasks a Skill may be given, where a correction may be routed. Declared by the file itself and not written down here yet: the shape is large and every field in it is load-bearing"
+  }
+ },
+ "statuses": {
+  "defined": "part of the bundle specification, in schema/",
+  "not defined yet": "part of the specification, not written down yet",
+  "internal": "our pipeline's own bookkeeping, in schema/internal/. Written down for us, not part of what a producer implements or a consumer reads"
+ }
+}

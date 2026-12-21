@@ -1,0 +1,52 @@
+name: tests
+
+# The invariants are the design, so a change that breaks one has to fail here
+# rather than be discovered in a run weeks later. Nothing else in this repository
+# checked them on a push.
+#
+# Not routed through `just`, deliberately. The recipe is `python3 -m pytest tests/`
+# and running it through a task runner would mean installing one first, to gain
+# nothing. What justfile is for is the sequence a person drives on a build machine,
+# where remembering four flags is the cost.
+
+on:
+  pull_request:
+  push:
+    branches: [main, master]
+
+permissions:
+  contents: read
+
+# `shell: bash` rather than the default, which is `bash -e {0}` and has no
+# pipefail: a failure on the left of a pipe is then reported as the success of
+# whatever was on the right. `shell: bash` is `bash --noprofile --norc -eo
+# pipefail {0}`.
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  invariants:
+    # The label a fresh repository has is not the label an organisation uses, and a
+    # job asking for a runner nobody provides queues for ever without an error, which
+    # on a first push looks like the push having done nothing. Set the repository
+    # variable AAA_RUNNER to use your own pool.
+    # The runner label comes from the repository variable CI_RUNNER
+    runs-on: ${{ vars.CI_RUNNER || 'ubuntu-latest' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+
+      - name: Invariants
+        run: python3 -m pytest tests/ -q
+
+      - name: The loop, offline
+        # scripts/run-scenarios.sh is what the workflows call, so running it here is the
+        # closest thing to an integration test that needs no build and no
+        # credentials. It writes one tracked path, which clean.sh takes back.
+        run: |
+          ./scripts/run-scenarios.sh
+          ./scripts/clean.sh

@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:assessment-automation:schema:aaa.identity-queue/1",
+  "title": "Which components have never had their identity answered",
+  "description": "A mapping is approved once and reused at every later build's version, so this is the work nobody has done rather than the work of this run.\n\nInternal: our pipeline writes this for itself. It is not part of the bundle specification, and no consumer's decision rests on it.",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "aaa.identity-queue/1"
+    },
+    "content_digest": {
+      "$ref": "urn:assessment-automation:schema:aaa.common/1#/$defs/digest"
+    },
+    "queue": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "component": {
+            "$ref": "urn:assessment-automation:schema:aaa.common/1#/$defs/componentName"
+          },
+          "version": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "purls": {
+            "type": "array"
+          },
+          "cpes": {
+            "type": "array"
+          },
+          "residual_cves": {
+            "type": [
+              "integer",
+              "array"
+            ]
+          }
+        },
+        "required": [
+          "component"
+        ]
+      }
+    },
+    "skipped": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "integer"
+      }
+    },
+    "note": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema",
+    "content_digest",
+    "queue"
+  ],
+  "additionalProperties": false
+}

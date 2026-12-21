@@ -1,0 +1,112 @@
+{
+ "components": [
+  "docbook-xml-dtd4-native"
+ ],
+ "fetched_but_not_listable": [],
+ "git_sources": [],
+ "inline_files": {},
+ "path_count": 54,
+ "paths": [
+  "40chg.txt",
+  "41chg.txt",
+  "ChangeLog",
+  "README",
+  "calstblx.dtd",
+  "catalog.xml",
+  "dbcentx.mod",
+  "dbgenent.mod",
+  "dbhierx.mod",
+  "dbnotnx.mod",
+  "dbpoolx.mod",
+  "docbook.cat",
+  "docbookx.dtd",
+  "htmltblx.mod",
+  "iso-amsa.ent",
+  "iso-amsb.ent",
+  "iso-amsc.ent",
+  "iso-amsn.ent",
+  "iso-amso.ent",
+  "iso-amsr.ent",
+  "iso-box.ent",
+  "iso-cyr1.ent",
+  "iso-cyr2.ent",
+  "iso-dia.ent",
+  "iso-grk1.ent",
+  "iso-grk2.ent",
+  "iso-grk3.ent",
+  "iso-grk4.ent",
+  "iso-lat1.ent",
+  "iso-lat2.ent",
+  "iso-num.ent",
+  "iso-pub.ent",
+  "iso-tech.ent",
+  "isoamsa.ent",
+  "isoamsb.ent",
+  "isoamsc.ent",
+  "isoamsn.ent",
+  "isoamso.ent",
+  "isoamsr.ent",
+  "isobox.ent",
+  "isocyr1.ent",
+  "isocyr2.ent",
+  "isodia.ent",
+  "isogrk1.ent",
+  "isogrk2.ent",
+  "isogrk3.ent",
+  "isogrk4.ent",
+  "isolat1.ent",
+  "isolat2.ent",
+  "isonum.ent",
+  "isopub.ent",
+  "isotech.ent",
+  "readme.txt",
+  "soextblx.dtd"
+ ],
+ "paths_digest": "sha256:4f33f85b8b06a875f76216e4d17b9dc4bf9cba25f1c7462e94f7875dc1f5bbe8",
+ "recipe": "docbook-xml-dtd4-native",
+ "recipe_vars": {
+  "HOMEPAGE": "https://docbook.org",
+  "LICENSE": "DocBook",
+  "PACKAGECONFIG": null,
+  "S": "${WORKDIR}/sources",
+  "SRCREV": "INVALID",
+  "SRCREV_payload412": null,
+  "SRCREV_payload42": null,
+  "SRCREV_payload43": null,
+  "SRCREV_payload44": null,
+  "SRCREV_payloadPV": null,
+  "SRC_URI": "https://archive.docbook.org/xml/4.1.2/docbkx412.zip;name=payload412;subdir=docbook-4.1.2 https://archive.docbook.org/xml/4.2/docbook-xml-4.2.zip;name=payload42;subdir=docbook-4.2 https://archive.docbook.org/xml/4.3/docbook-xml-4.3.zip;name=payload43;subdir=docbook-4.3 https://archive.docbook.org/xml/4.4/docbook-xml-4.4.zip;name=payload44;subdir=docbook-4.4 https://archive.docbook.org/xml/4.5/docbook-xml-4.5.zip;name=payloadPV;subdir=docbook-4.5 file://docbook-xml-update-catalog.xml.patch file://LICENSE-OASIS"
+ },
+ "sources": [
+  {
+   "artefact": "docbkx412.zip",
+   "bytes": 75683,
+   "kind": "archive",
+   "sha256": "sha256:30f0644064e0ea71751438251940b1431f46acada814a062870f486c772e7772"
+  },
+  {
+   "artefact": "docbook-xml-4.2.zip",
+   "bytes": 78428,
+   "kind": "archive",
+   "sha256": "sha256:acc4601e4f97a196076b7e64b368d9248b07c7abf26b34a02cca40eeebe60fa2"
+  },
+  {
+   "artefact": "docbook-xml-4.3.zip",
+   "bytes": 83865,
+   "kind": "archive",
+   "sha256": "sha256:23068a94ea6fd484b004c5a73ec36a66aa47ea8f0d6b62cc1695931f5c143464"
+  },
+  {
+   "artefact": "docbook-xml-4.4.zip",
+   "bytes": 96107,
+   "kind": "archive",
+   "sha256": "sha256:02f159eb88c4254d95e831c51c144b1863b216d909b5ff45743a1ce6f5273090"
+  },
+  {
+   "artefact": "docbook-xml-4.5.zip",
+   "bytes": 98497,
+   "kind": "archive",
+   "sha256": "sha256:4e4e037a2b83c98c6c94818390d4bdd3f6e10f6ec62dd79188594e26190dc7b4"
+  }
+ ]
+}

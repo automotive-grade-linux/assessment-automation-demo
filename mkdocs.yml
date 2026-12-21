@@ -1,0 +1,126 @@
+# Built with Zensical (reads mkdocs.yml). Also buildable with MkDocs + Material for MkDocs 9.x.
+site_name: assessment-automation-demo
+site_description: Yocto の sbom-cve-check が出した判定を検証し、足りない入力を供給し、判定を再導出できるように記録する。その設計と測定値
+copyright: Copyright 2026 Honda R&D Co., Ltd. ／ 文章は CC BY 4.0、コードは Apache License 2.0
+docs_dir: docs/content
+site_dir: site
+
+theme:
+  name: material
+  language: ja
+  font: false
+  features:
+    - navigation.sections
+    - navigation.top
+    - navigation.footer
+    - toc.follow
+    - search.highlight
+    - content.code.copy
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      toggle: {icon: material/brightness-7, name: ダークモードに切り替え}
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      toggle: {icon: material/brightness-4, name: ライトモードに切り替え}
+
+plugins:
+  - search
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc: {permalink: true}
+  - pymdownx.highlight
+  - pymdownx.superfences
+
+nav:
+  - assessment-automation-demo: index.md
+  - 日本語:
+    - 概要: ja/index.md
+    - 設計:
+        - 設計の全体: ja/design/index.md
+        - 完全性ゲート: ja/design/gate.md
+        - 識別子と同一性: ja/design/identity.md
+        - 判定の境界: ja/design/skills.md
+        - 訂正のループ: ja/design/loop.md
+    - パイプライン:
+        - 工程の一覧: ja/pipeline/index.md
+        - 登録を境とする分割: ja/pipeline/split.md
+    - 正規化 SBOM:
+        - 2つの成果物: ja/sbom/index.md
+        - CISA 2026 Minimum Elements: ja/sbom/minimum-elements.md
+        - 3層の検証: ja/sbom/validation.md
+    - 測定結果:
+        - 基盤と分母: ja/findings/index.md
+        - 一次評価が残したもの: ja/findings/primary.md
+        - 1世代の結果: ja/findings/generation.md
+        - 訂正のループの4世代: ja/findings/corrections.md
+        - 製品の範囲: ja/findings/scope.md
+        - ゲートが拒否した件数: ja/findings/gate.md
+        - compiled sources の設定: ja/findings/compiled-sources.md
+        - 証拠の出所: ja/findings/evidence.md
+        - 識別子の到達: ja/findings/identifiers.md
+        - 出荷の後の再照合: ja/findings/recall.md
+        - upstream へ報告すべき欠陥: ja/findings/upstream.md
+        - まだ計測していないこと: ja/findings/open.md
+    - 動作確認:
+        - 3つの経路: ja/verify/index.md
+        - 経路A オフラインで一周する: ja/verify/offline.md
+        - 経路B 実ビルドを評価する: ja/verify/build.md
+        - 経路C GitHub で承認する: ja/verify/github.md
+        - リポジトリ設定: ja/verify/repository.md
+    - リファレンス:
+        - 何がどこにあるか: ja/reference/index.md
+        - tools と skills: ja/reference/files.md
+        - scripts とワークフロー: ja/reference/scripts.md
+        - レビューのアプリケーション: ja/reference/webapp.md
+        - データの流れ（抽出から登録まで）: ja/reference/dataflow.md
+        - データの流れ（ループ）: ja/reference/dataflow-loop.md
+        - 語彙: ja/reference/vocabulary.md
+    - 実装の状況: ja/status.md
+  - English:
+    - Overview: en/index.md
+    - Design:
+        - The design: en/design/index.md
+        - The completeness gate: en/design/gate.md
+        - Identifiers and identity: en/design/identity.md
+        - The judgement boundary: en/design/skills.md
+        - The correction loop: en/design/loop.md
+    - Pipeline:
+        - The stages: en/pipeline/index.md
+        - Splitting at registration: en/pipeline/split.md
+    - Normalised SBOM:
+        - Two artefacts: en/sbom/index.md
+        - CISA 2026 Minimum Elements: en/sbom/minimum-elements.md
+        - Three layers of validation: en/sbom/validation.md
+    - Findings:
+        - Bases and denominators: en/findings/index.md
+        - What the primary assessment left: en/findings/primary.md
+        - One generation end to end: en/findings/generation.md
+        - Four generations of the correction loop: en/findings/corrections.md
+        - Product scope: en/findings/scope.md
+        - What the gate refused: en/findings/gate.md
+        - The compiled-sources setting: en/findings/compiled-sources.md
+        - Where the evidence came from: en/findings/evidence.md
+        - How far identifiers reach: en/findings/identifiers.md
+        - Recall after shipping: en/findings/recall.md
+        - Defects to report upstream: en/findings/upstream.md
+        - Not yet measured: en/findings/open.md
+    - Verifying it:
+        - Three paths: en/verify/index.md
+        - "Path A: run the loop offline": en/verify/offline.md
+        - "Path B: assess a real build": en/verify/build.md
+        - "Path C: approve on GitHub": en/verify/github.md
+        - Repository settings: en/verify/repository.md
+    - Reference:
+        - Where things are: en/reference/index.md
+        - tools and skills: en/reference/files.md
+        - scripts and workflows: en/reference/scripts.md
+        - The review application: en/reference/webapp.md
+        - Data flow (extraction to registration): en/reference/dataflow.md
+        - Data flow (the loop): en/reference/dataflow-loop.md
+        - Vocabulary: en/reference/vocabulary.md
+    - Implementation status: en/status.md

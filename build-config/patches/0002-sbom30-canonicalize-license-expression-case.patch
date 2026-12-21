@@ -1,0 +1,165 @@
+From 205888d71ed27d8edf2b88888938fb6427a13e34 Mon Sep 17 00:00:00 2001
+From: Kazuyoshi Akiyama <kazuyoshi_akiyama@jp.honda>
+Date: Fri, 28 Aug 2026 19:43:12 +0900
+Subject: [PATCH 2/2] sbom30: Canonicalize the case of license expressions
+
+License expressions reach the SBoM from two places: recipe LICENSE
+values, which are mapped to SPDX identifiers via SPDXLICENSEMAP, and
+SPDX-License-Identifier tags scanned out of source files, which are
+used verbatim. The tags are hand written upstream, so one expression
+turns up in several spellings; a core-image-full-cmdline build emits
+both "GPL-2.0 OR MIT" and "GPL-2.0 or MIT" as separate
+LicenseExpression elements.
+
+SPDX specifies the operators as upper case, and having one element per
+license expression rather than several that differ only in case makes
+the result easier to audit. Canonicalize the operators, and the
+license IDs where the license list provides a spelling, in
+new_license_expression(), which both sources of expressions pass
+through.
+
+As a side effect this avoids a duplicate SPDX ID in consumers that
+index elements by a case folded object URI, since the SPDX ID of a
+LicenseExpression is derived from the expression. That behaviour may
+be worth taking up with those tools separately; the normalization
+stands on its own.
+
+License exceptions are not part of the license list data loaded from
+SPDX_LICENSES, so the operand of a WITH is left as it is.
+
+Signed-off-by: Kazuyoshi Akiyama <kazuyoshi_akiyama@jp.honda>
+---
+ meta/lib/oe/sbom30.py                         |  8 ++++
+ meta/lib/oe/spdx_common.py                    | 38 +++++++++++++++
+ .../oeqa/selftest/cases/oelib/spdx_common.py  | 47 +++++++++++++++++++
+ 3 files changed, 93 insertions(+)
+ create mode 100644 meta/lib/oeqa/selftest/cases/oelib/spdx_common.py
+
+diff --git a/meta/lib/oe/sbom30.py b/meta/lib/oe/sbom30.py
+index 0f1f9281ad..72e07e7498 100644
+--- a/meta/lib/oe/sbom30.py
++++ b/meta/lib/oe/sbom30.py
+@@ -571,6 +571,14 @@ class ObjectSet(oe.spdx30.SHACLObjectSet):
+     def new_license_expression(
+         self, license_expression, license_data, license_text_map={}
+     ):
++        # Expressions that differ only in case must end up as a single element.
++        # The SPDX ID below is derived from the expression, and consumers that
++        # index elements by a case folded object URI reject two elements whose
++        # IDs differ only in case as a duplicate ID
++        license_expression = oe.spdx_common.canonicalize_license_expression(
++            license_expression, license_data
++        )
++
+         license_list_version = license_data["licenseListVersion"]
+         # SPDX 3 requires that the license list version be a semver
+         # MAJOR.MINOR.MICRO, but the actual license version might be
+diff --git a/meta/lib/oe/spdx_common.py b/meta/lib/oe/spdx_common.py
+index 6b1a409c40..84b9bfbfc2 100644
+--- a/meta/lib/oe/spdx_common.py
++++ b/meta/lib/oe/spdx_common.py
+@@ -46,10 +46,48 @@ def load_spdx_license_data(d):
+         data = json.load(f)
+         # Transform the license array to a dictionary
+         data["licenses"] = {l["licenseId"]: l for l in data["licenses"]}
++        # Index used to find the canonical spelling of a license ID
++        data["licenseids_lower"] = {k.lower(): k for k in data["licenses"]}
+ 
+     return data
+ 
+ 
++LICENSE_OPERATORS = ("AND", "OR", "WITH")
++
++
++def canonicalize_license_expression(license_expression, license_data):
++    """
++    Fold case differences out of a license expression
++
++    License expressions reach the SBoM from two sources: recipe LICENSE
++    values, which are mapped to SPDX identifiers via SPDXLICENSEMAP, and
++    SPDX-License-Identifier tags scanned out of source files, which are used
++    verbatim. The latter are written by hand upstream, so both "MIT or
++    Apache-2.0" and "MIT OR Apache-2.0" occur in practice, and since the SPDX
++    ID of a LicenseExpression is derived from the expression, that yields two
++    elements whose IDs differ only in case. SPDX requires the operators to be
++    upper case anyway, and consumers that index elements by a case folded
++    object URI reject the pair as a duplicate ID, so spell the operators and
++    the known license IDs consistently.
++
++    Note that license exceptions are not part of the SPDX license list data,
++    so the operand of a WITH cannot be canonicalized here.
++    """
++    licenseids_lower = license_data["licenseids_lower"]
++
++    def canonicalize(token):
++        if token.upper() in LICENSE_OPERATORS:
++            return token.upper()
++        return licenseids_lower.get(token.lower(), token)
++
++    # Split on whitespace and parenthesis, keeping them, so that the layout of
++    # the expression is preserved
++    return "".join(
++        p if not p.strip() or p in "()" else canonicalize(p)
++        for p in re.split(r"([()\s])", license_expression)
++    )
++
++
+ def process_sources(d):
+     """
+     Returns True if the sources for this recipe should be included in the SPDX
+diff --git a/meta/lib/oeqa/selftest/cases/oelib/spdx_common.py b/meta/lib/oeqa/selftest/cases/oelib/spdx_common.py
+new file mode 100644
+index 0000000000..6f16ce5710
+--- /dev/null
++++ b/meta/lib/oeqa/selftest/cases/oelib/spdx_common.py
+@@ -0,0 +1,47 @@
++#
++# Copyright OpenEmbedded Contributors
++#
++# SPDX-License-Identifier: MIT
++#
++
++from unittest.case import TestCase
++import oe.spdx_common
++
++class TestCanonicalizeLicenseExpression(TestCase):
++    license_data = {
++        "licenses": {},
++        "licenseids_lower": {
++            k.lower(): k
++            for k in ("MIT", "Apache-2.0", "GPL-2.0-only", "Zlib", "GPL-2.0")
++        },
++    }
++
++    def check(self, expression, expected):
++        self.assertEqual(
++            oe.spdx_common.canonicalize_license_expression(
++                expression, self.license_data
++            ),
++            expected,
++        )
++
++    def test_operators(self):
++        self.check("MIT or Apache-2.0", "MIT OR Apache-2.0")
++        self.check("MIT and Apache-2.0", "MIT AND Apache-2.0")
++        self.check("GPL-2.0 with Linux-syscall-note",
++                   "GPL-2.0 WITH Linux-syscall-note")
++
++    def test_license_ids(self):
++        self.check("zlib", "Zlib")
++        self.check("gpl-2.0-only", "GPL-2.0-only")
++
++    def test_unknown_ids_are_left_alone(self):
++        self.check("LicenseRef-Foo or CC0", "LicenseRef-Foo OR CC0")
++
++    def test_layout_is_preserved(self):
++        self.check("(MIT|GPL-2.0-only)", "(MIT|GPL-2.0-only)")
++        self.check("( MIT or\tGPL-2.0-only ) and MIT",
++                   "( MIT OR\tGPL-2.0-only ) AND MIT")
++
++    def test_idempotent(self):
++        expression = "( MIT OR GPL-2.0-only ) AND Apache-2.0"
++        self.check(expression, expression)
+-- 
+2.34.1
+

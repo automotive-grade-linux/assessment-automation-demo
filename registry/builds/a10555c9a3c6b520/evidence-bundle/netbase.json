@@ -1,0 +1,47 @@
+{
+ "components": [
+  "netbase"
+ ],
+ "fetched_but_not_listable": [],
+ "git_sources": [],
+ "inline_files": {},
+ "path_count": 18,
+ "paths": [
+  "debian/changelog",
+  "debian/changelog-older",
+  "debian/changelog.old",
+  "debian/control",
+  "debian/copyright",
+  "debian/netbase.dirs",
+  "debian/netbase.install",
+  "debian/netbase.postinst",
+  "debian/netbase.postrm",
+  "debian/rules",
+  "debian/salsa-ci.yml",
+  "debian/source/format",
+  "debian/tests/control",
+  "debian/tests/getent",
+  "etc/ethertypes",
+  "etc/protocols",
+  "etc/rpc",
+  "etc/services"
+ ],
+ "paths_digest": "sha256:86b4ef9dc43bfb7bd5167ec3b0153902f9b3457ef9df4d3d2d58ea1440539770",
+ "recipe": "netbase",
+ "recipe_vars": {
+  "HOMEPAGE": "http://packages.debian.org/netbase",
+  "LICENSE": "GPL-2.0-only",
+  "PACKAGECONFIG": null,
+  "S": "${WORKDIR}/sources/netbase",
+  "SRCREV": "INVALID",
+  "SRC_URI": "http://deb.debian.org/debian/pool/main/n/netbase/netbase_6.5.tar.xz"
+ },
+ "sources": [
+  {
+   "artefact": "netbase_6.5.tar.xz",
+   "bytes": 32544,
+   "kind": "archive",
+   "sha256": "sha256:9116047aebbaa1698934052d01c6e09b4c3aed643e93df63d2ddcbec243c26d1"
+  }
+ ]
+}

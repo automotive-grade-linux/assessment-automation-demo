@@ -1,0 +1,78 @@
+{
+ "components": [
+  "python3-wheel-native"
+ ],
+ "fetched_but_not_listable": [],
+ "git_sources": [],
+ "inline_files": {
+  "LICENSE.txt": "MIT License\n\nCopyright (c) 2012 Daniel Holth <dholth@fastmail.fm> and contributors\n\nPermission is hereby granted, free of charge, to any person obtaining a\ncopy of this software and associated documentation files (the \"Software\"),\nto deal in the Software without restriction, including without limitation\nthe rights to use, copy, modify, merge, publish, distribute, sublicense,\nand/or sell copies of the Software, and to permit persons to whom the\nSoftware is furnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included\nin all copies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL\nTHE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR\nOTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,\nARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR\nOTHER DEALINGS IN THE SOFTWARE.\n"
+ },
+ "path_count": 47,
+ "paths": [
+  "LICENSE.txt",
+  "PKG-INFO",
+  "README.rst",
+  "docs/Makefile",
+  "docs/conf.py",
+  "docs/development.rst",
+  "docs/index.rst",
+  "docs/installing.rst",
+  "docs/make.bat",
+  "docs/manpages/wheel.rst",
+  "docs/news.rst",
+  "docs/quickstart.rst",
+  "docs/reference/index.rst",
+  "docs/reference/wheel_convert.rst",
+  "docs/reference/wheel_pack.rst",
+  "docs/reference/wheel_tags.rst",
+  "docs/reference/wheel_unpack.rst",
+  "docs/story.rst",
+  "docs/user_guide.rst",
+  "pyproject.toml",
+  "setup.py",
+  "src/wheel/__init__.py",
+  "src/wheel/__main__.py",
+  "src/wheel/_bdist_wheel.py",
+  "src/wheel/_commands/__init__.py",
+  "src/wheel/_commands/convert.py",
+  "src/wheel/_commands/pack.py",
+  "src/wheel/_commands/tags.py",
+  "src/wheel/_commands/unpack.py",
+  "src/wheel/_metadata.py",
+  "src/wheel/_setuptools_logging.py",
+  "src/wheel/bdist_wheel.py",
+  "src/wheel/macosx_libfile.py",
+  "src/wheel/metadata.py",
+  "src/wheel/wheelfile.py",
+  "tests/commands/__init__.py",
+  "tests/commands/test_convert.py",
+  "tests/commands/test_pack.py",
+  "tests/commands/test_tags.py",
+  "tests/commands/test_unpack.py",
+  "tests/commands/util.py",
+  "tests/test_bdist_wheel.py",
+  "tests/test_metadata.py",
+  "tests/test_sdist.py",
+  "tests/test_wheelfile.py",
+  "tests/testdata/eggnames.txt",
+  "tests/testdata/test-1.0-py2.py3-none-any.whl"
+ ],
+ "paths_digest": "sha256:a8ce1f9083e361d49f2d0325233ed1a16f0d6751fc42fe54f3664eb2d06217aa",
+ "recipe": "python3-wheel-native",
+ "recipe_vars": {
+  "HOMEPAGE": "https://github.com/pypa/wheel",
+  "LICENSE": "MIT",
+  "PACKAGECONFIG": null,
+  "S": "${WORKDIR}/sources/wheel-0.46.3",
+  "SRCREV": "INVALID",
+  "SRC_URI": "https://files.pythonhosted.org/packages/source/w/wheel/wheel-0.46.3.tar.gz;downloadfilename=wheel-0.46.3.tar.gz"
+ },
+ "sources": [
+  {
+   "artefact": "wheel-0.46.3.tar.gz",
+   "bytes": 60605,
+   "kind": "archive",
+   "sha256": "sha256:e3e79874b07d776c40bd6033f8ddf76a7dad46a7b8aa1b2787a83083519a1803"
+  }
+ ]
+}

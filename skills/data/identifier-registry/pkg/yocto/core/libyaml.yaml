@@ -1,0 +1,11 @@
+accepted:
+- approved_by: reviewer-scenario
+  derived_for_version: 0.2.5
+  evidence:
+  - src_uri_host
+  - license_match
+  identifier: pkg:github/yaml/libyaml
+  use: identity
+component: libyaml
+rejected: []
+schema: aaa.identifier-registry/1

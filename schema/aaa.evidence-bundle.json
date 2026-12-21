@@ -1,0 +1,112 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:assessment-automation:schema:aaa.evidence-bundle/1",
+  "title": "The surface a Skill may look at",
+  "description": "The build does not have to be reproducible for the assessment to be; what has to be frozen is what inference may see. Source content is served one file at a time by tools/aaa/broker.py, scoped to the components under assessment, and every read is logged. Widening the scope is a change to the run, not a request the broker can grant.",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "aaa.evidence-bundle/1"
+    },
+    "content_digest": {
+      "$ref": "urn:assessment-automation:schema:aaa.common/1#/$defs/digest"
+    },
+    "built_at": {
+      "$ref": "urn:assessment-automation:schema:aaa.common/1#/$defs/timestamp"
+    },
+    "scope_note": {
+      "type": "string"
+    },
+    "components": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "file": {
+            "type": "string",
+            "description": "the per-component manifest"
+          },
+          "recipe": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-producer": "yocto"
+          },
+          "path_count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "paths_digest": {
+            "$ref": "urn:assessment-automation:schema:aaa.common/1#/$defs/digest"
+          },
+          "artefacts": {
+            "type": "array"
+          },
+          "recipe_vars_captured": {
+            "type": "boolean",
+            "x-producer": "yocto"
+          }
+        },
+        "required": [
+          "file",
+          "paths_digest"
+        ]
+      }
+    },
+    "components_with_recipe_vars": {
+      "type": [
+        "integer",
+        "array"
+      ],
+      "x-producer": "yocto",
+      "x-neutral-concept": "how many carry expanded build variables"
+    },
+    "components_without_archive": {
+      "type": [
+        "integer",
+        "array"
+      ]
+    },
+    "recipes": {
+      "type": [
+        "integer",
+        "object",
+        "array"
+      ],
+      "x-producer": "yocto",
+      "x-neutral-concept": "the producer's unit of build definition, if it has one"
+    },
+    "recipes_not_parsed": {
+      "type": [
+        "integer",
+        "array"
+      ],
+      "x-producer": "yocto",
+      "x-neutral-concept": "the ones it could not read, so a null variable can be told from an unread one"
+    },
+    "git_listings": {
+      "type": [
+        "integer",
+        "object",
+        "array"
+      ]
+    },
+    "dl_dir_snapshot": {
+      "type": [
+        "string",
+        "object",
+        "null"
+      ]
+    },
+    "locations": {
+      "type": "object"
+    }
+  },
+  "required": [
+    "schema",
+    "content_digest",
+    "components"
+  ],
+  "additionalProperties": false
+}

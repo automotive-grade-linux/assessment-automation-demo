@@ -1,0 +1,23 @@
+{
+ "artefacts": {
+  "compiled_index": "compiled-index.json",
+  "compiled_sources_enabled": "enabled.json",
+  "evidence_bundle": "evidence-bundle/index.json",
+  "extraction": "extraction.json",
+  "large_artefacts": "artefacts.json",
+  "license_evidence": "license-evidence.json",
+  "normalized_index": "normalized.index.json",
+  "normalized_spdx": "normalized.spdx.json",
+  "patched_cves": "patched-cves.json",
+  "spdx_validation": "spdx-validation.json"
+ },
+ "build_id": "a10555c9a3c6b520",
+ "note": "Nothing downstream reads a build directory. Format conversion, scanning and every generation of the loop work from the files listed here.",
+ "registered_at": "2026-09-10T07:02:33+00:00",
+ "registration_digest": "sha256:71aab193df177820f5abe836972eb3daa3abb8a9dc3f58f3d679d326eb380054",
+ "schema": "aaa.registration/1",
+ "triggers": [
+  "scan_export",
+  "assessment_run"
+ ]
+}

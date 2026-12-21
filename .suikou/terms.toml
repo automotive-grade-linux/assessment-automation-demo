@@ -1,0 +1,4684 @@
+[[terms]]
+word = "ビルド"
+lang = "ja"
+count = 151
+
+[[terms]]
+word = "判定"
+lang = "ja"
+count = 145
+
+[[terms]]
+word = "存在"
+lang = "ja"
+count = 137
+
+[[terms]]
+word = "component"
+lang = "ja"
+count = 114
+
+[[terms]]
+word = "upstream"
+lang = "ja"
+count = 100
+
+[[terms]]
+word = "登録"
+lang = "ja"
+count = 98
+
+[[terms]]
+word = "件数"
+lang = "ja"
+count = 95
+
+[[terms]]
+word = "出力"
+lang = "ja"
+count = 89
+
+[[terms]]
+word = "文書"
+lang = "ja"
+count = 88
+
+[[terms]]
+word = "成果物"
+lang = "ja"
+count = 86
+
+[[terms]]
+word = "ファイル"
+lang = "ja"
+count = 82
+
+[[terms]]
+word = "実行"
+lang = "ja"
+count = 75
+
+[[terms]]
+word = "到達"
+lang = "ja"
+count = 73
+
+[[terms]]
+word = "経路"
+lang = "ja"
+count = 73
+
+[[terms]]
+word = "要求"
+lang = "ja"
+count = 72
+
+[[terms]]
+word = "リポジトリ"
+lang = "ja"
+count = 71
+
+[[terms]]
+word = "評価"
+lang = "ja"
+count = 71
+
+[[terms]]
+word = "recipe"
+lang = "ja"
+count = 67
+
+[[terms]]
+word = "分母"
+lang = "ja"
+count = 67
+
+[[terms]]
+word = "要素"
+lang = "ja"
+count = 67
+
+[[terms]]
+word = "証拠"
+lang = "ja"
+count = 67
+
+[[terms]]
+word = "設定"
+lang = "ja"
+count = 64
+
+[[terms]]
+word = "取得"
+lang = "ja"
+count = 63
+
+[[terms]]
+word = "基盤"
+lang = "ja"
+count = 63
+
+[[terms]]
+word = "すべて"
+lang = "ja"
+count = 62
+
+[[terms]]
+word = "記録"
+lang = "ja"
+count = 62
+
+[[terms]]
+word = "うち"
+lang = "ja"
+count = 61
+
+[[terms]]
+word = "承認"
+lang = "ja"
+count = 61
+
+[[terms]]
+word = "拒否"
+lang = "ja"
+count = 61
+
+[[terms]]
+word = "確認"
+lang = "ja"
+count = 61
+
+[[terms]]
+word = "世代"
+lang = "ja"
+count = 60
+
+[[terms]]
+word = "一覧"
+lang = "ja"
+count = 59
+
+[[terms]]
+word = "検証"
+lang = "ja"
+count = 59
+
+[[terms]]
+word = "入力"
+lang = "ja"
+count = 58
+
+[[terms]]
+word = "識別子"
+lang = "ja"
+count = 58
+
+[[terms]]
+word = "ゲート"
+lang = "ja"
+count = 56
+
+[[terms]]
+word = "一致"
+lang = "ja"
+count = 56
+
+[[terms]]
+word = "基準ビルド"
+lang = "ja"
+count = 55
+
+[[terms]]
+word = "テスト"
+lang = "ja"
+count = 53
+
+[[terms]]
+word = "保持"
+lang = "ja"
+count = 53
+
+[[terms]]
+word = "名前"
+lang = "ja"
+count = 53
+
+[[terms]]
+word = "対象"
+lang = "ja"
+count = 53
+
+[[terms]]
+word = "結果"
+lang = "ja"
+count = 53
+
+[[terms]]
+word = "レコード"
+lang = "ja"
+count = 52
+
+[[terms]]
+word = "バージョン"
+lang = "ja"
+count = 50
+
+[[terms]]
+word = "理由"
+lang = "ja"
+count = 50
+
+[[terms]]
+word = "ページ"
+lang = "ja"
+count = 48
+
+[[terms]]
+word = "除外"
+lang = "ja"
+count = 48
+
+[[terms]]
+word = "項目"
+lang = "ja"
+count = 46
+
+[[terms]]
+word = "主張"
+lang = "ja"
+count = 44
+
+[[terms]]
+word = "測定"
+lang = "ja"
+count = 44
+
+[[terms]]
+word = "状態"
+lang = "ja"
+count = 44
+
+[[terms]]
+word = "ログ"
+lang = "ja"
+count = 42
+
+[[terms]]
+word = "数値"
+lang = "ja"
+count = 42
+
+[[terms]]
+word = "パッチ"
+lang = "ja"
+count = 41
+
+[[terms]]
+word = "内容"
+lang = "ja"
+count = 41
+
+[[terms]]
+word = "集合"
+lang = "ja"
+count = 41
+
+[[terms]]
+word = "報告"
+lang = "ja"
+count = 40
+
+[[terms]]
+word = "固定"
+lang = "ja"
+count = 39
+
+[[terms]]
+word = "導出"
+lang = "ja"
+count = 39
+
+[[terms]]
+word = "照合"
+lang = "ja"
+count = 39
+
+[[terms]]
+word = "モデル"
+lang = "ja"
+count = 38
+
+[[terms]]
+word = "解決"
+lang = "ja"
+count = 37
+
+[[terms]]
+word = "English version"
+lang = "ja"
+count = 36
+
+[[terms]]
+word = "抽出"
+lang = "ja"
+count = 36
+
+[[terms]]
+word = "とき"
+lang = "ja"
+count = 35
+
+[[terms]]
+word = "失敗"
+lang = "ja"
+count = 35
+
+[[terms]]
+word = "時点"
+lang = "ja"
+count = 35
+
+[[terms]]
+word = "欠陥"
+lang = "ja"
+count = 35
+
+[[terms]]
+word = "正本"
+lang = "ja"
+count = 34
+
+[[terms]]
+word = "パス"
+lang = "ja"
+count = 33
+
+[[terms]]
+word = "参照"
+lang = "ja"
+count = 33
+
+[[terms]]
+word = "条件"
+lang = "ja"
+count = 33
+
+[[terms]]
+word = "記載"
+lang = "ja"
+count = 33
+
+[[terms]]
+word = "必要"
+lang = "ja"
+count = 32
+
+[[terms]]
+word = "設計"
+lang = "ja"
+count = 32
+
+[[terms]]
+word = "ダイジェスト"
+lang = "ja"
+count = 31
+
+[[terms]]
+word = "範囲"
+lang = "ja"
+count = 31
+
+[[terms]]
+word = "Yocto"
+lang = "ja"
+count = 30
+
+[[terms]]
+word = "finding"
+lang = "ja"
+count = 30
+
+[[terms]]
+word = "フィールド"
+lang = "ja"
+count = 30
+
+[[terms]]
+word = "プルリクエスト"
+lang = "ja"
+count = 29
+
+[[terms]]
+word = "宣言"
+lang = "ja"
+count = 29
+
+[[terms]]
+word = "提案"
+lang = "ja"
+count = 29
+
+[[terms]]
+word = "生成"
+lang = "ja"
+count = 29
+
+[[terms]]
+word = "イメージ"
+lang = "ja"
+count = 28
+
+[[terms]]
+word = "充足"
+lang = "ja"
+count = 28
+
+[[terms]]
+word = "処理"
+lang = "ja"
+count = 28
+
+[[terms]]
+word = "定義"
+lang = "ja"
+count = 28
+
+[[terms]]
+word = "意味"
+lang = "ja"
+count = 28
+
+[[terms]]
+word = "SBOM"
+lang = "ja"
+count = 27
+
+[[terms]]
+word = "写像"
+lang = "ja"
+count = 27
+
+[[terms]]
+word = "追加"
+lang = "ja"
+count = 27
+
+[[terms]]
+word = "適用"
+lang = "ja"
+count = 27
+
+[[terms]]
+word = "compiled sources"
+lang = "ja"
+count = 26
+
+[[terms]]
+word = "記述"
+lang = "ja"
+count = 26
+
+[[terms]]
+word = "スキャナ"
+lang = "ja"
+count = 25
+
+[[terms]]
+word = "パッケージ"
+lang = "ja"
+count = 25
+
+[[terms]]
+word = "レジストリ"
+lang = "ja"
+count = 25
+
+[[terms]]
+word = "判断"
+lang = "ja"
+count = 25
+
+[[terms]]
+word = "区別"
+lang = "ja"
+count = 25
+
+[[terms]]
+word = "欠落"
+lang = "ja"
+count = 25
+
+[[terms]]
+word = "スナップショット"
+lang = "ja"
+count = 24
+
+[[terms]]
+word = "ハッシュ"
+lang = "ja"
+count = 24
+
+[[terms]]
+word = "変更"
+lang = "ja"
+count = 24
+
+[[terms]]
+word = "実装"
+lang = "ja"
+count = 24
+
+[[terms]]
+word = "引用"
+lang = "ja"
+count = 24
+
+[[terms]]
+word = "形式"
+lang = "ja"
+count = 24
+
+[[terms]]
+word = "比較"
+lang = "ja"
+count = 24
+
+[[terms]]
+word = "manifest"
+lang = "ja"
+count = 23
+
+[[terms]]
+word = "ツール"
+lang = "ja"
+count = 23
+
+[[terms]]
+word = "全体"
+lang = "ja"
+count = 23
+
+[[terms]]
+word = "とおり"
+lang = "ja"
+count = 22
+
+[[terms]]
+word = "データベース"
+lang = "ja"
+count = 22
+
+[[terms]]
+word = "修復"
+lang = "ja"
+count = 22
+
+[[terms]]
+word = "内部"
+lang = "ja"
+count = 22
+
+[[terms]]
+word = "出荷component"
+lang = "ja"
+count = 22
+
+[[terms]]
+word = "digest"
+lang = "ja"
+count = 21
+
+[[terms]]
+word = "出荷"
+lang = "ja"
+count = 21
+
+[[terms]]
+word = "問い"
+lang = "ja"
+count = 21
+
+[[terms]]
+word = "定数"
+lang = "ja"
+count = 21
+
+[[terms]]
+word = "語彙"
+lang = "ja"
+count = 21
+
+[[terms]]
+word = "選択"
+lang = "ja"
+count = 21
+
+[[terms]]
+word = "justification"
+lang = "ja"
+count = 20
+
+[[terms]]
+word = "ソース"
+lang = "ja"
+count = 20
+
+[[terms]]
+word = "信用"
+lang = "ja"
+count = 20
+
+[[terms]]
+word = "修正"
+lang = "ja"
+count = 20
+
+[[terms]]
+word = "凍結"
+lang = "ja"
+count = 20
+
+[[terms]]
+word = "影響ファイル"
+lang = "ja"
+count = 20
+
+[[terms]]
+word = "文字列"
+lang = "ja"
+count = 20
+
+[[terms]]
+word = "自身"
+lang = "ja"
+count = 20
+
+[[terms]]
+word = "distro"
+lang = "ja"
+count = 19
+
+[[terms]]
+word = "コード"
+lang = "ja"
+count = 19
+
+[[terms]]
+word = "データ"
+lang = "ja"
+count = 19
+
+[[terms]]
+word = "内訳"
+lang = "ja"
+count = 19
+
+[[terms]]
+word = "動作"
+lang = "ja"
+count = 19
+
+[[terms]]
+word = "根拠"
+lang = "ja"
+count = 19
+
+[[terms]]
+word = "検出"
+lang = "ja"
+count = 19
+
+[[terms]]
+word = "規則"
+lang = "ja"
+count = 19
+
+[[terms]]
+word = "通過"
+lang = "ja"
+count = 19
+
+[[terms]]
+word = "配布"
+lang = "ja"
+count = 19
+
+[[terms]]
+word = "SPDX"
+lang = "ja"
+count = 18
+
+[[terms]]
+word = "まま"
+lang = "ja"
+count = 18
+
+[[terms]]
+word = "ループ"
+lang = "ja"
+count = 18
+
+[[terms]]
+word = "依存"
+lang = "ja"
+count = 18
+
+[[terms]]
+word = "再現"
+lang = "ja"
+count = 18
+
+[[terms]]
+word = "回答"
+lang = "ja"
+count = 18
+
+[[terms]]
+word = "意図"
+lang = "ja"
+count = 18
+
+[[terms]]
+word = "指定"
+lang = "ja"
+count = 18
+
+[[terms]]
+word = "推論"
+lang = "ja"
+count = 18
+
+[[terms]]
+word = "文字"
+lang = "ja"
+count = 18
+
+[[terms]]
+word = "決定"
+lang = "ja"
+count = 18
+
+[[terms]]
+word = "訂正"
+lang = "ja"
+count = 18
+
+[[terms]]
+word = "関係"
+lang = "ja"
+count = 18
+
+[[terms]]
+word = "Skill"
+lang = "ja"
+count = 17
+
+[[terms]]
+word = "statement"
+lang = "ja"
+count = 17
+
+[[terms]]
+word = "ライセンス"
+lang = "ja"
+count = 17
+
+[[terms]]
+word = "ワークフロー"
+lang = "ja"
+count = 17
+
+[[terms]]
+word = "両方"
+lang = "ja"
+count = 17
+
+[[terms]]
+word = "作成"
+lang = "ja"
+count = 17
+
+[[terms]]
+word = "出所"
+lang = "ja"
+count = 17
+
+[[terms]]
+word = "出現"
+lang = "ja"
+count = 17
+
+[[terms]]
+word = "削除"
+lang = "ja"
+count = 17
+
+[[terms]]
+word = "変化"
+lang = "ja"
+count = 17
+
+[[terms]]
+word = "変数"
+lang = "ja"
+count = 17
+
+[[terms]]
+word = "発生"
+lang = "ja"
+count = 17
+
+[[terms]]
+word = "登録済み"
+lang = "ja"
+count = 17
+
+[[terms]]
+word = "箇所"
+lang = "ja"
+count = 17
+
+[[terms]]
+word = "計測"
+lang = "ja"
+count = 17
+
+[[terms]]
+word = "GitHub"
+lang = "ja"
+count = 16
+
+[[terms]]
+word = "push"
+lang = "ja"
+count = 16
+
+[[terms]]
+word = "とも"
+lang = "ja"
+count = 16
+
+[[terms]]
+word = "バンドル"
+lang = "ja"
+count = 16
+
+[[terms]]
+word = "供給"
+lang = "ja"
+count = 16
+
+[[terms]]
+word = "当方"
+lang = "ja"
+count = 16
+
+[[terms]]
+word = "搬送"
+lang = "ja"
+count = 16
+
+[[terms]]
+word = "正規化"
+lang = "ja"
+count = 16
+
+[[terms]]
+word = "編集"
+lang = "ja"
+count = 16
+
+[[terms]]
+word = "軽量"
+lang = "ja"
+count = 16
+
+[[terms]]
+word = "部分集合"
+lang = "ja"
+count = 16
+
+[[terms]]
+word = "advisory"
+lang = "ja"
+count = 15
+
+[[terms]]
+word = "index"
+lang = "ja"
+count = 15
+
+[[terms]]
+word = "purl"
+lang = "ja"
+count = 15
+
+[[terms]]
+word = "アーカイブ"
+lang = "ja"
+count = 15
+
+[[terms]]
+word = "スクリプト"
+lang = "ja"
+count = 15
+
+[[terms]]
+word = "ネットワーク"
+lang = "ja"
+count = 15
+
+[[terms]]
+word = "ブランチ"
+lang = "ja"
+count = 15
+
+[[terms]]
+word = "レイヤー"
+lang = "ja"
+count = 15
+
+[[terms]]
+word = "列挙"
+lang = "ja"
+count = 15
+
+[[terms]]
+word = "制約"
+lang = "ja"
+count = 15
+
+[[terms]]
+word = "包含"
+lang = "ja"
+count = 15
+
+[[terms]]
+word = "実施"
+lang = "ja"
+count = 15
+
+[[terms]]
+word = "成立"
+lang = "ja"
+count = 15
+
+[[terms]]
+word = "機械"
+lang = "ja"
+count = 15
+
+[[terms]]
+word = "複製"
+lang = "ja"
+count = 15
+
+[[terms]]
+word = "解析"
+lang = "ja"
+count = 15
+
+[[terms]]
+word = "計上"
+lang = "ja"
+count = 15
+
+[[terms]]
+word = "package"
+lang = "ja"
+count = 14
+
+[[terms]]
+word = "コミット"
+lang = "ja"
+count = 14
+
+[[terms]]
+word = "レビュー"
+lang = "ja"
+count = 14
+
+[[terms]]
+word = "不変条件"
+lang = "ja"
+count = 14
+
+[[terms]]
+word = "付与"
+lang = "ja"
+count = 14
+
+[[terms]]
+word = "使用"
+lang = "ja"
+count = 14
+
+[[terms]]
+word = "候補"
+lang = "ja"
+count = 14
+
+[[terms]]
+word = "問題"
+lang = "ja"
+count = 14
+
+[[terms]]
+word = "場所"
+lang = "ja"
+count = 14
+
+[[terms]]
+word = "影響"
+lang = "ja"
+count = 14
+
+[[terms]]
+word = "方向"
+lang = "ja"
+count = 14
+
+[[terms]]
+word = "既定"
+lang = "ja"
+count = 14
+
+[[terms]]
+word = "本文"
+lang = "ja"
+count = 14
+
+[[terms]]
+word = "機能"
+lang = "ja"
+count = 14
+
+[[terms]]
+word = "決定論的"
+lang = "ja"
+count = 14
+
+[[terms]]
+word = "縮約"
+lang = "ja"
+count = 14
+
+[[terms]]
+word = "計算"
+lang = "ja"
+count = 14
+
+[[terms]]
+word = "返却"
+lang = "ja"
+count = 14
+
+[[terms]]
+word = "順序"
+lang = "ja"
+count = 14
+
+[[terms]]
+word = "English"
+lang = "ja"
+count = 13
+
+[[terms]]
+word = "Grype"
+lang = "ja"
+count = 13
+
+[[terms]]
+word = "componentごと"
+lang = "ja"
+count = 13
+
+[[terms]]
+word = "うえ"
+lang = "ja"
+count = 13
+
+[[terms]]
+word = "キュー"
+lang = "ja"
+count = 13
+
+[[terms]]
+word = "ファイル名"
+lang = "ja"
+count = 13
+
+[[terms]]
+word = "事実"
+lang = "ja"
+count = 13
+
+[[terms]]
+word = "以外"
+lang = "ja"
+count = 13
+
+[[terms]]
+word = "最後"
+lang = "ja"
+count = 13
+
+[[terms]]
+word = "照会"
+lang = "ja"
+count = 13
+
+[[terms]]
+word = "製品"
+lang = "ja"
+count = 13
+
+[[terms]]
+word = "該当"
+lang = "ja"
+count = 13
+
+[[terms]]
+word = "除去"
+lang = "ja"
+count = 13
+
+[[terms]]
+word = "Minimum Elements"
+lang = "ja"
+count = 12
+
+[[terms]]
+word = "トリアージ"
+lang = "ja"
+count = 12
+
+[[terms]]
+word = "フィルタ"
+lang = "ja"
+count = 12
+
+[[terms]]
+word = "以上"
+lang = "ja"
+count = 12
+
+[[terms]]
+word = "公開"
+lang = "ja"
+count = 12
+
+[[terms]]
+word = "基準"
+lang = "ja"
+count = 12
+
+[[terms]]
+word = "実際"
+lang = "ja"
+count = 12
+
+[[terms]]
+word = "手順"
+lang = "ja"
+count = 12
+
+[[terms]]
+word = "最初"
+lang = "ja"
+count = 12
+
+[[terms]]
+word = "脆弱性"
+lang = "ja"
+count = 12
+
+[[terms]]
+word = "複数"
+lang = "ja"
+count = 12
+
+[[terms]]
+word = "説明"
+lang = "ja"
+count = 12
+
+[[terms]]
+word = "revision"
+lang = "ja"
+count = 11
+
+[[terms]]
+word = "vendor"
+lang = "ja"
+count = 11
+
+[[terms]]
+word = "コンパイル"
+lang = "ja"
+count = 11
+
+[[terms]]
+word = "ディレクトリ"
+lang = "ja"
+count = 11
+
+[[terms]]
+word = "ビルドディレクトリ"
+lang = "ja"
+count = 11
+
+[[terms]]
+word = "ビルド機"
+lang = "ja"
+count = 11
+
+[[terms]]
+word = "リリース"
+lang = "ja"
+count = 11
+
+[[terms]]
+word = "分類"
+lang = "ja"
+count = 11
+
+[[terms]]
+word = "受領者"
+lang = "ja"
+count = 11
+
+[[terms]]
+word = "境界"
+lang = "ja"
+count = 11
+
+[[terms]]
+word = "変換"
+lang = "ja"
+count = 11
+
+[[terms]]
+word = "対応"
+lang = "ja"
+count = 11
+
+[[terms]]
+word = "展開"
+lang = "ja"
+count = 11
+
+[[terms]]
+word = "拡張子"
+lang = "ja"
+count = 11
+
+[[terms]]
+word = "推測"
+lang = "ja"
+count = 11
+
+[[terms]]
+word = "由来"
+lang = "ja"
+count = 11
+
+[[terms]]
+word = "重複"
+lang = "ja"
+count = 11
+
+[[terms]]
+word = "overlay"
+lang = "ja"
+count = 10
+
+[[terms]]
+word = "status"
+lang = "ja"
+count = 10
+
+[[terms]]
+word = "tools-java"
+lang = "ja"
+count = 10
+
+[[terms]]
+word = "カーネル"
+lang = "ja"
+count = 10
+
+[[terms]]
+word = "クラス"
+lang = "ja"
+count = 10
+
+[[terms]]
+word = "コメント"
+lang = "ja"
+count = 10
+
+[[terms]]
+word = "スキャン"
+lang = "ja"
+count = 10
+
+[[terms]]
+word = "バリデータ"
+lang = "ja"
+count = 10
+
+[[terms]]
+word = "ビルドツリー"
+lang = "ja"
+count = 10
+
+[[terms]]
+word = "レビュア"
+lang = "ja"
+count = 10
+
+[[terms]]
+word = "不在"
+lang = "ja"
+count = 10
+
+[[terms]]
+word = "周目"
+lang = "ja"
+count = 10
+
+[[terms]]
+word = "実在"
+lang = "ja"
+count = 10
+
+[[terms]]
+word = "日付"
+lang = "ja"
+count = 10
+
+[[terms]]
+word = "更新"
+lang = "ja"
+count = 10
+
+[[terms]]
+word = "機構"
+lang = "ja"
+count = 10
+
+[[terms]]
+word = "残存"
+lang = "ja"
+count = 10
+
+[[terms]]
+word = "無効"
+lang = "ja"
+count = 10
+
+[[terms]]
+word = "閾値"
+lang = "ja"
+count = 10
+
+[[terms]]
+word = "Debian"
+lang = "ja"
+count = 9
+
+[[terms]]
+word = "corpus"
+lang = "ja"
+count = 9
+
+[[terms]]
+word = "residual"
+lang = "ja"
+count = 9
+
+[[terms]]
+word = "コンパイル済みソース"
+lang = "ja"
+count = 9
+
+[[terms]]
+word = "スコープ"
+lang = "ja"
+count = 9
+
+[[terms]]
+word = "パイプライン"
+lang = "ja"
+count = 9
+
+[[terms]]
+word = "プログラム"
+lang = "ja"
+count = 9
+
+[[terms]]
+word = "プロジェクト"
+lang = "ja"
+count = 9
+
+[[terms]]
+word = "ポリシー"
+lang = "ja"
+count = 9
+
+[[terms]]
+word = "ラベル"
+lang = "ja"
+count = 9
+
+[[terms]]
+word = "上書き"
+lang = "ja"
+count = 9
+
+[[terms]]
+word = "作業"
+lang = "ja"
+count = 9
+
+[[terms]]
+word = "判明"
+lang = "ja"
+count = 9
+
+[[terms]]
+word = "前後"
+lang = "ja"
+count = 9
+
+[[terms]]
+word = "前提"
+lang = "ja"
+count = 9
+
+[[terms]]
+word = "受理"
+lang = "ja"
+count = 9
+
+[[terms]]
+word = "各段"
+lang = "ja"
+count = 9
+
+[[terms]]
+word = "対象外"
+lang = "ja"
+count = 9
+
+[[terms]]
+word = "役割"
+lang = "ja"
+count = 9
+
+[[terms]]
+word = "既知"
+lang = "ja"
+count = 9
+
+[[terms]]
+word = "校正"
+lang = "ja"
+count = 9
+
+[[terms]]
+word = "消費"
+lang = "ja"
+count = 9
+
+[[terms]]
+word = "確立"
+lang = "ja"
+count = 9
+
+[[terms]]
+word = "配置"
+lang = "ja"
+count = 9
+
+[[terms]]
+word = "EPSS"
+lang = "ja"
+count = 8
+
+[[terms]]
+word = "runner"
+lang = "ja"
+count = 8
+
+[[terms]]
+word = "tarball"
+lang = "ja"
+count = 8
+
+[[terms]]
+word = "エントリ"
+lang = "ja"
+count = 8
+
+[[terms]]
+word = "コンパイル済み"
+lang = "ja"
+count = 8
+
+[[terms]]
+word = "スキーマ"
+lang = "ja"
+count = 8
+
+[[terms]]
+word = "タグ"
+lang = "ja"
+count = 8
+
+[[terms]]
+word = "トリガ"
+lang = "ja"
+count = 8
+
+[[terms]]
+word = "リスト"
+lang = "ja"
+count = 8
+
+[[terms]]
+word = "世代ごと"
+lang = "ja"
+count = 8
+
+[[terms]]
+word = "人間"
+lang = "ja"
+count = 8
+
+[[terms]]
+word = "例外"
+lang = "ja"
+count = 8
+
+[[terms]]
+word = "保証"
+lang = "ja"
+count = 8
+
+[[terms]]
+word = "修正前"
+lang = "ja"
+count = 8
+
+[[terms]]
+word = "分割"
+lang = "ja"
+count = 8
+
+[[terms]]
+word = "判別"
+lang = "ja"
+count = 8
+
+[[terms]]
+word = "区分"
+lang = "ja"
+count = 8
+
+[[terms]]
+word = "向き"
+lang = "ja"
+count = 8
+
+[[terms]]
+word = "差分"
+lang = "ja"
+count = 8
+
+[[terms]]
+word = "性質"
+lang = "ja"
+count = 8
+
+[[terms]]
+word = "情報"
+lang = "ja"
+count = 8
+
+[[terms]]
+word = "捕捉"
+lang = "ja"
+count = 8
+
+[[terms]]
+word = "正当"
+lang = "ja"
+count = 8
+
+[[terms]]
+word = "正規化SBOM"
+lang = "ja"
+count = 8
+
+[[terms]]
+word = "環境"
+lang = "ja"
+count = 8
+
+[[terms]]
+word = "移行"
+lang = "ja"
+count = 8
+
+[[terms]]
+word = "結論"
+lang = "ja"
+count = 8
+
+[[terms]]
+word = "衝突"
+lang = "ja"
+count = 8
+
+[[terms]]
+word = "表記"
+lang = "ja"
+count = 8
+
+[[terms]]
+word = "要望"
+lang = "ja"
+count = 8
+
+[[terms]]
+word = "起動"
+lang = "ja"
+count = 8
+
+[[terms]]
+word = "追跡"
+lang = "ja"
+count = 8
+
+[[terms]]
+word = "CPE"
+lang = "ja"
+count = 7
+
+[[terms]]
+word = "compiled-sources index"
+lang = "ja"
+count = 7
+
+[[terms]]
+word = "image SBOM"
+lang = "ja"
+count = 7
+
+[[terms]]
+word = "jar"
+lang = "ja"
+count = 7
+
+[[terms]]
+word = "manifest digest"
+lang = "ja"
+count = 7
+
+[[terms]]
+word = "recipe変数"
+lang = "ja"
+count = 7
+
+[[terms]]
+word = "インクルードファイル"
+lang = "ja"
+count = 7
+
+[[terms]]
+word = "エビデンスバンドル"
+lang = "ja"
+count = 7
+
+[[terms]]
+word = "スコア"
+lang = "ja"
+count = 7
+
+[[terms]]
+word = "ファイル単位"
+lang = "ja"
+count = 7
+
+[[terms]]
+word = "フラグ"
+lang = "ja"
+count = 7
+
+[[terms]]
+word = "マージ"
+lang = "ja"
+count = 7
+
+[[terms]]
+word = "ライセンス式"
+lang = "ja"
+count = 7
+
+[[terms]]
+word = "不足"
+lang = "ja"
+count = 7
+
+[[terms]]
+word = "両者"
+lang = "ja"
+count = 7
+
+[[terms]]
+word = "仕事"
+lang = "ja"
+count = 7
+
+[[terms]]
+word = "作用"
+lang = "ja"
+count = 7
+
+[[terms]]
+word = "信頼度"
+lang = "ja"
+count = 7
+
+[[terms]]
+word = "分離"
+lang = "ja"
+count = 7
+
+[[terms]]
+word = "割合"
+lang = "ja"
+count = 7
+
+[[terms]]
+word = "呼び出し"
+lang = "ja"
+count = 7
+
+[[terms]]
+word = "外部"
+lang = "ja"
+count = 7
+
+[[terms]]
+word = "提示"
+lang = "ja"
+count = 7
+
+[[terms]]
+word = "本体"
+lang = "ja"
+count = 7
+
+[[terms]]
+word = "機械的"
+lang = "ja"
+count = 7
+
+[[terms]]
+word = "残り"
+lang = "ja"
+count = 7
+
+[[terms]]
+word = "流れ"
+lang = "ja"
+count = 7
+
+[[terms]]
+word = "演算子"
+lang = "ja"
+count = 7
+
+[[terms]]
+word = "確定"
+lang = "ja"
+count = 7
+
+[[terms]]
+word = "終了"
+lang = "ja"
+count = 7
+
+[[terms]]
+word = "行為"
+lang = "ja"
+count = 7
+
+[[terms]]
+word = "解釈"
+lang = "ja"
+count = 7
+
+[[terms]]
+word = "誤り"
+lang = "ja"
+count = 7
+
+[[terms]]
+word = "起点"
+lang = "ja"
+count = 7
+
+[[terms]]
+word = "開始"
+lang = "ja"
+count = 7
+
+[[terms]]
+word = "Prettier"
+lang = "ja"
+count = 6
+
+[[terms]]
+word = "advisoryスナップショット"
+lang = "ja"
+count = 6
+
+[[terms]]
+word = "advisoryデータ"
+lang = "ja"
+count = 6
+
+[[terms]]
+word = "broker"
+lang = "ja"
+count = 6
+
+[[terms]]
+word = "bundle"
+lang = "ja"
+count = 6
+
+[[terms]]
+word = "import"
+lang = "ja"
+count = 6
+
+[[terms]]
+word = "purpose"
+lang = "ja"
+count = 6
+
+[[terms]]
+word = "upstream自身"
+lang = "ja"
+count = 6
+
+[[terms]]
+word = "インデックス"
+lang = "ja"
+count = 6
+
+[[terms]]
+word = "ウェイト"
+lang = "ja"
+count = 6
+
+[[terms]]
+word = "カバレッジ"
+lang = "ja"
+count = 6
+
+[[terms]]
+word = "ステータス"
+lang = "ja"
+count = 6
+
+[[terms]]
+word = "ソースツリー"
+lang = "ja"
+count = 6
+
+[[terms]]
+word = "チェックアウト"
+lang = "ja"
+count = 6
+
+[[terms]]
+word = "バイト列"
+lang = "ja"
+count = 6
+
+[[terms]]
+word = "パッケージ要素"
+lang = "ja"
+count = 6
+
+[[terms]]
+word = "ビルド環境"
+lang = "ja"
+count = 6
+
+[[terms]]
+word = "フラグメント"
+lang = "ja"
+count = 6
+
+[[terms]]
+word = "モジュール"
+lang = "ja"
+count = 6
+
+[[terms]]
+word = "レイヤ"
+lang = "ja"
+count = 6
+
+[[terms]]
+word = "一方"
+lang = "ja"
+count = 6
+
+[[terms]]
+word = "一部"
+lang = "ja"
+count = 6
+
+[[terms]]
+word = "仕組み"
+lang = "ja"
+count = 6
+
+[[terms]]
+word = "位置"
+lang = "ja"
+count = 6
+
+[[terms]]
+word = "保存"
+lang = "ja"
+count = 6
+
+[[terms]]
+word = "共通"
+lang = "ja"
+count = 6
+
+[[terms]]
+word = "半分"
+lang = "ja"
+count = 6
+
+[[terms]]
+word = "原因"
+lang = "ja"
+count = 6
+
+[[terms]]
+word = "実測"
+lang = "ja"
+count = 6
+
+[[terms]]
+word = "導入"
+lang = "ja"
+count = 6
+
+[[terms]]
+word = "展開済み"
+lang = "ja"
+count = 6
+
+[[terms]]
+word = "散文"
+lang = "ja"
+count = 6
+
+[[terms]]
+word = "構造"
+lang = "ja"
+count = 6
+
+[[terms]]
+word = "混合"
+lang = "ja"
+count = 6
+
+[[terms]]
+word = "測定値"
+lang = "ja"
+count = 6
+
+[[terms]]
+word = "状況"
+lang = "ja"
+count = 6
+
+[[terms]]
+word = "独立"
+lang = "ja"
+count = 6
+
+[[terms]]
+word = "生成元"
+lang = "ja"
+count = 6
+
+[[terms]]
+word = "種別"
+lang = "ja"
+count = 6
+
+[[terms]]
+word = "種類"
+lang = "ja"
+count = 6
+
+[[terms]]
+word = "脆弱性データベース"
+lang = "ja"
+count = 6
+
+[[terms]]
+word = "自分"
+lang = "ja"
+count = 6
+
+[[terms]]
+word = "著者"
+lang = "ja"
+count = 6
+
+[[terms]]
+word = "表現"
+lang = "ja"
+count = 6
+
+[[terms]]
+word = "要件"
+lang = "ja"
+count = 6
+
+[[terms]]
+word = "詳細"
+lang = "ja"
+count = 6
+
+[[terms]]
+word = "読み取り"
+lang = "ja"
+count = 6
+
+[[terms]]
+word = "警告"
+lang = "ja"
+count = 6
+
+[[terms]]
+word = "費用"
+lang = "ja"
+count = 6
+
+[[terms]]
+word = "配置先"
+lang = "ja"
+count = 6
+
+[[terms]]
+word = "食い違い"
+lang = "ja"
+count = 6
+
+[[terms]]
+word = "CISA"
+lang = "ja"
+count = 5
+
+[[terms]]
+word = "OpenVEX"
+lang = "ja"
+count = 5
+
+[[terms]]
+word = "Python"
+lang = "ja"
+count = 5
+
+[[terms]]
+word = "URL"
+lang = "ja"
+count = 5
+
+[[terms]]
+word = "dispatch"
+lang = "ja"
+count = 5
+
+[[terms]]
+word = "fork"
+lang = "ja"
+count = 5
+
+[[terms]]
+word = "recipeごと"
+lang = "ja"
+count = 5
+
+[[terms]]
+word = "spdx"
+lang = "ja"
+count = 5
+
+[[terms]]
+word = "それぞれ"
+lang = "ja"
+count = 5
+
+[[terms]]
+word = "イメージSBOM"
+lang = "ja"
+count = 5
+
+[[terms]]
+word = "インストール"
+lang = "ja"
+count = 5
+
+[[terms]]
+word = "カーネル以外"
+lang = "ja"
+count = 5
+
+[[terms]]
+word = "ガード"
+lang = "ja"
+count = 5
+
+[[terms]]
+word = "コマンド"
+lang = "ja"
+count = 5
+
+[[terms]]
+word = "シグナル"
+lang = "ja"
+count = 5
+
+[[terms]]
+word = "ツリー"
+lang = "ja"
+count = 5
+
+[[terms]]
+word = "テンプレート"
+lang = "ja"
+count = 5
+
+[[terms]]
+word = "フォーマット"
+lang = "ja"
+count = 5
+
+[[terms]]
+word = "ポインタ"
+lang = "ja"
+count = 5
+
+[[terms]]
+word = "上限"
+lang = "ja"
+count = 5
+
+[[terms]]
+word = "仕様"
+lang = "ja"
+count = 5
+
+[[terms]]
+word = "代わり"
+lang = "ja"
+count = 5
+
+[[terms]]
+word = "以下"
+lang = "ja"
+count = 5
+
+[[terms]]
+word = "保護"
+lang = "ja"
+count = 5
+
+[[terms]]
+word = "前提条件"
+lang = "ja"
+count = 5
+
+[[terms]]
+word = "単位"
+lang = "ja"
+count = 5
+
+[[terms]]
+word = "反転"
+lang = "ja"
+count = 5
+
+[[terms]]
+word = "合計"
+lang = "ja"
+count = 5
+
+[[terms]]
+word = "同時"
+lang = "ja"
+count = 5
+
+[[terms]]
+word = "回帰"
+lang = "ja"
+count = 5
+
+[[terms]]
+word = "地点"
+lang = "ja"
+count = 5
+
+[[terms]]
+word = "変動"
+lang = "ja"
+count = 5
+
+[[terms]]
+word = "多数"
+lang = "ja"
+count = 5
+
+[[terms]]
+word = "妥当"
+lang = "ja"
+count = 5
+
+[[terms]]
+word = "帰結"
+lang = "ja"
+count = 5
+
+[[terms]]
+word = "引数"
+lang = "ja"
+count = 5
+
+[[terms]]
+word = "後者"
+lang = "ja"
+count = 5
+
+[[terms]]
+word = "扱い"
+lang = "ja"
+count = 5
+
+[[terms]]
+word = "提供"
+lang = "ja"
+count = 5
+
+[[terms]]
+word = "方向ごと"
+lang = "ja"
+count = 5
+
+[[terms]]
+word = "方法"
+lang = "ja"
+count = 5
+
+[[terms]]
+word = "明示"
+lang = "ja"
+count = 5
+
+[[terms]]
+word = "明細"
+lang = "ja"
+count = 5
+
+[[terms]]
+word = "明記"
+lang = "ja"
+count = 5
+
+[[terms]]
+word = "未決"
+lang = "ja"
+count = 5
+
+[[terms]]
+word = "本物"
+lang = "ja"
+count = 5
+
+[[terms]]
+word = "標準"
+lang = "ja"
+count = 5
+
+[[terms]]
+word = "標準エラー"
+lang = "ja"
+count = 5
+
+[[terms]]
+word = "正確"
+lang = "ja"
+count = 5
+
+[[terms]]
+word = "正規化インデックス"
+lang = "ja"
+count = 5
+
+[[terms]]
+word = "段ごと"
+lang = "ja"
+count = 5
+
+[[terms]]
+word = "段階"
+lang = "ja"
+count = 5
+
+[[terms]]
+word = "準備"
+lang = "ja"
+count = 5
+
+[[terms]]
+word = "特定"
+lang = "ja"
+count = 5
+
+[[terms]]
+word = "用意"
+lang = "ja"
+count = 5
+
+[[terms]]
+word = "番目"
+lang = "ja"
+count = 5
+
+[[terms]]
+word = "発火"
+lang = "ja"
+count = 5
+
+[[terms]]
+word = "破綻"
+lang = "ja"
+count = 5
+
+[[terms]]
+word = "終了状態"
+lang = "ja"
+count = 5
+
+[[terms]]
+word = "統合"
+lang = "ja"
+count = 5
+
+[[terms]]
+word = "行目"
+lang = "ja"
+count = 5
+
+[[terms]]
+word = "追記"
+lang = "ja"
+count = 5
+
+[[terms]]
+word = "配列"
+lang = "ja"
+count = 5
+
+[[terms]]
+word = "CycloneDX"
+lang = "ja"
+count = 4
+
+[[terms]]
+word = "List"
+lang = "ja"
+count = 4
+
+[[terms]]
+word = "Pages"
+lang = "ja"
+count = 4
+
+[[terms]]
+word = "Yocto自身"
+lang = "ja"
+count = 4
+
+[[terms]]
+word = "debugソース"
+lang = "ja"
+count = 4
+
+[[terms]]
+word = "namespace"
+lang = "ja"
+count = 4
+
+[[terms]]
+word = "recipe拡張"
+lang = "ja"
+count = 4
+
+[[terms]]
+word = "registry"
+lang = "ja"
+count = 4
+
+[[terms]]
+word = "role"
+lang = "ja"
+count = 4
+
+[[terms]]
+word = "self-hosted runner"
+lang = "ja"
+count = 4
+
+[[terms]]
+word = "verify"
+lang = "ja"
+count = 4
+
+[[terms]]
+word = "アプリケーション"
+lang = "ja"
+count = 4
+
+[[terms]]
+word = "エージェント"
+lang = "ja"
+count = 4
+
+[[terms]]
+word = "オフライン"
+lang = "ja"
+count = 4
+
+[[terms]]
+word = "コンパイル言語"
+lang = "ja"
+count = 4
+
+[[terms]]
+word = "ソースファイル"
+lang = "ja"
+count = 4
+
+[[terms]]
+word = "トラッカー"
+lang = "ja"
+count = 4
+
+[[terms]]
+word = "トークン"
+lang = "ja"
+count = 4
+
+[[terms]]
+word = "バイト"
+lang = "ja"
+count = 4
+
+[[terms]]
+word = "パッケージ単位"
+lang = "ja"
+count = 4
+
+[[terms]]
+word = "ビルド専用"
+lang = "ja"
+count = 4
+
+[[terms]]
+word = "ビルド用"
+lang = "ja"
+count = 4
+
+[[terms]]
+word = "ホスト"
+lang = "ja"
+count = 4
+
+[[terms]]
+word = "ホスト名"
+lang = "ja"
+count = 4
+
+[[terms]]
+word = "リポジトリ設定"
+lang = "ja"
+count = 4
+
+[[terms]]
+word = "リモート"
+lang = "ja"
+count = 4
+
+[[terms]]
+word = "リンク"
+lang = "ja"
+count = 4
+
+[[terms]]
+word = "一式"
+lang = "ja"
+count = 4
+
+[[terms]]
+word = "代入"
+lang = "ja"
+count = 4
+
+[[terms]]
+word = "依拠"
+lang = "ja"
+count = 4
+
+[[terms]]
+word = "価値"
+lang = "ja"
+count = 4
+
+[[terms]]
+word = "停止"
+lang = "ja"
+count = 4
+
+[[terms]]
+word = "先頭"
+lang = "ja"
+count = 4
+
+[[terms]]
+word = "処理中"
+lang = "ja"
+count = 4
+
+[[terms]]
+word = "前者"
+lang = "ja"
+count = 4
+
+[[terms]]
+word = "参照情報"
+lang = "ja"
+count = 4
+
+[[terms]]
+word = "合成"
+lang = "ja"
+count = 4
+
+[[terms]]
+word = "合成データ"
+lang = "ja"
+count = 4
+
+[[terms]]
+word = "固有"
+lang = "ja"
+count = 4
+
+[[terms]]
+word = "増加"
+lang = "ja"
+count = 4
+
+[[terms]]
+word = "安全"
+lang = "ja"
+count = 4
+
+[[terms]]
+word = "対称性"
+lang = "ja"
+count = 4
+
+[[terms]]
+word = "強制"
+lang = "ja"
+count = 4
+
+[[terms]]
+word = "必須"
+lang = "ja"
+count = 4
+
+[[terms]]
+word = "悪用"
+lang = "ja"
+count = 4
+
+[[terms]]
+word = "手段"
+lang = "ja"
+count = 4
+
+[[terms]]
+word = "抑制"
+lang = "ja"
+count = 4
+
+[[terms]]
+word = "接尾辞"
+lang = "ja"
+count = 4
+
+[[terms]]
+word = "支持"
+lang = "ja"
+count = 4
+
+[[terms]]
+word = "時刻"
+lang = "ja"
+count = 4
+
+[[terms]]
+word = "期待"
+lang = "ja"
+count = 4
+
+[[terms]]
+word = "検討"
+lang = "ja"
+count = 4
+
+[[terms]]
+word = "構成"
+lang = "ja"
+count = 4
+
+[[terms]]
+word = "発見"
+lang = "ja"
+count = 4
+
+[[terms]]
+word = "監査"
+lang = "ja"
+count = 4
+
+[[terms]]
+word = "監視"
+lang = "ja"
+count = 4
+
+[[terms]]
+word = "組み合わせ"
+lang = "ja"
+count = 4
+
+[[terms]]
+word = "脆弱"
+lang = "ja"
+count = 4
+
+[[terms]]
+word = "自体"
+lang = "ja"
+count = 4
+
+[[terms]]
+word = "自動"
+lang = "ja"
+count = 4
+
+[[terms]]
+word = "要点"
+lang = "ja"
+count = 4
+
+[[terms]]
+word = "言語"
+lang = "ja"
+count = 4
+
+[[terms]]
+word = "評価ループ"
+lang = "ja"
+count = 4
+
+[[terms]]
+word = "識別"
+lang = "ja"
+count = 4
+
+[[terms]]
+word = "資格情報"
+lang = "ja"
+count = 4
+
+[[terms]]
+word = "途中"
+lang = "ja"
+count = 4
+
+[[terms]]
+word = "週間後"
+lang = "ja"
+count = 4
+
+[[terms]]
+word = "運用"
+lang = "ja"
+count = 4
+
+[[terms]]
+word = "過程"
+lang = "ja"
+count = 4
+
+[[terms]]
+word = "違い"
+lang = "ja"
+count = 4
+
+[[terms]]
+word = "適合"
+lang = "ja"
+count = 4
+
+[[terms]]
+word = "集約"
+lang = "ja"
+count = 4
+
+[[terms]]
+word = "-core"
+lang = "ja"
+count = 3
+
+[[terms]]
+word = "Actions"
+lang = "ja"
+count = 3
+
+[[terms]]
+word = "Bedrock"
+lang = "ja"
+count = 3
+
+[[terms]]
+word = "Component Identifiers"
+lang = "ja"
+count = 3
+
+[[terms]]
+word = "Component Producer"
+lang = "ja"
+count = 3
+
+[[terms]]
+word = "Element"
+lang = "ja"
+count = 3
+
+[[terms]]
+word = "Java"
+lang = "ja"
+count = 3
+
+[[terms]]
+word = "Settings"
+lang = "ja"
+count = 3
+
+[[terms]]
+word = "Supplier Name"
+lang = "ja"
+count = 3
+
+[[terms]]
+word = "Unpatched"
+lang = "ja"
+count = 3
+
+[[terms]]
+word = "Yocto側"
+lang = "ja"
+count = 3
+
+[[terms]]
+word = "assume"
+lang = "ja"
+count = 3
+
+[[terms]]
+word = "basename"
+lang = "ja"
+count = 3
+
+[[terms]]
+word = "bbappend"
+lang = "ja"
+count = 3
+
+[[terms]]
+word = "diff"
+lang = "ja"
+count = 3
+
+[[terms]]
+word = "exit"
+lang = "ja"
+count = 3
+
+[[terms]]
+word = "extension"
+lang = "ja"
+count = 3
+
+[[terms]]
+word = "fixture"
+lang = "ja"
+count = 3
+
+[[terms]]
+word = "justfile"
+lang = "ja"
+count = 3
+
+[[terms]]
+word = "product"
+lang = "ja"
+count = 3
+
+[[terms]]
+word = "secret"
+lang = "ja"
+count = 3
+
+[[terms]]
+word = "skip"
+lang = "ja"
+count = 3
+
+[[terms]]
+word = "source"
+lang = "ja"
+count = 3
+
+[[terms]]
+word = "synthetic"
+lang = "ja"
+count = 3
+
+[[terms]]
+word = "sysroot"
+lang = "ja"
+count = 3
+
+[[terms]]
+word = "unknown"
+lang = "ja"
+count = 3
+
+[[terms]]
+word = "valid"
+lang = "ja"
+count = 3
+
+[[terms]]
+word = "ごと"
+lang = "ja"
+count = 3
+
+[[terms]]
+word = "しきい値"
+lang = "ja"
+count = 3
+
+[[terms]]
+word = "たび"
+lang = "ja"
+count = 3
+
+[[terms]]
+word = "アクセス"
+lang = "ja"
+count = 3
+
+[[terms]]
+word = "オペランド"
+lang = "ja"
+count = 3
+
+[[terms]]
+word = "カタログ"
+lang = "ja"
+count = 3
+
+[[terms]]
+word = "キー"
+lang = "ja"
+count = 3
+
+[[terms]]
+word = "ギガバイト"
+lang = "ja"
+count = 3
+
+[[terms]]
+word = "クローン"
+lang = "ja"
+count = 3
+
+[[terms]]
+word = "コンパイル対象"
+lang = "ja"
+count = 3
+
+[[terms]]
+word = "サイト"
+lang = "ja"
+count = 3
+
+[[terms]]
+word = "シナリオ"
+lang = "ja"
+count = 3
+
+[[terms]]
+word = "ジョブ"
+lang = "ja"
+count = 3
+
+[[terms]]
+word = "ストリーム"
+lang = "ja"
+count = 3
+
+[[terms]]
+word = "ソースリスト"
+lang = "ja"
+count = 3
+
+[[terms]]
+word = "ターゲットrecipe"
+lang = "ja"
+count = 3
+
+[[terms]]
+word = "ドット以降"
+lang = "ja"
+count = 3
+
+[[terms]]
+word = "ハンドラ"
+lang = "ja"
+count = 3
+
+[[terms]]
+word = "マーク"
+lang = "ja"
+count = 3
+
+[[terms]]
+word = "リビジョン"
+lang = "ja"
+count = 3
+
+[[terms]]
+word = "レシピ"
+lang = "ja"
+count = 3
+
+[[terms]]
+word = "ロジック"
+lang = "ja"
+count = 3
+
+[[terms]]
+word = "下流"
+lang = "ja"
+count = 3
+
+[[terms]]
+word = "中止"
+lang = "ja"
+count = 3
+
+[[terms]]
+word = "主体"
+lang = "ja"
+count = 3
+
+[[terms]]
+word = "主題"
+lang = "ja"
+count = 3
+
+[[terms]]
+word = "人自身"
+lang = "ja"
+count = 3
+
+[[terms]]
+word = "以後"
+lang = "ja"
+count = 3
+
+[[terms]]
+word = "件すべて"
+lang = "ja"
+count = 3
+
+[[terms]]
+word = "余地"
+lang = "ja"
+count = 3
+
+[[terms]]
+word = "依存関係"
+lang = "ja"
+count = 3
+
+[[terms]]
+word = "修正コミット"
+lang = "ja"
+count = 3
+
+[[terms]]
+word = "修正済み"
+lang = "ja"
+count = 3
+
+[[terms]]
+word = "候補ごと"
+lang = "ja"
+count = 3
+
+[[terms]]
+word = "偽陰性"
+lang = "ja"
+count = 3
+
+[[terms]]
+word = "入口"
+lang = "ja"
+count = 3
+
+[[terms]]
+word = "公表"
+lang = "ja"
+count = 3
+
+[[terms]]
+word = "共有"
+lang = "ja"
+count = 3
+
+[[terms]]
+word = "出力先"
+lang = "ja"
+count = 3
+
+[[terms]]
+word = "出所ごと"
+lang = "ja"
+count = 3
+
+[[terms]]
+word = "利用"
+lang = "ja"
+count = 3
+
+[[terms]]
+word = "参照イメージ"
+lang = "ja"
+count = 3
+
+[[terms]]
+word = "収束"
+lang = "ja"
+count = 3
+
+[[terms]]
+word = "取得アーカイブ"
+lang = "ja"
+count = 3
+
+[[terms]]
+word = "基本"
+lang = "ja"
+count = 3
+
+[[terms]]
+word = "基準ビルド以外"
+lang = "ja"
+count = 3
+
+[[terms]]
+word = "変換継続的"
+lang = "ja"
+count = 3
+
+[[terms]]
+word = "変質"
+lang = "ja"
+count = 3
+
+[[terms]]
+word = "外見"
+lang = "ja"
+count = 3
+
+[[terms]]
+word = "多く"
+lang = "ja"
+count = 3
+
+[[terms]]
+word = "大半"
+lang = "ja"
+count = 3
+
+[[terms]]
+word = "安全側"
+lang = "ja"
+count = 3
+
+[[terms]]
+word = "完了"
+lang = "ja"
+count = 3
+
+[[terms]]
+word = "少数"
+lang = "ja"
+count = 3
+
+[[terms]]
+word = "平坦"
+lang = "ja"
+count = 3
+
+[[terms]]
+word = "度承認"
+lang = "ja"
+count = 3
+
+[[terms]]
+word = "強度"
+lang = "ja"
+count = 3
+
+[[terms]]
+word = "後続"
+lang = "ja"
+count = 3
+
+[[terms]]
+word = "情報源"
+lang = "ja"
+count = 3
+
+[[terms]]
+word = "情報源ごと"
+lang = "ja"
+count = 3
+
+[[terms]]
+word = "意見"
+lang = "ja"
+count = 3
+
+[[terms]]
+word = "成功"
+lang = "ja"
+count = 3
+
+[[terms]]
+word = "成果物CSAF"
+lang = "ja"
+count = 3
+
+[[terms]]
+word = "成果物ごと"
+lang = "ja"
+count = 3
+
+[[terms]]
+word = "手元"
+lang = "ja"
+count = 3
+
+[[terms]]
+word = "把握"
+lang = "ja"
+count = 3
+
+[[terms]]
+word = "拡張"
+lang = "ja"
+count = 3
+
+[[terms]]
+word = "接触"
+lang = "ja"
+count = 3
+
+[[terms]]
+word = "操作"
+lang = "ja"
+count = 3
+
+[[terms]]
+word = "改善"
+lang = "ja"
+count = 3
+
+[[terms]]
+word = "方針"
+lang = "ja"
+count = 3
+
+[[terms]]
+word = "日付付き"
+lang = "ja"
+count = 3
+
+[[terms]]
+word = "旧基盤"
+lang = "ja"
+count = 3
+
+[[terms]]
+word = "時計"
+lang = "ja"
+count = 3
+
+[[terms]]
+word = "最大"
+lang = "ja"
+count = 3
+
+[[terms]]
+word = "未知"
+lang = "ja"
+count = 3
+
+[[terms]]
+word = "末尾"
+lang = "ja"
+count = 3
+
+[[terms]]
+word = "正典"
+lang = "ja"
+count = 3
+
+[[terms]]
+word = "母数"
+lang = "ja"
+count = 3
+
+[[terms]]
+word = "母集団"
+lang = "ja"
+count = 3
+
+[[terms]]
+word = "水準"
+lang = "ja"
+count = 3
+
+[[terms]]
+word = "沈黙"
+lang = "ja"
+count = 3
+
+[[terms]]
+word = "注記"
+lang = "ja"
+count = 3
+
+[[terms]]
+word = "消費者"
+lang = "ja"
+count = 3
+
+[[terms]]
+word = "添付"
+lang = "ja"
+count = 3
+
+[[terms]]
+word = "無視"
+lang = "ja"
+count = 3
+
+[[terms]]
+word = "発行ダッシュボード"
+lang = "ja"
+count = 3
+
+[[terms]]
+word = "目的"
+lang = "ja"
+count = 3
+
+[[terms]]
+word = "相手"
+lang = "ja"
+count = 3
+
+[[terms]]
+word = "省略"
+lang = "ja"
+count = 3
+
+[[terms]]
+word = "真偽値"
+lang = "ja"
+count = 3
+
+[[terms]]
+word = "知識"
+lang = "ja"
+count = 3
+
+[[terms]]
+word = "種別ごと"
+lang = "ja"
+count = 3
+
+[[terms]]
+word = "空白"
+lang = "ja"
+count = 3
+
+[[terms]]
+word = "等価"
+lang = "ja"
+count = 3
+
+[[terms]]
+word = "算入"
+lang = "ja"
+count = 3
+
+[[terms]]
+word = "精度"
+lang = "ja"
+count = 3
+
+[[terms]]
+word = "終端"
+lang = "ja"
+count = 3
+
+[[terms]]
+word = "組織"
+lang = "ja"
+count = 3
+
+[[terms]]
+word = "結合"
+lang = "ja"
+count = 3
+
+[[terms]]
+word = "綴り"
+lang = "ja"
+count = 3
+
+[[terms]]
+word = "背後"
+lang = "ja"
+count = 3
+
+[[terms]]
+word = "行使"
+lang = "ja"
+count = 3
+
+[[terms]]
+word = "表明"
+lang = "ja"
+count = 3
+
+[[terms]]
+word = "表示"
+lang = "ja"
+count = 3
+
+[[terms]]
+word = "計数"
+lang = "ja"
+count = 3
+
+[[terms]]
+word = "設計判断"
+lang = "ja"
+count = 3
+
+[[terms]]
+word = "証明"
+lang = "ja"
+count = 3
+
+[[terms]]
+word = "評価SBOM"
+lang = "ja"
+count = 3
+
+[[terms]]
+word = "評価チケット"
+lang = "ja"
+count = 3
+
+[[terms]]
+word = "識別子ごと"
+lang = "ja"
+count = 3
+
+[[terms]]
+word = "責務"
+lang = "ja"
+count = 3
+
+[[terms]]
+word = "配布者"
+lang = "ja"
+count = 3
+
+[[terms]]
+word = "鏡像"
+lang = "ja"
+count = 3
+
+[[terms]]
+word = "関数"
+lang = "ja"
+count = 3
+
+[[terms]]
+word = "隠蔽"
+lang = "ja"
+count = 3
+
+[[terms]]
+word = "順位付け"
+lang = "ja"
+count = 3
+
+[[terms]]
+word = "-fkie"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "Component Hash"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "English upstream"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "English識別子"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "Explicitly Identifying Unknown Information"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "JavaScript"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "Known Unknowns"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "Linuxカーネル"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "NTIA"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "OIDC"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "OpenEmbedded"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "advisoryデータベース"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "advisoryフィード"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "backport"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "bare repository"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "bearer token"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "bitbake"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "bitbake-setup"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "bitbake式"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "build"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "case"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "compiled-sources"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "cve-check"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "deployディレクトリ"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "docstring"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "export"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "false"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "generic"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "gnulib"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "hard failure"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "homepage"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "identity"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "main"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "master"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "native"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "normalize"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "overlay文書"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "package単位"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "purl文字列"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "purposes"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "recipe要素"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "register"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "registration digest"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "root"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "rpm"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "skills"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "stub"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "tool"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "tools"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "validate"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "workflow"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "ことregistry"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "こと自体"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "まま保持"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "まま出力"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "まま適用"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "わけ"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "アクセスログ"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "アルゴリズム"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "インスタンス"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "インストール済みファイル"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "インデント"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "エコシステム"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "エンドポイント"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "カードCPE"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "サブパッケージ"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "スケール"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "スラッシュ"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "ソースパッケージ"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "タイムスタンプ"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "チェック"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "デプロイ"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "パッケージング"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "ヒアドキュメント"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "ヒープ"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "ビルドホスト"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "ビルド要素"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "ファイルツリー"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "ファイル数"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "ブロック"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "プロパティ"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "マーカーパス"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "ミラーtarball"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "ライセンスリスト"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "リスク"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "レート"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "ローカル"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "一般的"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "下位コマンド"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "不正"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "世界"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "両側"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "並列"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "中央値"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "中身"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "丸め"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "予告"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "事態"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "事象"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "他方"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "代償"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "代替"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "以降"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "件以上"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "件保持"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "件存在"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "保留"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "保管場所"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "信号"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "信頼度ごと"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "修復前"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "偶然"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "備考欄"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "入出力"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "入力ごと"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "全件"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "内側"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "再演"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "出典"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "分布"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "初回"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "到着"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "制限"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "参照ビルド"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "参照機"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "反映"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "反証"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "反論"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "取得用"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "受取側"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "可視"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "可視化"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "命名"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "唯一"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "回実行"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "回目"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "回避策"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "外側"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "大域"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "契約"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "妥当性"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "存否"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "完成"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "実用"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "実装案"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "実質"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "宣言ライセンス"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "対照"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "履歴"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "左右"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "度登録"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "役割名"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "後方一致"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "応答"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "想定"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "成否"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "手続き"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "承認済み"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "抵触"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "担当"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "拡大"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "指摘"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "排除"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "接頭辞"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "推定"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "掲示"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "改称"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "整列"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "既定値"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "早期"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "明示的"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "時間"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "最終版"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "来歴"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "構文"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "標準出力"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "権限"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "横断"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "機械ごと"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "比例"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "決着"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "注意"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "活動"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "消失"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "消滅"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "片方"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "番号"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "畳み込み"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "発行"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "直前"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "直接"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "相対"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "着手"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "破棄"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "確認済み"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "禁止"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "答え"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "範囲外"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "粒度"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "細部"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "終了コード"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "経由"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "維持"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "肯定"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "脆弱性なし"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "自前"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "虚偽"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "裏付け"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "製品名"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "要約"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "規律"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "規約"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "解決済み"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "言葉"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "記入"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "設計どおり"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "許可"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "診断"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "認識"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "読み書き"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "読者"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "課題"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "調査"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "識別子レジストリ"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "議論"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "走査"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "通り"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "通常"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "過去"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "適用済み"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "選択肢"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "部分"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "配布物"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "開き"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "関心事"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "限界"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "隣接"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "集中"
+lang = "ja"
+count = 2
+
+[[terms]]
+word = "露出"
+lang = "ja"
+count = 2

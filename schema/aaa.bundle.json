@@ -1,0 +1,141 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:assessment-automation:schema:aaa.bundle/1",
+  "title": "What a build handed over, and what it did not",
+  "description": "The entry document of a bundle. CISA's minimum elements and BSI TR-03183 say what an SBOM has to contain; neither says what else a build has to hand over for the assessment of that SBOM to be automated. This is that list: the SBOM, the build-time facts only the build knows, the evidence surface, and the digest that ties them together.\n\nAbsence is declared rather than left to be discovered. A consumer reading `provides` knows what it can ask of this bundle, and a consumer reading `absent` knows why it cannot - which is the difference between a producer that supplies no installed-file inventory and a file that failed to copy. The same rule the SBOM follows for a field the producer does not supply.",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "aaa.bundle/1"
+    },
+    "bundle_id": {
+      "type": "string",
+      "description": "the build this bundle is about, as the registry keys it"
+    },
+    "producer": {
+      "type": "object",
+      "description": "who assembled it. `kind` is what a consumer branches on when a producer-specific field appears",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "examples": [
+            "yocto",
+            "buildroot",
+            "debian",
+            "bazel"
+          ]
+        },
+        "tool": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "version": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "kind"
+      ]
+    },
+    "root_digest": {
+      "$ref": "urn:assessment-automation:schema:aaa.common/1#/$defs/digest",
+      "description": "the registration digest: every element named here is covered by it, because copying a file into a bundle does not attest it"
+    },
+    "provides": {
+      "type": "object",
+      "description": "element name -> where it is and what attests it. The names are the specification's, not the file system's: a consumer asks for `compiled_source_index` rather than for a path",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "schema": {
+            "type": "string",
+            "description": "the format of the element: one of this repository's schema identifiers, or a foreign format and its version where the element is somebody else's document (`spdx-3.0.1`, `openvex-0.2.0`)"
+          },
+          "sha256": {
+            "anyOf": [
+              {
+                "$ref": "urn:assessment-automation:schema:aaa.common/1#/$defs/digest"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "note": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "path",
+          "schema"
+        ]
+      }
+    },
+    "absent": {
+      "type": "object",
+      "description": "element name -> why it is not here. A bundle that cannot answer a question should say so, because a consumer that infers absence from a missing file cannot tell it from a broken copy",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "needed_for": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "the evidence ids in policy/evidence-requirements.yaml that stay unanswerable without it"
+          },
+          "supplier": {
+            "enum": [
+              "the build",
+              "a person",
+              "an advisory source",
+              "a scanner"
+            ],
+            "description": "who could supply it. 'a person' is not a gap in the bundle; the other three are"
+          },
+          "schema": {
+            "type": "string",
+            "description": "the schema a producer would write to, when one exists. Usually there is none: the shape of an element is decided by the extraction that fills it, and a format with no producer is a wish rather than a specification"
+          }
+        },
+        "required": [
+          "reason",
+          "supplier"
+        ]
+      }
+    },
+    "source_list_kind": {
+      "type": "object",
+      "description": "per component, what the SBOM's source list for it actually is. The whole completeness gate rests on this one distinction, and it is the field a second producer has to be able to state: a list of fetched archives and a list of compiled files look alike and mean opposite things.",
+      "additionalProperties": {
+        "enum": [
+          "compiled",
+          "all_sources",
+          "fetched_only",
+          "none",
+          "unknown"
+        ]
+      }
+    }
+  },
+  "required": [
+    "schema",
+    "bundle_id",
+    "producer",
+    "root_digest",
+    "provides",
+    "absent"
+  ],
+  "additionalProperties": false
+}

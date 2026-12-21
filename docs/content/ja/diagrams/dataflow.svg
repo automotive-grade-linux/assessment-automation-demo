@@ -1,0 +1,236 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="940" viewBox="0 0 1120 940" font-family="sans-serif">
+  <title>成果物とそれを読み書きする段階 / Artefacts as boxes, stages as arrows</title>
+  <desc>各段階が何を読み何を書くか。箱が成果物、矢印が段階である。</desc>
+
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#555"/>
+    </marker>
+    <marker id="arrowRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#8a2b2b"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2d5f3e"/>
+    </marker>
+  </defs>
+
+  <rect width="1120" height="940" fill="#ffffff"/>
+
+  <text x="30" y="34" font-size="20" font-weight="bold" fill="#111">成果物と段階 / Artefacts and stages</text>
+  <text x="30" y="55" font-size="12.5" fill="#444">箱が成果物、矢印が段階。矢印の名前がそれを書いたプログラムである。</text>
+
+  <!-- ============================ band A ============================ -->
+  <text x="30" y="86" font-size="13" font-weight="bold" fill="#1f4e79">A. ビルドから登録まで / build to registration</text>
+
+  <rect x="30" y="96" width="196" height="176" rx="5" fill="#f5f5f5" stroke="#666"/>
+  <text x="42" y="114" font-size="12" font-weight="bold">the build</text>
+  <text x="42" y="128" font-size="10" fill="#8a2b2b">nothing after registration reads this</text>
+  <g font-size="11" fill="#222">
+    <text x="42" y="148">DEPLOY_DIR_IMAGE/</text>
+    <text x="42" y="164">conf/aaa-compiled-recipes.inc</text>
+    <text x="42" y="180">DL_DIR/</text>
+    <text x="42" y="196">layer checkouts (BBLAYERS)</text>
+    <text x="42" y="212">sbom-cve-check databases</text>
+    <text x="42" y="228">bitbake-getvar / -e / -layers</text>
+  </g>
+  <text x="42" y="252" font-size="10.5" fill="#555">*.rootfs.spdx.json and the full</text>
+  <text x="42" y="265" font-size="10.5" fill="#555">assessment SBOM stay here</text>
+
+  <rect x="330" y="96" width="290" height="222" rx="5" fill="#eaf1f8" stroke="#1f4e79"/>
+  <text x="342" y="114" font-size="12" font-weight="bold">runs/&lt;run-id&gt;/ — scratch, not committed</text>
+  <g font-size="11" fill="#222">
+    <text x="342" y="134">enabled.json</text>
+    <text x="342" y="150">extraction.json</text>
+    <text x="342" y="166">*.rootfs.vex.json      (copied by extract)</text>
+    <text x="342" y="182">*.sbom-cve-check.yocto.json  (copied)</text>
+    <text x="342" y="198">compiled-index.json</text>
+    <text x="342" y="214">normalized.index.json</text>
+    <text x="342" y="230">normalized.spdx.json</text>
+    <text x="342" y="246">spdx-validation.json</text>
+    <text x="342" y="262">components.json</text>
+    <text x="342" y="278">evidence-bundle/ (index ＋ per component)</text>
+    <text x="342" y="294">patched-cves.json</text>
+  </g>
+  <text x="342" y="311" font-size="10" fill="#555">recipe-vars: a temporary file, outside the run</text>
+
+  <rect x="726" y="96" width="364" height="236" rx="5" fill="#f5f5f5" stroke="#666" stroke-width="2"/>
+  <text x="738" y="114" font-size="12" font-weight="bold">registry/builds/&lt;build-id&gt;/ — tracked</text>
+  <g font-size="11" fill="#222">
+    <text x="738" y="134">registration.json      ← the trigger downstream watches</text>
+    <text x="738" y="150">extraction.json</text>
+    <text x="738" y="166">artefacts.json         ← retrieval pointers + digests</text>
+    <text x="738" y="182">normalized.index.json</text>
+    <text x="738" y="198">normalized.spdx.json</text>
+    <text x="738" y="214">compiled-index.json</text>
+    <text x="738" y="230">spdx-validation.json</text>
+    <text x="738" y="246">patched-cves.json</text>
+    <text x="738" y="262">evidence-bundle/</text>
+    <text x="738" y="278">*.rootfs.vex.json ＋ *.yocto.json</text>
+    <text x="738" y="294">registry/builds/index.jsonl  ← one line per build</text>
+  </g>
+  <text x="738" y="311" font-size="9.5" fill="#8a2b2b">registration_digest covers extraction ＋ both normalised</text>
+  <text x="738" y="324" font-size="9.5" fill="#8a2b2b">artefacts ＋ the bundle index ＋ patched-cves.json</text>
+
+  <g stroke="#555" fill="none" marker-end="url(#arrow)">
+    <path d="M 226 268 H 322"/>
+    <path d="M 620 200 H 722"/>
+  </g>
+  <g font-size="10" fill="#1f4e79" text-anchor="middle">
+    <text x="274" y="132">select_recipes</text>
+    <text x="274" y="148">extract</text>
+    <text x="274" y="164">sbom_index</text>
+    <text x="274" y="180">normalize</text>
+    <text x="274" y="196">spdx_validate</text>
+    <text x="274" y="212">recipe_vars</text>
+    <text x="274" y="228">evidence_bundle</text>
+    <text x="274" y="244">patch_cves</text>
+  </g>
+  <g font-size="11" fill="#1f4e79">
+    <text x="626" y="194" font-weight="bold">register</text>
+    <text x="626" y="216" font-size="10.5">registration</text>
+  </g>
+
+  <!-- ============================ band B ============================ -->
+  <text x="30" y="356" font-size="13" font-weight="bold" fill="#1f4e79">B. アドバイザリスナップショット / the advisory snapshot — dated, immutable, the second clock</text>
+
+  <rect x="30" y="366" width="240" height="140" rx="5" fill="#f5f5f5" stroke="#666"/>
+  <text x="42" y="384" font-size="12" font-weight="bold">読むもの / read</text>
+  <g font-size="11" fill="#222">
+    <text x="42" y="404">registry/builds/&lt;build-id&gt;/</text>
+    <text x="42" y="420">the build's pinned databases:</text>
+    <text x="42" y="434">  nvd-fkie, cvelist</text>
+    <text x="42" y="452">epss.empiricalsecurity.com  (net)</text>
+    <text x="42" y="468">cisa.gov KEV feed           (net)</text>
+    <text x="42" y="484">grype ＋ its own database    (net)</text>
+    <text x="42" y="500">github.com commit patches   (net)</text>
+  </g>
+
+  <rect x="560" y="366" width="530" height="140" rx="5" fill="#f5f5f5" stroke="#666" stroke-width="2"/>
+  <text x="572" y="384" font-size="12" font-weight="bold">registry/advisory/&lt;epss-date&gt;/ — tracked, committed with the registry</text>
+  <g font-size="11" fill="#222">
+    <text x="572" y="404">cves.txt          every CVE the primary considered</text>
+    <text x="572" y="420">unpatched.json    [[component, cve]] — the residual set</text>
+    <text x="572" y="436">advisories.json   {cve: {base, vector}} — CVSS, ranking only</text>
+    <text x="572" y="452">cve-records/      one CVE List V5 record per residual CVE</text>
+    <text x="572" y="468">epss.csv ・ kev.json ・ scan.gen1.json</text>
+    <text x="572" y="484">scan.lookup.json  optional: absent when no lookup mapping is approved</text>
+    <text x="572" y="500">patch-corpus/ ＋ index.json ・ snapshot.json (digests of the above)</text>
+  </g>
+
+  <g stroke="#555" fill="none" marker-end="url(#arrow)">
+    <path d="M 270 436 H 556"/>
+  </g>
+  <g font-size="10.5" fill="#1f4e79">
+    <text x="278" y="402">derive-advisories.py,</text>
+    <text x="278" y="416">fetch-advisory-data.sh,</text>
+    <text x="278" y="430">scan-image.sh, scan-lookup.sh,</text>
+    <text x="278" y="458">prefetch-patches.py</text>
+  </g>
+  <text x="30" y="524" font-size="11" fill="#8a2b2b">derive-advisories.py calls tools.yocto.partition, so "residual" is one definition rather than a status filter written twice.</text>
+
+  <!-- ============================ band C ============================ -->
+  <text x="30" y="546" font-size="13" font-weight="bold" fill="#1f4e79">C. 一世代の評価 / one generation — runs/&lt;build-id&gt;-gen&lt;N&gt;/</text>
+
+  <rect x="30" y="556" width="230" height="266" rx="5" fill="#f5f5f5" stroke="#666"/>
+  <text x="42" y="574" font-size="12" font-weight="bold">pinned into the run</text>
+  <text x="42" y="588" font-size="10" fill="#555">fetch-pinned-inputs.sh ＋ assess-run.sh</text>
+  <g font-size="11" fill="#222">
+    <text x="42" y="608">registration.json</text>
+    <text x="42" y="624">extraction.json</text>
+    <text x="42" y="640">artefacts.json</text>
+    <text x="42" y="656">normalized.index.json</text>
+    <text x="42" y="672">normalized.spdx.json</text>
+    <text x="42" y="688">compiled-index.json</text>
+    <text x="42" y="704">patched-cves.json  (may be absent)</text>
+    <text x="42" y="720">evidence-bundle/</text>
+    <text x="42" y="736">cve-yocto.json         (role name)</text>
+    <text x="42" y="752">recipe.vex.json        (role name)</text>
+    <text x="42" y="768">image.spdx.json        (role name)</text>
+    <text x="42" y="784">scan.json ・ patch-corpus/</text>
+    <text x="42" y="800">scan.lookup.json       (optional)</text>
+    <text x="42" y="816">evidence-access.jsonl  (broker log)</text>
+  </g>
+
+  <rect x="330" y="556" width="252" height="266" rx="5" fill="#eaf1f8" stroke="#1f4e79"/>
+  <text x="342" y="574" font-size="12" font-weight="bold">derived, deterministic</text>
+  <g font-size="11" fill="#222">
+    <text x="342" y="596">severity.json</text>
+    <text x="342" y="612">manifest.json</text>
+    <text x="342" y="628">assessments.jsonl</text>
+    <text x="342" y="644">identity-queue.json</text>
+    <text x="342" y="660">verified.jsonl</text>
+    <text x="342" y="676">scan-input.spdx2.json</text>
+    <text x="342" y="692">gated.jsonl</text>
+    <text x="342" y="708">scan-interpretation.json</text>
+    <text x="342" y="724">affected-files.tools.json</text>
+  </g>
+  <text x="342" y="748" font-size="10.5" fill="#555">severity → freeze → partition →</text>
+  <text x="342" y="762" font-size="10.5" fill="#555">identity_queue → gate verify →</text>
+  <text x="342" y="776" font-size="10.5" fill="#555">crosscheck export → crosscheck merge →</text>
+  <text x="342" y="790" font-size="10.5" fill="#555">reconcile interpret → affected_files</text>
+  <text x="342" y="812" font-size="10.5" fill="#8a2b2b">registry apply rewrites it in place</text>
+
+  <rect x="652" y="556" width="196" height="266" rx="5" fill="#fdf3e3" stroke="#7a4b00" stroke-dasharray="5 3"/>
+  <text x="664" y="574" font-size="12" font-weight="bold">inference, then a check</text>
+  <g font-size="11" fill="#222">
+    <text x="664" y="596">skill-context.&lt;skill&gt;.json</text>
+    <text x="664" y="612">skill-output.&lt;skill&gt;.json</text>
+    <text x="664" y="628">affected-files.json</text>
+    <text x="664" y="644">identity-subjects.json</text>
+    <text x="664" y="660">identity-proposals.json</text>
+    <text x="664" y="676">reconciliations.verified.json</text>
+  </g>
+  <text x="664" y="700" font-size="10.5" fill="#555">context is bounded by the</text>
+  <text x="664" y="713" font-size="10.5" fill="#555">run-skill.sh entitlement table</text>
+  <text x="664" y="734" font-size="10.5" fill="#555">affected_merge keeps the</text>
+  <text x="664" y="747" font-size="10.5" fill="#555">tool-derived set and marks the</text>
+  <text x="664" y="760" font-size="10.5" fill="#555">prose-only entries weak</text>
+  <text x="664" y="782" font-size="10.5" fill="#8a2b2b">every output is re-checked</text>
+  <text x="664" y="795" font-size="10.5" fill="#8a2b2b">deterministically before it</text>
+  <text x="664" y="808" font-size="10.5" fill="#8a2b2b">is accepted</text>
+
+  <rect x="898" y="556" width="192" height="266" rx="5" fill="#e9f4ec" stroke="#2d5f3e" stroke-width="2"/>
+  <text x="910" y="574" font-size="12" font-weight="bold">proposal and review</text>
+  <g font-size="11" fill="#222">
+    <text x="910" y="596">proposed.jsonl</text>
+    <text x="910" y="612">routed.jsonl</text>
+    <text x="910" y="628">severity.entries.json</text>
+    <text x="910" y="644">scored.jsonl</text>
+    <text x="910" y="660">overlay.json</text>
+    <text x="910" y="676">delta/&lt;cve&gt;.json</text>
+    <text x="910" y="692">metrics.json</text>
+    <text x="910" y="708">summary.md</text>
+    <text x="910" y="724">release.json</text>
+    <text x="910" y="740">regressions.json</text>
+    <text x="910" y="756">pr-body.md</text>
+  </g>
+  <text x="910" y="780" font-size="10.5" fill="#555">gate propose, route, score,</text>
+  <text x="910" y="793" font-size="10.5" fill="#555">overlay, report, finalize,</text>
+  <text x="910" y="806" font-size="10.5" fill="#555">then regress check and pr_body</text>
+
+  <g stroke="#555" fill="none" marker-end="url(#arrow)">
+    <path d="M 260 660 H 326"/>
+    <path d="M 582 640 H 648"/>
+    <path d="M 848 660 H 894"/>
+  </g>
+  <path d="M 848 700 H 894" stroke="#2d5f3e" fill="none" marker-end="url(#arrowGreen)"/>
+
+  <!-- footer -->
+  <line x1="30" y1="846" x2="1090" y2="846" stroke="#ddd"/>
+  <g font-size="11">
+    <rect x="30" y="858" width="24" height="16" rx="3" fill="#eaf1f8" stroke="#1f4e79"/>
+    <text x="62" y="870" fill="#222">deterministic (tools/)</text>
+
+    <rect x="230" y="858" width="24" height="16" rx="3" fill="#fdf3e3" stroke="#7a4b00" stroke-dasharray="5 3"/>
+    <text x="262" y="870" fill="#222">inference (skills/)</text>
+
+    <rect x="420" y="858" width="24" height="16" rx="3" fill="#e9f4ec" stroke="#2d5f3e" stroke-width="2"/>
+    <text x="452" y="870" fill="#222">human decides</text>
+
+    <rect x="600" y="858" width="24" height="16" rx="3" fill="#f5f5f5" stroke="#666"/>
+    <text x="632" y="870" fill="#222">data, state, or a script allowed to reach the network</text>
+  </g>
+  <text x="30" y="898" font-size="11" fill="#555">runs/ は再導出できるので追跡しない。registry/ は追跡する。監査が判定を再導出する対象だからである。</text>
+  <text x="30" y="914" font-size="11" fill="#555">runs/ is scratch and re-derivable from a registration plus a manifest. registry/ is tracked, and deliberately so.</text>
+  <text x="30" y="932" font-size="11" fill="#8a2b2b">段階ごとの読み書きの一覧は /ja/reference/dataflow/ ・ /en/reference/dataflow/ にある。</text>
+</svg>

@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:assessment-automation:schema:aaa.reconciliation/1",
+  "title": "Where two tools disagree, and why, checked against the documents",
+  "description": "A cause comes from a fixed vocabulary so it can be counted, and each cause routes a correction. Every citation is re-run rather than taken on trust: a claim about a document is checkable, which is what makes this work safe to delegate.\n\nInternal: our pipeline writes this for itself. It is not part of the bundle specification, and no consumer's decision rests on it.",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "aaa.reconciliation/1"
+    },
+    "reconciliations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "cve": {
+            "$ref": "urn:assessment-automation:schema:aaa.common/1#/$defs/cveId"
+          },
+          "component": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "cause": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "citations": {
+            "type": "array"
+          },
+          "verified": {
+            "type": "boolean"
+          },
+          "problems": {
+            "type": "array"
+          }
+        },
+        "required": [
+          "verified"
+        ]
+      }
+    }
+  },
+  "required": [
+    "schema",
+    "reconciliations"
+  ],
+  "additionalProperties": false
+}

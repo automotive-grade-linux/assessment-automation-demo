@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:assessment-automation:schema:aaa.license-evidence/1",
+  "title": "File-level licence evidence, lifted out of the SBOM",
+  "description": "It lives on file-level relations that no distributable document should carry, and concluding a licence where the declaration is a disjunction needs it. Extraction is the only stage that has the image SBOM, so it is the only stage that can write this.",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "aaa.license-evidence/1"
+    },
+    "content_digest": {
+      "$ref": "urn:assessment-automation:schema:aaa.common/1#/$defs/digest"
+    },
+    "generated_at": {
+      "$ref": "urn:assessment-automation:schema:aaa.common/1#/$defs/timestamp"
+    },
+    "source_sbom_digest": {
+      "$ref": "urn:assessment-automation:schema:aaa.common/1#/$defs/digest"
+    },
+    "components": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "declared": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "the licence expressions the producer declared, as many as it declared. A disjunction is not a conclusion"
+          },
+          "needs_conclusion": {
+            "type": "boolean"
+          },
+          "packaged_file_count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "packaged_files": {
+            "type": [
+              "array",
+              "object"
+            ]
+          },
+          "purposes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "recipe": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-producer": "yocto"
+          },
+          "source_licences_not_declared": {
+            "type": [
+              "array",
+              "object"
+            ]
+          }
+        }
+      }
+    },
+    "recipes": {
+      "type": [
+        "object",
+        "integer"
+      ],
+      "x-producer": "yocto"
+    },
+    "custom_licences": {
+      "type": [
+        "object",
+        "array"
+      ]
+    },
+    "note": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema",
+    "content_digest",
+    "components"
+  ],
+  "additionalProperties": false
+}

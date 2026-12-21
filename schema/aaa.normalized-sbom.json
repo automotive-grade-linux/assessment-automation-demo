@@ -1,0 +1,245 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:assessment-automation:schema:aaa.normalized-sbom/1",
+  "title": "The component-scope view the loop reads",
+  "description": "A reduction of the image SBOM to what triage asks about, plus fields we derive that do not belong in a distributable document. The loop never reads the image SBOM: this and the reduced SPDX document are what a registration carries.",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "aaa.normalized-sbom/1"
+    },
+    "build_id": {
+      "type": "string"
+    },
+    "content_digest": {
+      "$ref": "urn:assessment-automation:schema:aaa.common/1#/$defs/digest"
+    },
+    "normalised_at": {
+      "$ref": "urn:assessment-automation:schema:aaa.common/1#/$defs/timestamp"
+    },
+    "source": {
+      "type": "object",
+      "description": "the document this was reduced from, by digest"
+    },
+    "selection_criterion": {
+      "type": "string",
+      "description": "which minimum-elements edition decided the field set"
+    },
+    "sbom_generation_context": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "component_counts": {
+      "type": "object",
+      "description": "the denominators, named. A ratio over shipped components and one over every element are different numbers, and mixing them was a real bug",
+      "additionalProperties": {
+        "type": [
+          "integer",
+          "string"
+        ]
+      }
+    },
+    "components": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "$ref": "urn:assessment-automation:schema:aaa.common/1#/$defs/componentName"
+          },
+          "versions": {
+            "type": "array",
+            "items": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "purposes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "an install purpose is what reached the product"
+          },
+          "purls": {
+            "type": "array",
+            "items": {
+              "$ref": "urn:assessment-automation:schema:aaa.common/1#/$defs/purl"
+            }
+          },
+          "cpes": {
+            "type": "array",
+            "items": {
+              "$ref": "urn:assessment-automation:schema:aaa.common/1#/$defs/cpe"
+            }
+          },
+          "identifier_candidates": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "how many identifiers this component has that could reach a database"
+          },
+          "has_usable_identifier": {
+            "type": "boolean",
+            "description": "whether any identifier can reach an advisory database"
+          },
+          "has_hash": {
+            "type": "boolean"
+          },
+          "has_license": {
+            "type": "boolean"
+          },
+          "supplied_by": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "producer_hint": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "string"
+            },
+            "description": "what the producer offered instead of a supplier, or null when it offered nothing. A homepage is not a supplier"
+          },
+          "is_native": {
+            "type": "boolean",
+            "x-producer": "yocto",
+            "description": "built for the build host, so never part of the product"
+          },
+          "deferred": {
+            "type": "object",
+            "description": "what normalisation removed and how to get it back: tools/aaa/broker.py serves it by digest, logged",
+            "properties": {
+              "elements": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "file_count": {
+                "type": "integer",
+                "minimum": 0
+              }
+            }
+          }
+        },
+        "required": [
+          "name",
+          "purposes"
+        ]
+      }
+    },
+    "known_unknowns": {
+      "type": "array",
+      "description": "a required field the producer does not supply is declared, never filled in by inference",
+      "items": {
+        "type": "object",
+        "description": "one required element the producer does not supply, declared rather than filled in. 'of' is the denominator and 'components' the count, so a reader does not have to infer which population the gap is over",
+        "properties": {
+          "element": {
+            "type": "string",
+            "description": "the minimum element that is missing"
+          },
+          "declaration": {
+            "type": "string",
+            "description": "what a recipient is told instead"
+          },
+          "components": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "of": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "withheld": {
+            "type": "boolean",
+            "description": "true when the value exists and is not being shared, false when nobody has it. Different facts"
+          }
+        },
+        "required": [
+          "element",
+          "declaration",
+          "components",
+          "of"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "minimum_element_coverage": {
+      "type": "object"
+    },
+    "dropped": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "integer"
+      },
+      "description": "element kinds removed, counted"
+    },
+    "relations": {
+      "type": "array",
+      "description": "the dependency edges between components, which the CISA 2026 Minimum Elements require. Names on both sides, so the graph survives without the element ids",
+      "items": {
+        "type": "object",
+        "properties": {
+          "from": {
+            "$ref": "urn:assessment-automation:schema:aaa.common/1#/$defs/componentName"
+          },
+          "to": {
+            "$ref": "urn:assessment-automation:schema:aaa.common/1#/$defs/componentName"
+          },
+          "type": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "from",
+          "to",
+          "type"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "upstream_repairs": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "integer"
+      },
+      "description": "what had to be repaired to make the producer's document valid"
+    },
+    "registry_application": {
+      "type": "object",
+      "description": "present once tools/aaa/registry.py has applied the approved identifier mappings to this copy. A registration is taken before that, so the registered index does not carry it and a run's does: the corrections are an input to the generation rather than a change to the build",
+      "properties": {
+        "applied": {
+          "type": "object"
+        },
+        "registry": {
+          "type": [
+            "string",
+            "object",
+            "null"
+          ]
+        },
+        "schema": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  "required": [
+    "schema",
+    "build_id",
+    "content_digest",
+    "components",
+    "known_unknowns"
+  ],
+  "additionalProperties": false
+}

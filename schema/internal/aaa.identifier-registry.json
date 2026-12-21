@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:assessment-automation:schema:aaa.identifier-registry/1",
+  "title": "One approved identifier mapping, and what it was approved on",
+  "description": "Identity only: a mapping says which upstream project a component is, never which version. The version is minted from the build at apply time, so an approval made once holds at every later version instead of expiring with it.\n\nInternal: our pipeline writes this for itself. It is not part of the bundle specification, and no consumer's decision rests on it.",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "aaa.identifier-registry/1"
+    },
+    "component": {
+      "$ref": "urn:assessment-automation:schema:aaa.common/1#/$defs/componentName"
+    },
+    "accepted": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "rejected": {
+      "type": "array"
+    },
+    "unresolved": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "description": "recorded when nothing could be found, with who recorded it. Reversible, and it stops the same question being asked again"
+    }
+  },
+  "required": [
+    "schema",
+    "component",
+    "accepted",
+    "rejected"
+  ],
+  "additionalProperties": false
+}

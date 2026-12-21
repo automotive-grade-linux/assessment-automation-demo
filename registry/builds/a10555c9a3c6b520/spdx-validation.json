@@ -1,0 +1,16 @@
+{
+ "document": {
+  "bytes": 1154389,
+  "path": "normalized.spdx.json",
+  "sha256": "sha256:1f79da886370ef9abc22c106521b63dd1b77d6ef483de7ef2d4dd5ca3a54c50b"
+ },
+ "exit_status": 0,
+ "schema": "aaa.spdx-validation/1",
+ "valid": true,
+ "validator": {
+  "invocation": "Verify <document> JSONLD",
+  "jar_sha256": "sha256:bf99a8b2ffbea238c1451c6b4be568870f18b4aac93d0dbff755f2b0b7ce43f3",
+  "tool": "spdx/tools-java",
+  "version": "SPDX Tool Version: 2.0.7; Specification Version: 3.0.1; License List Version: 3.28.0"
+ }
+}

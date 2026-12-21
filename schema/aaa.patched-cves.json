@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:assessment-automation:schema:aaa.patched-cves/1",
+  "title": "Which CVEs the build carries a patch for",
+  "description": "Read from the patch files while the layer checkout still exists. The primary assessment answers this only for the CVEs its database knew; a candidate arriving months later needs the same answer, and by then there is no checkout to read.",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "aaa.patched-cves/1"
+    },
+    "content_digest": {
+      "$ref": "urn:assessment-automation:schema:aaa.common/1#/$defs/digest"
+    },
+    "rules": {
+      "type": "object",
+      "description": "how a CVE id was found in a patch, so a reader can disagree"
+    },
+    "components": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "cves": {
+            "type": "object",
+            "description": "CVE id -> the patch files that name it. Which files, because a fix split across several patches is one CVE and several pieces of evidence",
+            "propertyNames": {
+              "$ref": "urn:assessment-automation:schema:aaa.common/1#/$defs/cveId"
+            },
+            "additionalProperties": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "patch_count": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "cves"
+        ]
+      }
+    },
+    "patch_names_in_several_layers": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "patches_not_scanned": {
+      "type": [
+        "array",
+        "integer"
+      ]
+    },
+    "note": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema",
+    "content_digest",
+    "components"
+  ],
+  "additionalProperties": false
+}

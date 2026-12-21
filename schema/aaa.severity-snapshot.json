@@ -1,0 +1,94 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:assessment-automation:schema:aaa.severity-snapshot/1",
+  "title": "CVSS, EPSS and KEV, pinned for one run",
+  "description": "Ranking signals order the human queue and never reach the gate. EPSS is republished daily and KEV changes without notice, so the snapshot is per run and records a guarantee per source. Absence is not zero: an unlisted EPSS is unknown, and an unlisted KEV genuinely means not known-exploited.",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "aaa.severity-snapshot/1"
+    },
+    "content_digest": {
+      "$ref": "urn:assessment-automation:schema:aaa.common/1#/$defs/digest"
+    },
+    "built_at": {
+      "$ref": "urn:assessment-automation:schema:aaa.common/1#/$defs/timestamp"
+    },
+    "entries": {
+      "type": "object",
+      "propertyNames": {
+        "$ref": "urn:assessment-automation:schema:aaa.common/1#/$defs/cveId"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "cvss_base": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "cvss_vector": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "epss": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "kev": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "kev"
+        ]
+      }
+    },
+    "sources": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "guarantee": {
+            "type": "string"
+          },
+          "note": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "guarantee"
+        ]
+      }
+    },
+    "absence_semantics": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      },
+      "description": "what a missing value means, per source"
+    },
+    "coverage": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "integer"
+      }
+    }
+  },
+  "required": [
+    "schema",
+    "content_digest",
+    "entries",
+    "sources",
+    "absence_semantics"
+  ],
+  "additionalProperties": false
+}

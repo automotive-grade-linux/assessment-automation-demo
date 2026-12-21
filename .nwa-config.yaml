@@ -1,0 +1,35 @@
+#
+# What a source file's licence header says, and which files carry one.
+#
+# `just license-headers` adds the header to a file that has none and leaves every
+# other file alone. `just license-check` fails on a file whose header does not match
+# this template exactly. The tool is B1NARY-GR0UP/nwa; see THIRD-PARTY.md.
+#
+# This is nwa's default configuration path, so `nwa config` finds it with no argument
+# and so does nwa's own GitHub Action.
+nwa:
+  # A static template rather than a live one. A live template renders through Go's
+  # html/template, which writes `R&D` as `R&amp;D`. Nothing here needs substitution:
+  # the year is the year of first publication and does not move.
+  tmpltype: static
+  tmpl: |
+    Copyright 2026 Honda R&D Co., Ltd.
+    SPDX-License-Identifier: Apache-2.0
+
+  # Our own source, named per directory rather than as `**/*.py`. A glob that wide
+  # reaches `runs/`, which holds upstream archives fetched for a Skill to read, and
+  # the evidence and advisory data under `registry/`. None of that is ours to put a
+  # header on. Data files carry no header at all: a digest attests them, and a line
+  # inserted above the first byte changes what the digest says.
+  path:
+    - "tools/**/*.py"
+    - "tests/**/*.py"
+    - "webapp/**/*.py"
+    - "scenarios/*.py"
+    - "scripts/*.py"
+    - "scripts/*.sh"
+
+  # `nwa update` is not usable here, and no recipe calls it. It removes what it took
+  # for the old header and writes the new one in its place, which on these files eats
+  # the module docstring under a .py header and the explanatory comment block under a
+  # .sh one. Changing the template means rewriting the headers by hand.

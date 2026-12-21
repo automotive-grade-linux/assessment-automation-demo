@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:assessment-automation:schema:aaa.recipe-vars/1",
+  "title": "Expanded build variables, as the build answered them",
+  "description": "The SBOM records some variables unexpanded, so it cannot answer \"was ssl enabled\" and the build has to be asked directly. The failures travel with the values: without them a recipe nobody asked about cannot be told from one the build could not parse, and those are different claims - the first is a gap in this pipeline, the second is a fact about the build.\n\nInternal: an intermediate on the build machine. The values a bundle carries are the ones inside the evidence surface, per component, which is where a consumer reads them.",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "aaa.recipe-vars/1"
+    },
+    "asked": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "variables": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object"
+      }
+    },
+    "not_parsed": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "schema",
+    "asked",
+    "variables",
+    "not_parsed"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,319 @@
+schema: aaa.triage-policy/1
+
+# What the triage is for, and therefore what it is allowed to stop looking at.
+#
+# A build uses recipes that never reach the image: host tools, cross compilers, their
+# initial passes. They carry CVEs, and a CVE in a build tool is a real question - it is a
+# supply-chain question about the build, not a vulnerability question about the product.
+# Answering both with one queue meant 27 of the 65 records a person had to look at were
+# about components that cannot be in the product.
+#
+# So the scope is stated rather than assumed. `product` sends those records to a terminal
+# outcome that needs nobody, with the reason recorded; `all` keeps them in the queue for a
+# run that is asking the supply-chain question instead. Nothing is deleted either way:
+# `tools/yocto/partition.py` stamps `product_scope` on every record from the SBOM's own
+# `is-native` flag, and the count appears in the summary, so a queue that dropped 206
+# records can say which and why.
+#
+# Deriving it from the name suffix was rejected. On the reference build it is wrong twice:
+# `libtool-cross` is not marked native by the document, and `perl-cross-1.6.4.tar.gz` is a
+# fetched archive rather than a recipe.
+triage_scope:
+  # product | all
+  scope: product
+  # Recorded on a record the scope excluded, so the routing reason is not invented at
+  # read time.
+  excluded_layer: L1
+
+# Sanity check for a compiled-sources index entry.
+#
+# The thresholds below are not guesses. On core-image-minimal with
+# COMPILED_SOURCES enabled for linux-yocto only, the two populations separate
+# cleanly:
+#
+#   linux-yocto   35,579 paths   max_depth 9   compiled extensions present
+#   every other      <= 36 paths max_depth 0   compiled extensions absent
+#
+# The second population is a list of fetched artefacts - tarball names, patch
+# names, a conf file - and upstream accepted it as a compiled-sources list for
+# three components. max_depth is the sharpest single discriminator: a real
+# source tree is never flat.
+index_sanity:
+  generic:
+    min_path_count: 50
+    min_max_depth: 2
+    min_compiled_extension_count: 1
+    # A count of one is not enough to tell a compiled-sources list from a list
+    # the compiled sources fell out of. openssl arrives with 3,447 paths and
+    # exactly one compiled-language file among them, because
+    # SPDX_INCLUDE_COMPILED_SOURCES drops the files it is meant to keep
+    # (docs/content/en/findings/compiled-sources.md#sanity-ratio-calibration), and a count check passes it.
+    #
+    # Calibrated on the reference build, where -native recipes are unaffected and
+    # so show what a healthy list looks like: 64 of 98 sit at or above 0.10, the
+    # highest at 0.84. Of 133 target recipes, 15 sit above and 118 below, and the
+    # broken ones cluster under 0.01. Any threshold between 0.01 and 0.3 separates
+    # them; 0.10 is inside that gap with room on both sides.
+    #
+    # Raising this refuses more, never fewer: a refusal sends the record to
+    # under_investigation and never to not_affected.
+    min_compiled_extension_ratio: 0.10
+  kernel:
+    # Same check upstream performs, kept identical on purpose so that a
+    # disagreement between us and upstream is visible rather than absorbed.
+    require_any_path:
+      - init/main.c
+      - include/linux/module.h
+    require_any_suffix:
+      - .mod.c
+  # Components whose sources are not a compiled language at all. The
+  # compiled-sources justification does not apply to them, so the gate should
+  # fail rather than pass vacuously.
+  non_compiled_component_action: fail
+
+# Fraction of gate-passing carried-over assertions routed into human review.
+# Drawn deterministically from the run id so that the sample is reproducible
+# and cannot be reshuffled after the fact.
+sampling:
+  carried_over_review_rate: 0.01
+  seed_source: run_id
+
+# Evidence Score is reported per justification as confirmed/required. There is
+# no global threshold: a score means nothing without knowing which
+# justification it was scored against.
+evidence_score:
+  report_as: confirmed_over_required
+  global_threshold: null
+
+review:
+  approval_unit: one_pull_request_per_run
+  contents: overlay_delta_only
+  # A judgement that holds regardless of product should leave this repository
+  # and become a CVE_STATUS entry upstream, after which it stops appearing in
+  # every future delta.
+  upstream_candidate_reason_classes:
+    - cpe-incorrect
+    - not-applicable-platform
+
+# Layer routing. The escalation decision is deterministic and made in
+# tools/aaa/route.py; a model that chooses its own escalation makes the judgement
+# boundary unauditable. These entries document the ladder so it can be reviewed
+# as policy rather than read out of code.
+layers:
+  L1:
+    who: our deterministic checks
+    terminal: true
+  L2:
+    who: small model
+    terminal: false
+    # The criterion for putting work on a cheap model is not that the task is
+    # easy. It is that a script can tell afterwards whether the answer was
+    # right.
+    # Thin on purpose, and it got thinner. Affected-file derivation, CVSS
+    # extraction and grouping by fix commit were all going to live here;
+    # measuring each showed it was mechanical, and all three moved to tools/.
+    # What remains is the case where structured data is absent and only prose
+    # is left - 19 of 145 CVEs on the reference image, 13 of them one component.
+    permitted_tasks: [extract_from_advisory_prose]
+    every_output_is_rechecked_by: L1
+  L3:
+    who: large model
+    terminal: false
+    permitted_tasks: [propose_justification, disambiguate_identity, reconcile_conflict,
+                      assess_integrated]
+  L4:
+    who: human
+    terminal: true
+
+escalate_immediately_to_L4:
+  - reason class has no justification term in the vocabulary
+  - affected with no fix available
+  - the completeness gate failed
+
+# Self-improvement. A review comment names what produced the wrong verdict; the
+# named artefact is updated and gets a new hash. Corrections are inputs, never
+# edits.
+improvement_targets:
+  identifier_registry: { scope: all products, all generations }
+  procedural_skill:    { scope: all products, all generations }
+  reasoning_skill:     { scope: all products, all generations }
+  policy_threshold:    { scope: all products, all generations }
+  # The strongest form: a judgement that does not depend on the product leaves
+  # this repository and becomes a CVE_STATUS entry upstream, after which it
+  # disappears from every future delta - ours and everyone else's.
+  upstream_cve_status: { scope: every Yocto user, permanent }
+
+convergence:
+  track_per_generation: [delta_size, resolved_by_target, recurrence]
+  # Recurrence is the anomaly signal: an item decided once and reappearing later
+  # means the correction went to the wrong target.
+  recurrence_is_an_error_in: choice_of_improvement_target
+
+regression:
+  # Whether a Skill got smarter is not testable. Whether it changed a decision a
+  # human already made is.
+  corpus: corpus/decisions.jsonl
+  requirement: no approved decision may flip on identical evidence
+  on_flip: explicit re-approval, never silent absorption
+
+finalization:
+  releasable_when:
+    - no under_investigation remains in the delta
+    - every not_affected carries an approval
+  # Requiring everything to be closed before shipping creates pressure to close,
+  # and that pressure produces false negatives. Declaring what is unresolved is
+  # a legitimate VEX statement.
+  otherwise: release with under_investigation declared
+
+# The one sentence every `affected` statement in the OpenVEX document carries.
+#
+# OpenVEX requires an action statement on `affected` and we do not have one per
+# record. `status_notes` says why the record could not be settled - "no
+# affected-file set available for this CVE" - which is a statement about our
+# evidence and not a remediation. A remediation is a commitment made by whoever
+# ships the image, so 3,060 invented ones would put words in their mouth. One
+# sentence is stated here instead, at policy level, where it is digested into the
+# run manifest and can be corrected as an input rather than edited into an output.
+openvex:
+  action_statement: >-
+    Under triage against the registered build named in this document's @id. No
+    remediation has been decided; the reason this record could not be settled is
+    in its status_notes, and the evidence behind it is in that run's overlay.
+
+# Retention. Force-pushes upstream are a fact of life rather than a threat to
+# design around, so the default is to record where something came from and fetch
+# it when a decision actually needs it. Holding a copy is reserved for the moment
+# a copy has to be defensible.
+retention:
+  routine_assessment:
+    keep: [download_uri, revision, digest]
+    # An agent that decides during triage that it needs the data has enough here
+    # to go and get it, and the request is recorded like any other retrieval.
+    fetch: on_demand
+  product_release:
+    keep: [download_uri, revision, digest, archived_copy]
+    # At release the archive becomes the record: if upstream rewrites history
+    # afterwards, this is what makes the assessment defensible.
+    fetch: not_required
+  note: >
+    Digests stay authoritative in both tiers. A retrieval that produces a
+    different digest is refused rather than substituted, so a rewritten upstream
+    surfaces as a failure instead of as a quietly different answer.
+
+# Normalisation. The A2 step of the wider platform design, restricted to Yocto.
+# The approval loop never reads the image SBOM: it reads the normalised
+# component-scope document, which on core-image-minimal is 299 KB against 65.9 MB.
+normalisation:
+  # Field selection follows the CISA 2026 Minimum Elements (version 2.1, published
+  # 2026-07-29, final). Retaining all of them means the normalised document
+  # can serve as the distributable artefact as well as the triage input, so
+  # there is no second stripped SBOM to keep in agreement with the first.
+  # The value below is the document's own title as a registered artefact carries it.
+  # Respelling it to match the prose above would move every digest.
+  selection_criterion: 2026 Minimum Elements
+  retained_because_required:
+    - component_name
+    - component_version
+    - software_identifiers
+    - component_hash
+    - component_license
+    - software_producer
+    - dependency_relationship
+    - sbom_author
+    - sbom_tool_name
+    - timestamp
+    - sbom_generation_context   # asserted by us: Yocto generates during build
+  # Measured on core-image-full-cmdline, over the 435 shipped components (an
+  # install purpose is the test; fetched source archives and build-only
+  # components are excluded because they are not parts of the product).
+  measured_gaps:
+    component_hash: 0 of 435      # Yocto states none at package level
+    component_license: 435 of 435
+    software_identifiers: 435 of 435 present, 31 usable
+  # CISA has a Known Unknowns element, so a field Yocto does not supply is
+  # declared missing rather than filled with a guess.
+  unsupplied_fields_are: declared_as_known_unknowns
+  removed:
+    - software_File elements
+    - VEX relationships          # status has its own lifecycle; see finalization
+    - file-level licence relationships
+    - hashes
+  retained_per_component:
+    - name, versions, purposes
+    - purl and cpe candidates, and whether any of them can reach a database
+    - deferred reference: source elements and file count
+  # Removed detail is reachable through tools/aaa/broker.py, by digest, with the
+  # request logged. Normalisation moves detail out of the loop; it does not put
+  # it out of reach.
+  deferred_detail_via: tools/aaa/broker.py
+
+# When an assessment run starts. Registration is the trigger, not a schedule:
+# a build that has been registered has everything an assessment needs, and one
+# that has not cannot be assessed reproducibly.
+triggers:
+  # Registration of the normalised SBOM, which happens at the end of
+  # normalisation and is the interface between build-side and registry-side work.
+  - sbom_registered
+  - advisory_data_advanced
+  - policy_changed
+  - skill_updated
+
+# Combining the primary assessment with a second scanner.
+#
+# Not an intersection. Requiring both to agree before treating something as
+# affected collapses the noise, and measurement says what it costs: of 191 CVEs
+# the primary called Unpatched, the secondary scanner missed 45. In triage the
+# expensive error is the one nobody sees, so recall is the resource to protect.
+#
+# Nor is the reverse available: the two do not make comparable statements. The
+# primary produces reasoned verdicts with a justification behind each; a scanner
+# produces matches, and the absence of a match asserts nothing.
+crosscheck:
+  operation: labelled_union
+  # The part of the intersection idea that is right, and it is the cheapest win
+  # in the whole pipeline: 303 of 518 unique scanner findings on this image were
+  # already answered by the primary. Filtering costs no judgement at all.
+  suppress_with_primary_vex: true
+  labels:
+    both:           corroborated match; reachability still unresolved
+    primary_only:   keep; the scanner's silence is not evidence
+    secondary_only: measures the primary's coverage gap, not the component
+  # Agreement is a routing feature, never a verdict. See tools/aaa/route.py.
+  label_routes_rather_than_decides: true
+  # Both SPDX 2.3 and CycloneDX 1.6 can express several identifiers on one
+  # component. The formats are not the constraint; the consumers are. 251 of 374
+  # components carry several candidates, so fan out, scan, fold back on the
+  # aaa:component property.
+  identifier_fan_out: true
+  # SPDX 3.0.1 for the canonical artefact, SPDX 2.3 only at the scanner
+  # boundary. Generated rather than converted: the Go library the scanners use
+  # does not read 3.0.1, and putting someone else's gap on our critical path
+  # would be a choice, not a necessity.
+  # Why the tools disagree, not just that they do. Interpreting tool output and
+  # reconciling results across tools is the part of triage that had no tool and
+  # therefore fell to a person. It is also the safest work to delegate: the
+  # output is a claim about documents, and documents can be re-read.
+  #
+  # Causes come from a fixed vocabulary so they can be counted, and each cause
+  # routes a correction. A false-positive rate says how much noise there is; a
+  # cause breakdown says where it comes from.
+  cause_routes:
+    wildcard_cpe_collision:         identifier_registry
+    renamed_upstream_component:     identifier_registry
+    identifier_absent_from_primary: identifier_registry
+    version_string_unparsed:        upstream_report_to_scanner
+    subpackage_duplication:         normalisation
+    reason_class_not_honoured:      suppress_with_primary_vex
+    advisory_range_open_ended:      upstream_report_to_advisory_source
+    different_advisory_source:      policy_threshold
+    # The residual category. It means the primary should have matched and did
+    # not, so it is the only cause that points at the primary assessment itself
+    # - which is why it must never be the first answer.
+    genuine_coverage_gap:           upstream_report_to_oe
+  # Settled from fields the scanner already emitted, before any model runs.
+  mechanically_settled_causes:
+    - wildcard_cpe_collision
+    - version_string_unparsed
+  canonical_format: SPDX-3.0.1
+  scanner_format: SPDX-2.3
+  scanner_input_generated_from: normalized.index.json

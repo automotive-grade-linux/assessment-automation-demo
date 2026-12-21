@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:assessment-automation:schema:aaa.release-readiness/1",
+  "title": "Whether this generation may ship, and why not",
+  "description": "Requiring everything to be closed before shipping creates pressure to close, and that pressure produces false negatives. Declaring what is unresolved is a legitimate VEX statement, so this says what blocks rather than hiding it.",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "aaa.release-readiness/1"
+    },
+    "generation": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "blocking": {
+      "type": "boolean"
+    },
+    "overlay_digest": {
+      "$ref": "urn:assessment-automation:schema:aaa.common/1#/$defs/digest"
+    },
+    "policy_rule": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "the rules read, quoted from policy/"
+    },
+    "not_affected_without_approval": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "component": {
+            "type": "string"
+          },
+          "cve": {
+            "$ref": "urn:assessment-automation:schema:aaa.common/1#/$defs/cveId"
+          }
+        }
+      }
+    },
+    "under_investigation": {
+      "type": [
+        "array",
+        "integer"
+      ]
+    },
+    "statements_by_status": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "integer"
+      }
+    },
+    "shape": {
+      "type": [
+        "object",
+        "string"
+      ]
+    },
+    "why": {
+      "type": [
+        "string",
+        "array",
+        "object"
+      ]
+    }
+  },
+  "required": [
+    "schema",
+    "generation",
+    "blocking",
+    "overlay_digest",
+    "policy_rule"
+  ],
+  "additionalProperties": false
+}

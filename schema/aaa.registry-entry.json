@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:assessment-automation:schema:aaa.registry-entry/1",
+  "title": "One line of the registry index",
+  "description": "What a reader needs before deciding to open the entry: which build, which advisory revisions, how much of the product the SBOM covers, and the digest everything downstream verifies against.",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "aaa.registry-entry/1"
+    },
+    "build_id": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{16}$"
+    },
+    "content_digest": {
+      "$ref": "urn:assessment-automation:schema:aaa.common/1#/$defs/digest"
+    },
+    "registration_digest": {
+      "$ref": "urn:assessment-automation:schema:aaa.common/1#/$defs/digest"
+    },
+    "extracted_at": {
+      "$ref": "urn:assessment-automation:schema:aaa.common/1#/$defs/timestamp"
+    },
+    "registered_at": {
+      "$ref": "urn:assessment-automation:schema:aaa.common/1#/$defs/timestamp"
+    },
+    "image": {
+      "type": "string",
+      "x-producer": "yocto",
+      "x-neutral-concept": "the product that was built"
+    },
+    "machine": {
+      "type": "string",
+      "x-producer": "yocto",
+      "x-neutral-concept": "the target it was built for"
+    },
+    "components": {
+      "type": "object",
+      "description": "state the denominator: a ratio over shipped components and one over every element are different numbers",
+      "properties": {
+        "shipped": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "build_only": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "fetched_source_archives": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "note": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "shipped"
+      ]
+    },
+    "database_revisions": {
+      "type": "object",
+      "additionalProperties": {
+        "type": [
+          "string",
+          "null"
+        ]
+      }
+    },
+    "minimum_element_gaps": {
+      "type": [
+        "object",
+        "array"
+      ]
+    }
+  },
+  "required": [
+    "schema",
+    "build_id",
+    "registration_digest",
+    "registered_at",
+    "components"
+  ],
+  "additionalProperties": false
+}

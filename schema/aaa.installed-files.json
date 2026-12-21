@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:assessment-automation:schema:aaa.installed-files/1",
+  "title": "What each component put into the assembled product",
+  "description": "The SBOM names components and the archives they came from. It does not say what landed in the product, and that is the question `init_unit_evidence` asks: does anything the image starts reach this code. The policy answers it `machine_may: contradict_only`, and this element is what makes the contradiction checkable - a component that ships a service unit cannot claim its code is never reached.\n\nModes are not here. The producer's own file list carries sizes, so a claim about what is executable would be a guess dressed as a fact; `entry_point_evidence` stays a person's answer. Service units are recorded because a path is enough to recognise one, which is how an init system recognises them too.",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "aaa.installed-files/1"
+    },
+    "content_digest": {
+      "$ref": "urn:assessment-automation:schema:aaa.common/1#/$defs/digest"
+    },
+    "components": {
+      "type": "object",
+      "description": "component name -> what it installed. A component that installed nothing is present with an empty list: absent and empty are different answers",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "packages": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "the installed packages this component produced, by the name the product uses. A renamed package is named here as the product names it"
+          },
+          "paths": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "paths as they are in the product, rooted at /"
+          },
+          "file_count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "paths_digest": {
+            "$ref": "urn:assessment-automation:schema:aaa.common/1#/$defs/digest"
+          },
+          "service_units": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "the subset an init system would read. An empty list is not evidence that nothing starts the code: a library runs inside whatever links it, and no unit names it"
+          }
+        },
+        "required": [
+          "packages",
+          "paths",
+          "file_count",
+          "paths_digest",
+          "service_units"
+        ]
+      }
+    },
+    "packages_not_in_pkgdata": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "packages the product carries that the producer's own package data does not describe. Recorded rather than skipped, because a component missing from this element and one that installed nothing are different answers"
+    },
+    "note": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema",
+    "content_digest",
+    "components",
+    "packages_not_in_pkgdata"
+  ],
+  "additionalProperties": false
+}

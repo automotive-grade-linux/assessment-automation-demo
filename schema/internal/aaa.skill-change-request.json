@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:assessment-automation:schema:aaa.skill-change-request/1",
+  "title": "A review comment turned into a request against a Skill",
+  "description": "A correction names the artefact that produced the wrong verdict. Rewriting the instructions is not automated: this records the complaint and the evidence, and a person changes the SKILL.md in a reviewed commit.\n\nInternal: our pipeline writes this for itself. It is not part of the bundle specification, and no consumer's decision rests on it.",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "aaa.skill-change-request/1"
+    },
+    "skill": {
+      "type": "string"
+    },
+    "skill_file": {
+      "type": "string"
+    },
+    "complaint": {
+      "type": "string"
+    },
+    "raised_at": {
+      "$ref": "urn:assessment-automation:schema:aaa.common/1#/$defs/timestamp"
+    },
+    "current_instructions_sha": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "evidence": {
+      "type": "object"
+    },
+    "note": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema",
+    "skill",
+    "complaint"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,43 @@
+{
+ "components": [
+  "libpthread-stubs"
+ ],
+ "fetched_but_not_listable": [],
+ "git_sources": [],
+ "inline_files": {
+  "COPYING": "Permission is hereby granted, free of charge, to any person obtaining a\ncopy of this software and associated documentation files (the \"Software\"),\nto deal in the Software without restriction, including without limitation\nthe rights to use, copy, modify, merge, publish, distribute, sublicense,\nand/or sell copies of the Software, and to permit persons to whom the\nSoftware is furnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in\nall copies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN\nACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN\nCONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.\n\nExcept as contained in this notice, the names of the authors or their\ninstitutions shall not be used in advertising or otherwise to promote the\nsale, use or other dealings in this Software without prior written\nauthorization from the authors.\n",
+  "configure.ac": "AC_INIT([libpthread-stubs],\n        0.5,\n        [xcb@lists.freedesktop.org])\nAC_CONFIG_SRCDIR([pthread-stubs.pc.in])\nAM_INIT_AUTOMAKE([foreign dist-xz])\n\ndnl Check if the following functions have stubs.\ndnl See the README for specifics about the list.\nfunclist=\"\\\npthread_condattr_destroy \\\npthread_condattr_init \\\npthread_cond_broadcast \\\npthread_cond_destroy \\\npthread_cond_init \\\npthread_cond_signal \\\npthread_cond_timedwait \\\npthread_cond_wait \\\npthread_equal \\\npthread_exit \\\npthread_mutex_destroy \\\npthread_mutex_init \\\npthread_mutex_lock \\\npthread_mutex_unlock \\\npthread_self\"\n\nAC_CHECK_FUNCS($funclist, [], [HAVE_STUBS=no])\n\n\nif test \"x$HAVE_STUBS\" != xno; then\n    PKG_CONFIG_CFLAGS=\n    PKG_CONFIG_LIBS=\nelse\n    dnl See the README why '-pthread' is deemed sufficient.\n    PKG_CONFIG_CFLAGS=\"-pthread\"\n    PKG_CONFIG_LIBS=\"-pthread\"\nfi\n\nAC_SUBST([PKG_CONFIG_CFLAGS])\nAC_SUBST([PKG_CONFIG_LIBS])\n\nAC_CONFIG_FILES([Makefile pthread-stubs.pc])\nAC_OUTPUT\n"
+ },
+ "path_count": 11,
+ "paths": [
+  "COPYING",
+  "Makefile.am",
+  "Makefile.in",
+  "README",
+  "aclocal.m4",
+  "compile",
+  "configure",
+  "configure.ac",
+  "install-sh",
+  "missing",
+  "pthread-stubs.pc.in"
+ ],
+ "paths_digest": "sha256:a060480046e7ea6b2aa1dd7f9010dd9ecb9d8b5ff64ea827d9131ccad3d03e87",
+ "recipe": "libpthread-stubs",
+ "recipe_vars": {
+  "HOMEPAGE": "http://xcb.freedesktop.org",
+  "LICENSE": "MIT",
+  "PACKAGECONFIG": null,
+  "S": "${WORKDIR}/sources/libpthread-stubs-0.5",
+  "SRCREV": "INVALID",
+  "SRC_URI": "http://xcb.freedesktop.org/dist/libpthread-stubs-0.5.tar.xz"
+ },
+ "sources": [
+  {
+   "artefact": "libpthread-stubs-0.5.tar.xz",
+   "bytes": 56980,
+   "kind": "archive",
+   "sha256": "sha256:59da566decceba7c2a7970a4a03b48d9905f1262ff94410a649224e33d2442bc"
+  }
+ ]
+}

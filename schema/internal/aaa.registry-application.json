@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:assessment-automation:schema:aaa.registry-application/1",
+  "title": "Which approved identifier corrections were applied to a run",
+  "description": "Registration is taken before the corrections are applied, so the registered inventory does not carry this and a run's copy does. A correction is an input to the generation rather than a change to the build.\n\nInternal: our pipeline writes this for itself. It is not part of the bundle specification, and no consumer's decision rests on it.",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "aaa.registry-application/1"
+    },
+    "applied": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "added": {
+            "type": "array"
+          },
+          "approved_as": {
+            "type": "array"
+          },
+          "approved_against_another_version": {
+            "type": "array"
+          }
+        }
+      }
+    },
+    "registry_components": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "schema",
+    "applied"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,126 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:assessment-automation:schema:aaa.common/1",
+  "title": "Shared definitions",
+  "description": "Types every artefact in the bundle uses. A digest is written with its algorithm because an artefact that says only the hex has to be read alongside the code that produced it.",
+  "$defs": {
+    "digest": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "description": "algorithm-prefixed content digest"
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "description": "RFC 3339. Metadata only: never inside a digested body"
+    },
+    "schemaId": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*\\.[a-z0-9-]+/[0-9]+$",
+      "description": "an artefact's own schema identifier, name/version. Not always `aaa.*`: a format of ours that describes someone else's document is named after theirs"
+    },
+    "componentName": {
+      "type": "string",
+      "minLength": 1,
+      "description": "the producer's name for a component. Yocto: the recipe name"
+    },
+    "purl": {
+      "type": "string",
+      "pattern": "^pkg:"
+    },
+    "cpe": {
+      "type": "string",
+      "pattern": "^cpe:2\\.3:"
+    },
+    "cveId": {
+      "type": "string",
+      "pattern": "^CVE-[0-9]{4}-[0-9]{4,}$"
+    },
+    "vexStatus": {
+      "enum": [
+        "not_affected",
+        "affected",
+        "fixed",
+        "under_investigation"
+      ]
+    },
+    "vexJustification": {
+      "enum": [
+        "component_not_present",
+        "vulnerable_code_not_present",
+        "vulnerable_code_not_in_execute_path",
+        "vulnerable_code_cannot_be_controlled_by_adversary",
+        "inline_mitigations_already_exist"
+      ],
+      "description": "the OpenVEX vocabulary, as an OpenVEX document spells it. Our overlay carries the policy's spelling instead and tools/aaa/overlay_vex.py translates; a term outside either list is refused rather than passed on"
+    },
+    "gitRevision": {
+      "type": "object",
+      "properties": {
+        "revision": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "describe": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "dirty": {
+          "type": "boolean"
+        },
+        "head_committed_at": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "resolved_from": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "revision",
+        "dirty"
+      ]
+    },
+    "artefactRecord": {
+      "type": "object",
+      "description": "one file the build produced, by digest",
+      "properties": {
+        "bytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "sha256": {
+          "$ref": "#/$defs/digest"
+        },
+        "travels": {
+          "type": "boolean",
+          "description": "true if the file is copied into the registry, false if only its digest and location are"
+        },
+        "location": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "bytes",
+        "sha256"
+      ]
+    },
+    "policyJustification": {
+      "enum": [
+        "componentNotPresent",
+        "vulnerableCodeNotPresent",
+        "vulnerableCodeNotInExecutePath",
+        "vulnerableCodeCannotBeControlledByAdversary",
+        "inlineMitigationsAlreadyExist"
+      ],
+      "description": "the same five, spelled as policy/evidence-requirements.yaml names them. Kept distinct from the OpenVEX spelling on purpose: the evidence a justification requires is keyed on this one"
+    }
+  }
+}

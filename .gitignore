@@ -1,0 +1,64 @@
+# Answers about one machine: where the build tree is, which image, where the
+# validator jar lives. `just init` writes it, .env.example documents it.
+.env
+
+# zsh writes .env.zwc beside .env the first time a shell sources it, and it holds the
+# same values in compiled form. It is derived, it is machine-specific, and it is a
+# credential in a file whose name does not say so.
+.env.zwc
+*.zwc
+
+# Not read by anything here - .env is where a credential goes - but ignored because
+# the name invites one, and a key in a tracked file is a key that has leaked.
+.secrets
+
+__pycache__/
+*.pyc
+.pytest_cache/
+snapshots/
+scenarios/build/
+
+# runs/ is scratch. A run is re-derivable from its registration and its frozen
+# manifest, and the parts a human reviews are force-added onto the assessment
+# branch by assess.yml - which is why the pull request carries the review surface
+# and not the whole run.
+runs/*
+!runs/README.md
+
+# registry/ is NOT ignored. It is the record downstream reads and the thing an
+# audit re-derives a verdict from, so it is tracked, diffable, and covered by the
+# registration digest. One build of core-image-full-cmdline is 71 MB on disk and
+# 11.8 MiB in git. If that becomes uncomfortable, the escape hatch is the
+# mechanism already used for the gigabyte SBOM - record by digest with a
+# retrieval pointer (tools/aaa/register.py --artefact-store) - rather than Git LFS,
+# which would trade the diff for the same saving.
+
+# Left from the Hugo era. The site generator is zensical now and writes site/,
+# which is ignored further down. These three entries stay so that a working tree
+# carried over from before that change does not stage its leftovers.
+docs/public/
+docs/resources/
+.hugo_build.lock
+
+# An editor's or a converter's leftovers. Listed rather than cleaned by hand because
+# `git add -A` staged 3,229 files once, including a 44 MB copy of a run, and the entries
+# that stop that are cheaper than noticing it in a diff.
+*~
+*.swp
+.DS_Store
+.idea/
+.vscode/
+
+log/
+.suikou/plans/
+.suikou/notes/
+.suikou/review/
+.suikou/review-site/
+
+# The tools and the tests run from here. `just init` or `python3 -m venv .venv`
+# creates it; requirements.txt pins what goes in. Derived, and 60 MB of it.
+.venv/
+
+# The built site. Two zensical builds write it (site/ for Japanese, site/en/ for
+# English) and CI publishes it from the workflow own build, never from a commit.
+site/

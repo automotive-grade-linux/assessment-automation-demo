@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="740" viewBox="0 0 1040 740" font-family="sans-serif">
+  <title>完全性ゲート / The completeness gate</title>
+  <desc>verify 方向の三条件と propose 方向の五条件。満たせない条件があれば under_investigation へ行き、not_affected にはならない。</desc>
+
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#555"/>
+    </marker>
+    <marker id="arrowRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#8a2b2b"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2d5f3e"/>
+    </marker>
+  </defs>
+
+  <rect width="1040" height="740" fill="#ffffff"/>
+
+  <text x="30" y="36" font-size="20" font-weight="bold" fill="#111">完全性ゲート / The completeness gate (tools/aaa/gate.py)</text>
+  <text x="30" y="58" font-size="12.5" fill="#444">一つの問いを二方向から訊く。「そのソース一覧は本当にコンパイル済みソースの一覧か」。</text>
+  <text x="30" y="76" font-size="12.5" fill="#444">One question, asked in two directions. Absence of evidence is not evidence of absence, and this module is what enforces it.</text>
+
+  <!-- ============ verify ============ -->
+  <rect x="30" y="96" width="470" height="288" rx="6" fill="#eaf1f8" stroke="#1f4e79" stroke-width="2"/>
+  <text x="265" y="120" font-size="14" font-weight="bold" text-anchor="middle">verify — upstream の not_affected を検証する</text>
+  <text x="265" y="138" font-size="11" text-anchor="middle" fill="#333">assessments.jsonl → verified.jsonl</text>
+  <text x="44" y="160" font-size="10.5" fill="#555">対象は status = Ignored、reason_class = not-applicable-config、</text>
+  <text x="44" y="174" font-size="10.5" fill="#555">derived_by = tool のみ。recipe に人間が書いた判定は not_applicable で通過する。</text>
+
+  <text x="44" y="200" font-size="12" font-weight="bold" fill="#1f4e79">三条件 / three conditions</text>
+  <g font-size="11.5" fill="#222">
+    <rect x="44" y="208" width="442" height="34" rx="3" fill="#ffffff" stroke="#9fb8d0"/>
+    <text x="54" y="223" font-weight="bold">1. gate.compiled_sources_enabled</text>
+    <text x="54" y="236" font-size="10.5" fill="#555">この component で有効だったか。記録が無いことは unknown ではなく fail。</text>
+
+    <rect x="44" y="248" width="442" height="34" rx="3" fill="#ffffff" stroke="#9fb8d0"/>
+    <text x="54" y="263" font-weight="bold">2. gate.index_sanity</text>
+    <text x="54" y="276" font-size="10.5" fill="#555">件数・最大深さ・コンパイル対象拡張子の比率。kernel は marker path で判定する。</text>
+
+    <rect x="44" y="288" width="442" height="34" rx="3" fill="#ffffff" stroke="#9fb8d0"/>
+    <text x="54" y="303" font-weight="bold">3. gate.affected_files_known</text>
+    <text x="54" y="316" font-size="10.5" fill="#555">unknown になりうる唯一の条件。upstream は持っていたはずだが、中身は検証できない。</text>
+  </g>
+  <text x="44" y="344" font-size="11" fill="#555">upstream の影響ファイル集合の存在は前提にする。判定に必要だったからである。</text>
+  <text x="44" y="360" font-size="10.5" fill="#555">Upstream's affected-file set is inferred, not demanded. What cannot be</text>
+  <text x="44" y="374" font-size="10.5" fill="#555">inferred is whether the source list it compared against was real.</text>
+
+  <!-- ============ propose ============ -->
+  <rect x="540" y="96" width="470" height="288" rx="6" fill="#eaf1f8" stroke="#1f4e79" stroke-width="2"/>
+  <text x="775" y="120" font-size="14" font-weight="bold" text-anchor="middle">propose — 自分たちで not_affected を作る</text>
+  <text x="775" y="138" font-size="11" text-anchor="middle" fill="#333">gated.jsonl ＋ affected-files.json ＋ evidence-bundle → proposed.jsonl</text>
+  <text x="554" y="160" font-size="11" fill="#555">対象は entry_state = residual、つまり誰も何も言っていない記録だけ。</text>
+  <text x="554" y="175" font-size="11" fill="#555">Only the residual set: nobody upstream made a statement about it.</text>
+
+  <text x="554" y="200" font-size="12" font-weight="bold" fill="#1f4e79">五条件 / five conditions</text>
+  <g font-size="11.5" fill="#222">
+    <rect x="554" y="208" width="442" height="18" rx="3" fill="#ffffff" stroke="#9fb8d0"/>
+    <text x="564" y="221">1. gate.compiled_sources_enabled</text>
+    <rect x="554" y="230" width="442" height="18" rx="3" fill="#ffffff" stroke="#9fb8d0"/>
+    <text x="564" y="243">2. gate.index_sanity</text>
+    <rect x="554" y="252" width="442" height="18" rx="3" fill="#ffffff" stroke="#9fb8d0"/>
+    <text x="564" y="265">3. gate.affected_files_known</text>
+
+    <rect x="554" y="274" width="442" height="34" rx="3" fill="#ffffff" stroke="#1f4e79" stroke-width="1.6"/>
+    <text x="564" y="289" font-weight="bold">4. gate.affected_files_exist_upstream</text>
+    <text x="564" y="302" font-size="10.5" fill="#555">tools.aaa.broker が evidence-bundle に問う。bundle が無ければ満たせない。</text>
+
+    <rect x="554" y="314" width="442" height="34" rx="3" fill="#ffffff" stroke="#1f4e79" stroke-width="1.6"/>
+    <text x="564" y="329" font-weight="bold">5. gate.no_affected_file_in_index</text>
+    <text x="564" y="342" font-size="10.5" fill="#555">影響ファイルがどれもコンパイル済み集合に現れない。</text>
+  </g>
+  <text x="554" y="368" font-size="11" fill="#8a2b2b">④が無いと、導出ミスで見つからないものを「無い」と読んでしまう。</text>
+
+  <!-- bundle question -->
+  <rect x="30" y="404" width="980" height="62" rx="6" fill="#f5f5f5" stroke="#666"/>
+  <text x="44" y="425" font-size="12.5" font-weight="bold">二つの問いは出所が違う。混同すると判定が反転する。</text>
+  <text x="44" y="443" font-size="11.5" fill="#222">evidence-bundle : そのパスは upstream アーカイブに存在するか   ／   compiled-index : そのパスは image にコンパイルされたか</text>
+  <text x="44" y="459" font-size="11.5" fill="#222">"Exists but was not compiled" is evidence. "Does not exist" means the derivation was wrong.</text>
+
+  <!-- outcomes -->
+  <g stroke="#555" fill="none" marker-end="url(#arrow)">
+    <path d="M 165 384 V 400"/><path d="M 265 384 V 400"/><path d="M 375 384 V 400"/>
+    <path d="M 675 384 V 400"/><path d="M 875 384 V 400"/>
+  </g>
+  <g stroke="#555" fill="none" marker-end="url(#arrow)">
+    <path d="M 165 466 V 494"/><path d="M 430 466 V 494"/><path d="M 700 466 V 494"/><path d="M 900 466 V 494"/>
+  </g>
+
+  <rect x="30" y="494" width="240" height="96" rx="5" fill="#e9f4ec" stroke="#2d5f3e" stroke-width="2"/>
+  <text x="150" y="514" font-size="12.5" font-weight="bold" text-anchor="middle">pass</text>
+  <text x="42" y="533" font-size="11" fill="#222">verify: upstream の判定を採用する。</text>
+  <text x="42" y="549" font-size="11" fill="#222">policy の抽出率で人間に回す。</text>
+  <text x="42" y="567" font-size="11" fill="#222">propose: 5/5 なら not_affected を</text>
+  <text x="42" y="582" font-size="11" fill="#222">justification 付きで提案する。</text>
+
+  <rect x="290" y="494" width="280" height="96" rx="5" fill="#fdf3e3" stroke="#7a4b00" stroke-dasharray="5 3"/>
+  <text x="430" y="514" font-size="12.5" font-weight="bold" text-anchor="middle">incomplete （verify のみ）</text>
+  <text x="302" y="533" font-size="11" fill="#222">unknown の条件が残っている。</text>
+  <text x="302" y="549" font-size="11" fill="#222">ステータスは動かさない。次の世代で</text>
+  <text x="302" y="565" font-size="11" fill="#222">影響ファイル集合が揃えば再評価される。</text>
+  <text x="302" y="582" font-size="10.5" fill="#555">Not a verdict; a request for a missing input.</text>
+
+  <rect x="590" y="494" width="200" height="96" rx="5" fill="#fbecec" stroke="#8a2b2b" stroke-width="2"/>
+  <text x="690" y="514" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#8a2b2b">fail</text>
+  <text x="602" y="533" font-size="11" fill="#222">条件が一つでも fail なら</text>
+  <text x="602" y="549" font-size="11" fill="#222">not_affected を拒否して</text>
+  <text x="602" y="565" font-size="11" font-weight="bold" fill="#8a2b2b">under_investigation にする。</text>
+  <text x="602" y="582" font-size="10.5" fill="#555">The refusal is the product.</text>
+
+  <rect x="810" y="494" width="200" height="96" rx="5" fill="#fbecec" stroke="#8a2b2b" stroke-width="2"/>
+  <text x="910" y="514" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#8a2b2b">affected</text>
+  <text x="822" y="533" font-size="11" fill="#222">影響ファイルが実際に</text>
+  <text x="822" y="549" font-size="11" fill="#222">コンパイル済みだった場合。</text>
+  <text x="822" y="565" font-size="11" fill="#555">Raising the stated risk needs</text>
+  <text x="822" y="580" font-size="11" fill="#555">no evidence and no approval.</text>
+
+  <!-- the invariant -->
+  <rect x="30" y="608" width="980" height="76" rx="6" fill="#fff8f8" stroke="#8a2b2b" stroke-width="2"/>
+  <text x="44" y="630" font-size="13" font-weight="bold" fill="#8a2b2b">満たせない条件が一つでもあれば、not_affected にはならない。</text>
+  <text x="44" y="650" font-size="12" fill="#222">A condition that cannot be established sends the record to under_investigation — or to affected, when an affected file</text>
+  <text x="44" y="666" font-size="12" fill="#222">turns out to have been compiled. There is no path from an unmet condition to not_affected.</text>
+  <text x="44" y="682" font-size="11" fill="#555">tools/aaa/overlay.py が書き込み時にもう一度落とす。justification、evidence 一式、人間の承認が揃わない statement は捨てられる。</text>
+
+  <text x="30" y="712" font-size="11" fill="#555">upstream はカーネルにだけこの検査をかけ、他は信頼している。だから libpam の平坦な九件の一覧が vulnerableCodeNotPresent を生んだ。</text>
+  <text x="30" y="728" font-size="11" fill="#555">Upstream sanity-checks the source list for the Linux kernel and accepts it unchecked everywhere else. That is why this module exists.</text>
+</svg>

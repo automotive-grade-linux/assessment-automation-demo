@@ -1,0 +1,53 @@
+{
+ "contents": [
+  "advisories.json",
+  "cves.txt",
+  "derivable.json",
+  "epss.csv",
+  "kev.json",
+  "scan.gen1.json",
+  "unpatched.json",
+  "verifiable.json",
+  "cve-records",
+  "patch-corpus"
+ ],
+ "derived_for_build": "a10555c9a3c6b520",
+ "digests": {
+  "advisories.json": "sha256:e4b5c5f4d28737aba69eefd3c32341e51537e27375788e1365849652b9a74e1e",
+  "cves.txt": "sha256:9dc7986858d94cd91e9806b1d0a3e405bd3cc77db9df042324cfde5c63195737",
+  "derivable.json": "sha256:da02b62fa3e84ce8d26b63e3dc85edfe982f9fcaebd12122e517514cd3b6eadd",
+  "epss.csv": "sha256:025f5734ce6f1e91dcce405716de77bf8c53a8f474bddf62e13e0bec25eb22cc",
+  "kev.json": "sha256:92368755147fb3d90be91ed41cee0f1ae15f26e3d9dd8b10d37b38b9ed38726d",
+  "scan.gen1.json": "sha256:f98ab13069b40ef6f91e7a6107e7e3817bd6d947c6b009670d89b1e7585b9fbe",
+  "unpatched.json": "sha256:e20ad058e8e2b2624ede88308a0708fe8738c1c82691ce4f43349b1fcc634967",
+  "verifiable.json": "sha256:5e8f0a1585efff3f75e18d0f96c80dde9201544ac9f4e8a808f040539e066d57"
+ },
+ "note": "Advisory data moves on its own clock. This snapshot is what one generation cited; re-fetching it later gives different numbers, which is the reason it exists.",
+ "queue": {
+  "cves": "20556",
+  "residual": "557"
+ },
+ "schema": "aaa.advisory-snapshot/1",
+ "snapshot": "2026-08-31",
+ "sources": {
+  "cvss": {
+   "covered": "18715 of 20556",
+   "from": "nvd-fkie at the revision the build resolved",
+   "guarantee": "covered_by_advisory_pin"
+  },
+  "epss": {
+   "date": "2026-08-31",
+   "guarantee": "dated_publication",
+   "header": "model_version:v2026.06.15,score_date:2026-08-31T12:00:22Z",
+   "rows": 366526,
+   "url": "https://epss.empiricalsecurity.com/epss_scores-2026-08-31.csv.gz"
+  },
+  "kev": {
+   "count": 1694,
+   "date_released": "2026-09-02T16:54:39.8321Z",
+   "guarantee": "mirrored_copy",
+   "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
+  }
+ },
+ "synthetic": false
+}

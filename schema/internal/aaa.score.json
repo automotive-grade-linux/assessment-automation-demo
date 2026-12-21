@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:assessment-automation:schema:aaa.score/1",
+  "title": "Two scores for one record, and the signals behind them",
+  "description": "Applicability says how well supported the claim about this build is; priority says how much a person should care and in what order. Severity signals appear only in the second, so exploitation likelihood cannot make evidence look sufficient. The vector is kept so that re-weighting after calibration does not mean re-running inference.\n\nInternal: our pipeline writes this for itself. It is not part of the bundle specification, and no consumer's decision rests on it.",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "aaa.score/1"
+    },
+    "applicability_score": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "priority_score": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "priority_incomplete": {
+      "type": "boolean",
+      "description": "a priority signal was unknown. Unknown is not zero, and a record with an unknown EPSS must not sort below a measured-harmless one"
+    },
+    "priority_unknown_signals": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "detail": {
+      "type": "object"
+    },
+    "vector": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "number"
+          },
+          "basis": {
+            "type": "string"
+          },
+          "group": {
+            "enum": [
+              "applicability",
+              "priority"
+            ]
+          }
+        },
+        "required": [
+          "value",
+          "basis",
+          "group"
+        ]
+      }
+    },
+    "weights_digest": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "calibration_state": {
+      "type": "string",
+      "description": "uncalibrated until a corpus of approved decisions exists. Stated in the output so a score is not read as a measurement"
+    }
+  },
+  "required": [
+    "schema",
+    "applicability_score",
+    "priority_score",
+    "priority_incomplete",
+    "vector"
+  ],
+  "additionalProperties": false
+}

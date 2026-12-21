@@ -1,0 +1,74 @@
+From 2a3dac874c8057c1f0186849bf1ede1ae7b6b756 Mon Sep 17 00:00:00 2001
+From: Daniel Kubec <kubec@openssl.foundation>
+Date: Thu, 23 Jul 2026 03:04:33 +0200
+Subject: [PATCH] Fix heap buffer overflow (8-byte OOB write) in AES-WRAP-PAD
+ unwrap
+
+On its integrity-failure paths that primitive writes and cleanses up to inlen
+bytes of the output buffer. Size the buffer for that worst case so a failed
+unwrap cannot write past the allocation.
+
+Fixes CVE-2026-63072
+
+Reviewed-by: Milan Broz <mbroz@openssl.org>
+Reviewed-by: Norbert Pocs <norbertp@openssl.org>
+Merge-date: Mon Aug 24 14:38:35 2026
+---
+ crypto/cms/cms_kari.c  | 9 ++++++++-
+ crypto/cms/cms_kemri.c | 9 ++++++++-
+ 2 files changed, 16 insertions(+), 2 deletions(-)
+
+diff --git a/crypto/cms/cms_kari.c b/crypto/cms/cms_kari.c
+index bae78b45da15b..c1ad315224d1b 100644
+--- a/crypto/cms/cms_kari.c
++++ b/crypto/cms/cms_kari.c
+@@ -212,6 +212,7 @@ static int cms_kek_cipher(unsigned char **pout, size_t *poutlen,
+     unsigned char *out = NULL;
+     size_t out_alloc_len = 0;
+     int outlen;
++    size_t outsize;
+ 
+     keklen = EVP_CIPHER_CTX_get_key_length(kari->ctx);
+     if (keklen > EVP_MAX_KEY_LENGTH || inlen > INT_MAX)
+@@ -225,7 +226,13 @@ static int cms_kek_cipher(unsigned char **pout, size_t *poutlen,
+     /* obtain output length of ciphered key */
+     if (!EVP_CipherUpdate(kari->ctx, NULL, &outlen, in, (int)inlen))
+         goto err;
+-    out = OPENSSL_malloc(outlen);
++    /*
++     * On its integrity-failure paths that primitive writes and cleanses up to
++     * inlen bytes of the output buffer. Size the buffer for that worst case so
++     * a failed unwrap cannot write past the allocation.
++     */
++    outsize = (size_t)outlen < inlen ? inlen : (size_t)outlen;
++    out = OPENSSL_malloc(outsize);
+     if (out == NULL)
+         goto err;
+     out_alloc_len = (size_t)outlen;
+diff --git a/crypto/cms/cms_kemri.c b/crypto/cms/cms_kemri.c
+index adfcde494d4d4..fc1ea7370fb1e 100644
+--- a/crypto/cms/cms_kemri.c
++++ b/crypto/cms/cms_kemri.c
+@@ -262,6 +262,7 @@ static int cms_kek_cipher(unsigned char **pout, size_t *poutlen,
+     unsigned char *out = NULL;
+     int outlen = 0;
+     int rv = 0;
++    size_t outsize;
+ 
+     if (keklen > sizeof(kek)) {
+         ERR_raise(ERR_LIB_CMS, CMS_R_INVALID_KEY_LENGTH);
+@@ -280,7 +281,13 @@ static int cms_kek_cipher(unsigned char **pout, size_t *poutlen,
+     /* obtain output length of ciphered key */
+     if (!EVP_CipherUpdate(kemri->ctx, NULL, &outlen, in, (int)inlen))
+         goto err;
+-    out = OPENSSL_malloc(outlen);
++    /*
++     * On its integrity-failure paths that primitive writes and cleanses up to
++     * inlen bytes of the output buffer. Size the buffer for that worst case so
++     * a failed unwrap cannot write past the allocation.
++     */
++    outsize = (size_t)outlen < inlen ? inlen : (size_t)outlen;
++    out = OPENSSL_malloc(outsize);
+     if (out == NULL)
+         goto err;
+     if (!EVP_CipherUpdate(kemri->ctx, out, &outlen, in, (int)inlen))

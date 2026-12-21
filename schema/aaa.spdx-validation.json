@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:assessment-automation:schema:aaa.spdx-validation/1",
+  "title": "An implementation's verdict on the reduced document",
+  "description": "Our own checks are our reading of the specification; this is an independent one. It runs before registration, so an invalid document cannot become a registered one, and a missing validator is a failure rather than a skip.",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "aaa.spdx-validation/1"
+    },
+    "valid": {
+      "type": "boolean"
+    },
+    "exit_status": {
+      "type": "integer"
+    },
+    "document": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string"
+        },
+        "bytes": {
+          "type": "integer"
+        },
+        "sha256": {
+          "$ref": "urn:assessment-automation:schema:aaa.common/1#/$defs/digest"
+        }
+      },
+      "required": [
+        "sha256"
+      ]
+    },
+    "validator": {
+      "type": "object",
+      "properties": {
+        "tool": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        },
+        "jar_sha256": {
+          "$ref": "urn:assessment-automation:schema:aaa.common/1#/$defs/digest"
+        },
+        "invocation": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "tool",
+        "version"
+      ]
+    },
+    "problems": {
+      "type": "array"
+    }
+  },
+  "required": [
+    "schema",
+    "valid",
+    "document",
+    "validator"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:assessment-automation:schema:aaa.patch-corpus/1",
+  "title": "The upstream fixes kept as evidence",
+  "description": "A patch is addressed by the digest of its contents, so the same fix fetched twice is one entry, and a rewritten upstream surfaces as a mismatch rather than as a quietly different answer.",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "aaa.patch-corpus/1"
+    },
+    "content_digest": {
+      "$ref": "urn:assessment-automation:schema:aaa.common/1#/$defs/digest"
+    },
+    "generated_at": {
+      "$ref": "urn:assessment-automation:schema:aaa.common/1#/$defs/timestamp"
+    },
+    "patches": {
+      "type": [
+        "object",
+        "array"
+      ]
+    },
+    "sources": {
+      "type": [
+        "object",
+        "array"
+      ]
+    },
+    "note": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema"
+  ],
+  "additionalProperties": true
+}

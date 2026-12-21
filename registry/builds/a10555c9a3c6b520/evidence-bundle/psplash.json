@@ -1,0 +1,57 @@
+{
+ "components": [
+  "psplash",
+  "psplash-default"
+ ],
+ "fetched_but_not_listable": [],
+ "git_sources": [
+  {
+   "bare": "git.yoctoproject.org.psplash",
+   "listed": true,
+   "name": null,
+   "path_count": 25,
+   "revision": "53ae74a36bf17675228552abb927d2f981940a6a",
+   "url": "git://git.yoctoproject.org/psplash"
+  }
+ ],
+ "inline_files": {},
+ "path_count": 25,
+ "paths": [
+  ".gitignore",
+  "AUTHORS",
+  "COPYING",
+  "ChangeLog",
+  "Makefile.am",
+  "NEWS",
+  "README",
+  "SECURITY.md",
+  "base-images/psplash-bar.png",
+  "base-images/psplash-hand.png",
+  "base-images/psplash-poky.png",
+  "configure.ac",
+  "make-image-header.sh",
+  "psplash-colors.h",
+  "psplash-config.h",
+  "psplash-console.c",
+  "psplash-console.h",
+  "psplash-fb.c",
+  "psplash-fb.h",
+  "psplash-systemd.c",
+  "psplash-write.c",
+  "psplash.c",
+  "psplash.doap",
+  "psplash.h",
+  "radeon-font.h"
+ ],
+ "paths_digest": "sha256:70a92749422aa8fe39182ab1dc47a6811569663fbed94fe597f24b0b0cc41d09",
+ "recipe": "psplash",
+ "recipe_vars": {
+  "HOMEPAGE": "http://git.yoctoproject.org/cgit/cgit.cgi/psplash",
+  "LICENSE": "GPL-2.0-or-later",
+  "PACKAGECONFIG": "systemd progress-bar fullscreen",
+  "S": "${WORKDIR}/sources/psplash-0.1+git",
+  "SRCREV": "53ae74a36bf17675228552abb927d2f981940a6a",
+  "SRC_URI": "git://git.yoctoproject.org/psplash;branch=master;protocol=https file://psplash-init file://psplash-start@.service file://psplash-systemd.service file://fb.rules file://psplash-poky-img.png;outsuffix=default"
+ },
+ "sources": []
+}

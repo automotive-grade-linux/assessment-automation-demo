@@ -1,0 +1,38 @@
+assessment-automation-demo
+Copyright 2026 Honda R&D Co., Ltd.
+
+This product includes software developed at Honda R&D Co., Ltd., licensed under
+the Apache License, Version 2.0 (see LICENSE).
+
+The documentation under docs/content/ and the diagrams under docs/static/ are
+licensed under the Creative Commons Attribution 4.0 International licence (see
+LICENSE-docs). Attribution for them is: "assessment-automation-demo, Copyright
+2026 Honda R&D Co., Ltd., CC BY 4.0".
+
+Third-party material redistributed here whose terms ask for attribution:
+
+  - CVE Records under registry/advisory/*/*/cve-records/ are published by the
+    CVE Program and copied unchanged, under the CVE Program Terms of Use. CVE is
+    a registered trademark of MITRE.
+
+  - CVSS base scores and vectors in registry/advisory/*/*/advisories.json are
+    extracted from the National Vulnerability Database. NVD data is a work of
+    the U.S. government; NIST asks for attribution and does not endorse any use
+    of the data.
+
+  - EPSS scores in registry/advisory/*/*/epss.csv are published by FIRST, which
+    asks that EPSS be cited when results are published.
+
+  - The Known Exploited Vulnerabilities catalogue in
+    registry/advisory/*/*/kev.json is published by CISA, which states no
+    copyright over it.
+
+Material under its own licence rather than this one keeps the notices it arrived
+with: the oe-core patches in build-config/patches/ (MIT), the upstream commits in
+registry/advisory/*/*/patch-corpus/ (each under its own project's licence), and
+the agent skills in .claude/skills/ (MIT). THIRD-PARTY.md lists all of it with
+its source and its terms.
+
+Yocto Project and OpenEmbedded are trademarks of the Linux Foundation. This
+repository is not affiliated with, endorsed by or sponsored by the holder of any
+trademark named in it.

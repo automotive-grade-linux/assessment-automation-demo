@@ -1,0 +1,120 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:assessment-automation:schema:openvex.check/1",
+  "title": "Whether our OpenVEX document conforms, ours and an implementation's answer",
+  "description": "Two verdicts side by side, because they answer different questions. `structural` is our reading of the specification, field by field. `reference` is what openvex/vexctl did with the document, and a parser accepting a document is not a validator passing it - so the invocation, the version and the binary's digest are recorded with the answer. Not named `aaa.*` because the format it describes is OpenVEX's rather than ours.",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "openvex.check/1"
+    },
+    "conformant": {
+      "type": "boolean",
+      "description": "our verdict, and only ours"
+    },
+    "document": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string"
+        },
+        "sha256": {
+          "$ref": "urn:assessment-automation:schema:aaa.common/1#/$defs/digest"
+        }
+      },
+      "required": [
+        "sha256"
+      ]
+    },
+    "structural": {
+      "type": "object",
+      "properties": {
+        "conformant": {
+          "type": "boolean"
+        },
+        "problems": {
+          "type": "array"
+        }
+      },
+      "required": [
+        "conformant"
+      ]
+    },
+    "reference": {
+      "type": "object",
+      "description": "an independent implementation. `requested` and `available` are separate: not asking and not having are different states, and silence must not read as a pass",
+      "properties": {
+        "requested": {
+          "type": "boolean"
+        },
+        "available": {
+          "type": "boolean"
+        },
+        "accepted": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "tool": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "version": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "binary_sha256": {
+          "anyOf": [
+            {
+              "$ref": "urn:assessment-automation:schema:aaa.common/1#/$defs/digest"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "invocation": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "exit_status": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "statements_read": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "detail": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "requested",
+        "available"
+      ]
+    }
+  },
+  "required": [
+    "schema",
+    "conformant",
+    "document",
+    "structural",
+    "reference"
+  ],
+  "additionalProperties": false
+}

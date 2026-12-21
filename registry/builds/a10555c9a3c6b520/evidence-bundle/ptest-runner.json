@@ -1,0 +1,58 @@
+{
+ "components": [
+  "ptest-runner"
+ ],
+ "fetched_but_not_listable": [],
+ "git_sources": [
+  {
+   "bare": "git.yoctoproject.org.ptest-runner2",
+   "listed": true,
+   "name": null,
+   "path_count": 27,
+   "revision": "afe64efbb3f028e898fa9a5efcdc3010ebdf283c",
+   "url": "git://git.yoctoproject.org/ptest-runner2"
+  }
+ ],
+ "inline_files": {},
+ "path_count": 27,
+ "paths": [
+  ".gitignore",
+  "LICENSE",
+  "Makefile",
+  "README.md",
+  "SECURITY.md",
+  "main.c",
+  "ptest-runner-collect-system-data",
+  "ptest_list.c",
+  "ptest_list.h",
+  "tests/data/bash/ptest/run-ptest",
+  "tests/data/busybox/ptest/dummy",
+  "tests/data/fail/ptest/run-ptest",
+  "tests/data/gcc/ptest/run-ptest",
+  "tests/data/glibc/ptest/run-ptest",
+  "tests/data/hang/ptest/run-ptest",
+  "tests/data/perl/ptest/dummy",
+  "tests/data/python/ptest/run-ptest",
+  "tests/data/python3",
+  "tests/data/reference.xml",
+  "tests/data/signal/ptest/run-ptest",
+  "tests/data2/go/ptest/run-ptest",
+  "tests/data2/lua/ptest/run-ptest",
+  "tests/main.c",
+  "tests/ptest_list.c",
+  "tests/utils.c",
+  "utils.c",
+  "utils.h"
+ ],
+ "paths_digest": "sha256:3d36429331e7e75cf84a499d5dc277d7db2e1afa491d40c3ddaca0faffbb2463",
+ "recipe": "ptest-runner",
+ "recipe_vars": {
+  "HOMEPAGE": "http://git.yoctoproject.org/cgit/cgit.cgi/ptest-runner2/about/",
+  "LICENSE": "GPL-2.0-or-later",
+  "PACKAGECONFIG": null,
+  "S": "${WORKDIR}/sources/ptest-runner-2.5.1",
+  "SRCREV": "afe64efbb3f028e898fa9a5efcdc3010ebdf283c",
+  "SRC_URI": "git://git.yoctoproject.org/ptest-runner2;branch=master;protocol=https;tag=v2.5.1"
+ },
+ "sources": []
+}

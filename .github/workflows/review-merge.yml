@@ -1,0 +1,154 @@
+name: review-merge
+
+# The two ways a review ends, and what each one means:
+#
+#   an ASSESSMENT pull request merged  -> the reviewer approved this
+#     generation's statements. Every statement that moved toward not_affected is
+#     recorded in the decision corpus with its evidence fingerprint, which is
+#     what future regression checks replay against. Approval is the merge; there
+#     is no separate approval step to forget.
+#
+#   an IMPROVEMENT pull request merged -> a named artefact changed and now has a
+#     new hash, so a new generation must run. This job dispatches it. Corrections
+#     are inputs, never edits: nothing here touches a verdict.
+
+on:
+  pull_request:
+    types: [closed]
+
+permissions:
+  contents: write
+  actions: write
+  # The approval record travels as a pull request now, so this job opens one.
+  pull-requests: write
+
+# `shell: bash` rather than the default, which is `bash -e {0}` and has no
+# pipefail: a failure on the left of a pipe is then reported as the success of
+# whatever was on the right. `shell: bash` is `bash --noprofile --norc -eo
+# pipefail {0}`.
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  record-approvals:
+    # Merged, and from a branch in this repository. A fork can open a pull request
+    # whose head branch is named `aaa/assess/...`, and on a public repository the
+    # event fires for it too; the token would be read-only, so the job would fail
+    # rather than record anything, and a failing job on every fork pull request is
+    # noise that hides a real one.
+    if: >
+      github.event.pull_request.merged == true &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      startsWith(github.event.pull_request.head.ref, 'aaa/assess/')
+    # The label a fresh repository has is not the label an organisation uses, and a
+    # job asking for a runner nobody provides queues for ever without an error, which
+    # on a first push looks like the push having done nothing. Set the repository
+    # variable AAA_RUNNER to use your own pool.
+    # The runner label comes from the repository variable CI_RUNNER
+    runs-on: ${{ vars.CI_RUNNER || 'ubuntu-latest' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+
+      - name: Record the merged generation's approvals
+        id: record
+        env:
+          HEAD_REF: ${{ github.event.pull_request.head.ref }}
+          REVIEWER: ${{ github.event.pull_request.merged_by.login }}
+        run: |
+          RUN="runs/${HEAD_REF#aaa/assess/}"
+          # One program, called from here and from the review application. It used to
+          # be inline, which made this workflow the only place the rule lived.
+          python3 -m tools.aaa.record_approval --run "$RUN" --approved-by "$REVIEWER"
+          echo "run=$RUN" >> "$GITHUB_OUTPUT"
+
+      - name: Append to the decision corpus, register the VEX, and open a pull request
+        # One commit, because approval is one act. The decision corpus records what
+        # a future regression check replays; the registry keeps the OpenVEX document
+        # the reviewer approved, which until now existed only under runs/ and so
+        # survived the review by nothing. Two commits would let one land without the
+        # other and leave the registry saying a generation was approved that the
+        # corpus has no decisions for, or the reverse.
+        #
+        # A pull request rather than a push to the default branch. This used to push,
+        # which works only where the default branch is unprotected, and a protected
+        # branch rejects it after the approval has already been recorded in the run,
+        # so the record would exist with nothing carrying it. Branch protection is the
+        # repository's own decision and not something a workflow may route around, so
+        # the record travels the way every other change here travels.
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REVIEWER: ${{ github.event.pull_request.merged_by.login }}
+          BASE: ${{ github.event.repository.default_branch }}
+          MERGED_PR: ${{ github.event.pull_request.number }}
+        run: |
+          RUN="${{ steps.record.outputs.run }}"
+          python3 -m tools.aaa.regress record \
+            --assessments "$RUN/approved.jsonl" \
+            --corpus corpus/decisions.jsonl
+          # The approver is the person who merged. Everything else the approval
+          # records is read out of the run and the registry; nothing is inferred.
+          ./scripts/register-vex.sh "$RUN" "$REVIEWER"
+          git config user.name "aaa-bot[bot]"
+          git config user.email "aaa-bot@users.noreply.github.com"
+          git add corpus/decisions.jsonl registry
+          if git diff --cached --quiet; then
+            echo "nothing new to record (no not_affected statement in the delta, and the generation was already registered)"
+            exit 0
+          fi
+          GEN="${RUN#runs/}"
+          BRANCH="aaa/approved/${GEN}"
+          git switch -c "$BRANCH"
+          git commit -m "record approvals: ${GEN} (merged by ${REVIEWER})"
+          git push -u origin "$BRANCH"
+          # The body says what was approved and that the diff is a record rather than a
+          # decision to make again. --fill would take the title from the commit and
+          # leave a reviewer to work the rest out from the diff.
+          cat > "$RUNNER_TEMP/approval-pr.md" <<EOF
+          ${REVIEWER} approved generation ${GEN} by merging #${MERGED_PR}.
+
+          This diff is the record of that approval, not a decision to make again:
+
+          - corpus/decisions.jsonl: one line per approved statement, carrying the
+            evidence fingerprint a later regression check replays.
+          - registry/builds/<id>/vex/gen<n>/: the OpenVEX document the reviewer
+            approved, with the approval and the digests it cites.
+
+          Nothing was rewritten in place. Merging records this on ${BASE}; a better
+          derivation arrives as the next generation.
+          EOF
+          gh pr create --base "$BASE" --head "$BRANCH" \
+            --title "Record approvals: ${GEN}" \
+            --body-file "$RUNNER_TEMP/approval-pr.md"
+          echo "approval recorded on $BRANCH; pull request opened against $BASE" >> "$GITHUB_STEP_SUMMARY"
+
+  next-generation:
+    if: >
+      github.event.pull_request.merged == true &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      startsWith(github.event.pull_request.head.ref, 'aaa/improve/')
+    # The label a fresh repository has is not the label an organisation uses, and a
+    # job asking for a runner nobody provides queues for ever without an error, which
+    # on a first push looks like the push having done nothing. Set the repository
+    # variable AAA_RUNNER to use your own pool.
+    # The runner label comes from the repository variable CI_RUNNER
+    runs-on: ${{ vars.CI_RUNNER || 'ubuntu-latest' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+
+      - name: Dispatch the next generation
+        # The improvement changed an input, so the loop runs again to show what the
+        # correction changed.
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh workflow run assess.yml -f trigger=skill_update
+          echo "improvement merged; next generation dispatched (trigger=skill_update)" >> "$GITHUB_STEP_SUMMARY"

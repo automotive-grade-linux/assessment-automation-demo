@@ -1,0 +1,112 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:assessment-automation:schema:aaa.extraction/1",
+  "title": "What only the build knows",
+  "description": "Written inside the build environment, once per build. Everything downstream reads this instead of a build directory, so a fact obtainable only here has to be captured here. build_id is a digest of the body alone; locations sit outside it.",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "aaa.extraction/1"
+    },
+    "build_id": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{16}$",
+      "description": "digest of the extraction body, truncated"
+    },
+    "content_digest": {
+      "$ref": "urn:assessment-automation:schema:aaa.common/1#/$defs/digest"
+    },
+    "extracted_at": {
+      "$ref": "urn:assessment-automation:schema:aaa.common/1#/$defs/timestamp"
+    },
+    "image": {
+      "type": "string",
+      "x-producer": "yocto",
+      "description": "the product built. Yocto: the image recipe",
+      "x-neutral-concept": "the product that was built. A producer with no image concept names its deliverable here, or leaves the field out"
+    },
+    "machine": {
+      "type": "string",
+      "x-producer": "yocto",
+      "x-neutral-concept": "the target the product was built for"
+    },
+    "config": {
+      "type": "object",
+      "x-producer": "yocto",
+      "description": "the settings that decide what the analysis can conclude. A variable nobody captured is null, never absent: the difference decides a verdict",
+      "additionalProperties": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "x-neutral-concept": "the settings that decide what the analysis can conclude. Yocto's are SPDX_* variables; another producer lists its own, and a setting nobody captured is null rather than absent"
+    },
+    "layers": {
+      "type": "array",
+      "x-producer": "yocto",
+      "items": {
+        "allOf": [
+          {
+            "$ref": "urn:assessment-automation:schema:aaa.common/1#/$defs/gitRevision"
+          }
+        ],
+        "type": "object",
+        "properties": {
+          "layer": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "layer"
+        ]
+      },
+      "x-neutral-concept": "the sources the build tree was assembled from, each with a revision and whether it was modified. Yocto calls them layers"
+    },
+    "vulnerability_databases": {
+      "type": "object",
+      "description": "which advisory data the primary assessment used. AUTOREV is intended; recording what it resolved to is the point",
+      "additionalProperties": {
+        "$ref": "urn:assessment-automation:schema:aaa.common/1#/$defs/gitRevision"
+      }
+    },
+    "autorev_recipes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "x-producer": "yocto",
+      "x-neutral-concept": "the components whose revision was resolved at build time rather than pinned"
+    },
+    "tooling": {
+      "type": "object",
+      "additionalProperties": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "x-producer": "yocto",
+      "x-neutral-concept": "the build tool and its version"
+    },
+    "artefacts": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "urn:assessment-automation:schema:aaa.common/1#/$defs/artefactRecord"
+      }
+    },
+    "locations": {
+      "type": "object",
+      "description": "outside content_digest on purpose: where things sat is not what was built. Paths are canonical, so two machines produce the same body"
+    }
+  },
+  "required": [
+    "schema",
+    "build_id",
+    "content_digest",
+    "extracted_at",
+    "artefacts",
+    "vulnerability_databases"
+  ],
+  "additionalProperties": false
+}

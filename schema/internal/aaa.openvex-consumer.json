@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:assessment-automation:schema:aaa.openvex-consumer/1",
+  "title": "Whether a consumer can act on the document, and on how much of it",
+  "description": "A document that validates is not a document that helps. This asks the question a recipient asks: run a scanner, apply our statements, and see how many findings actually change. The prediction is recorded before the answer, so a consumer's disagreement is visible rather than absorbed.",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "aaa.openvex-consumer/1"
+    },
+    "document": {
+      "type": "object"
+    },
+    "scan": {
+      "type": "object"
+    },
+    "predicted": {
+      "type": "object",
+      "description": "what we expect the consumer to do, written before the answer. Counts, breakdowns, and the sentence explaining a zero: a zero that nobody explained reads as a broken document"
+    },
+    "observed": {
+      "type": "object",
+      "description": "what the consumer did"
+    },
+    "prediction_holds": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "schema",
+    "document",
+    "predicted",
+    "observed"
+  ],
+  "additionalProperties": false
+}

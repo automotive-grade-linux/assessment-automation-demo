@@ -1,0 +1,91 @@
+schema: aaa.scoring/1
+
+# Two scores, never one. Severity signals appear only under priority: a low-EPSS
+# vulnerability that applies still needs a verdict, so letting exploitation
+# likelihood affect whether evidence is sufficient would lose findings by
+# importance rather than by evidence.
+#
+# Hard preconditions are not here. tools/aaa/gate.py holds them, as a short list of
+# booleans rather than a logic language, and no score can override it. These
+# weights decide routing among records that already passed the gate, and the
+# order of the human queue.
+calibration_state: uncalibrated
+
+# Every weight below is a starting position, not a finding. Nothing here has
+# been calibrated against approved decisions yet, because the corpus starts
+# empty and the first generation is what fills it. Saying so in the file is
+# cheaper than someone later mistaking these for measurements.
+weights:
+  applicability:
+    # Verified facts carry the most, in rough order of how hard they are to be
+    # wrong about.
+    reachability_evidence: 0.30
+    affected_files_strength: 0.25
+    upstream_verdict_strength: 0.20
+    identifier_strength: 0.15
+    crosscheck_agreement: 0.10
+
+    # Zero on purpose, and recorded anyway.
+    #
+    # The model's self-report is a signal like any other and can earn weight -
+    # but it has to earn it. Calibration measures whether it predicts the
+    # eventual human decision; if it does, this rises by policy change like any
+    # other threshold. Starting it above zero would assume the answer to the
+    # question the loop exists to settle.
+    #
+    # Recording it while weighting it zero costs nothing and produces a result
+    # either way: a self-report that turns out not to predict anything is worth
+    # reporting, and so is one that does.
+    llm_self_confidence: 0.00
+
+  priority:
+    epss: 0.40
+    cvss_base: 0.35
+    kev: 0.25
+
+# Ordinal strengths live in tools/aaa/score.py next to the code that reads them.
+# They are provenance judgements rather than tunable numbers: a path published
+# by the CNA as structured data and a path a model lifted out of prose are not
+# the same fact, and no amount of tuning makes them equivalent.
+
+# Freezing. EPSS moves daily and KEV changes without notice, so a priority score
+# is only reproducible if its snapshot is pinned per run. Without a snapshot the
+# score is null and the queue is ordered by evidence alone, which is a defensible
+# default rather than a degraded one.
+severity_snapshot:
+  required_for: priority_score
+  freeze: per_assessment_run
+  absent_behaviour: priority_score_is_null
+  # Guarantees differ per source, so the snapshot records them per source rather
+  # than implying one level for all three.
+  guarantees:
+    cvss: covered_by_advisory_pin   # already pinned via the CVE List revision
+    epss: dated_publication          # FIRST retains a dated file per day
+    kev: mirrored_copy               # CISA publishes only the current catalogue
+  # Absence means something different for each, and treating them alike is the
+  # easy mistake here.
+  absence_semantics:
+    epss: unknown          # not zero. New CVEs lag the model.
+    cvss_base: unknown
+    kev: "false"           # not listed genuinely means not known-exploited
+  # An unknown EPSS must not sort below a measured-harmless one, so records with
+  # incomplete priority signals are reviewed alongside the top band instead of
+  # falling to the bottom.
+  incomplete_priority:
+    flag: priority_incomplete
+    queue_placement: own_band_reviewed_with_top
+
+# What calibration will measure, once there is anything to measure against.
+calibration:
+  corpus: corpus/decisions.jsonl
+  per_signal:
+    - agreement between a high signal value and human approval
+    - agreement between a low signal value and human rejection
+  # Reported, never used as a gate. A signal that predicts well earns weight by
+  # policy change; it does not start deciding on its own.
+  outcome: proposed_weight_change
+  # The delta report has to separate these, or convergence stops being
+  # measurable: re-weighting moves scores without any evidence having changed.
+  distinguish:
+    - re_weighted
+    - re_decided

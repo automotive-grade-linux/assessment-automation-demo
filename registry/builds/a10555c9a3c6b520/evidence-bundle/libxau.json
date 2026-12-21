@@ -1,0 +1,83 @@
+{
+ "components": [
+  "libxau",
+  "libxau6"
+ ],
+ "fetched_but_not_listable": [],
+ "git_sources": [],
+ "inline_files": {
+  "COPYING": "Copyright 1988, 1993, 1994, 1998  The Open Group\n\nPermission to use, copy, modify, distribute, and sell this software and its\ndocumentation for any purpose is hereby granted without fee, provided that\nthe above copyright notice appear in all copies and that both that\ncopyright notice and this permission notice appear in supporting\ndocumentation.\n\nThe above copyright notice and this permission notice shall be included in\nall copies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.  IN NO EVENT SHALL THE\nOPEN GROUP BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN\nAN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN\nCONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.\n\nExcept as contained in this notice, the name of The Open Group shall not be\nused in advertising or otherwise to promote the sale, use or other dealings\nin this Software without prior written authorization from The Open Group.\n",
+  "configure.ac": "#\n#  Copyright © 2003 Keith Packard, Noah Levitt\n#\n#  Permission to use, copy, modify, distribute, and sell this software and its\n#  documentation for any purpose is hereby granted without fee, provided that\n#  the above copyright notice appear in all copies and that both that\n#  copyright notice and this permission notice appear in supporting\n#  documentation, and that the name of Keith Packard not be used in\n#  advertising or publicity pertaining to distribution of the software without\n#  specific, written prior permission.  Keith Packard makes no\n#  representations about the suitability of this software for any purpose.  It\n#  is provided \"as is\" without express or implied warranty.\n#\n#  KEITH PACKARD DISCLAIMS ALL WARRANTIES WITH REGARD TO THIS SOFTWARE,\n#  INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS, IN NO\n#  EVENT SHALL KEITH PACKARD BE LIABLE FOR ANY SPECIAL, INDIRECT OR\n#  CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE,\n#  DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER\n#  TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR\n#  PERFORMANCE OF THIS SOFTWARE.\n#\n\n# Initialize Autoconf\nAC_PREREQ([2.60])\nAC_INIT([libXau], [1.0.12],\n\t[https://gitlab.freedesktop.org/xorg/lib/libxau/-/issues], [libXau])\nAC_CONFIG_SRCDIR([Makefile.am])\nAC_CONFIG_HEADERS([config.h])\nAC_CONFIG_MACRO_DIRS([m4])\nAC_USE_SYSTEM_EXTENSIONS\n\n# Initialize Automake\nAM_INIT_AUTOMAKE([foreign dist-xz])\n\n# Initialize libtool\nLT_INIT([win32-dll])\n\n# Require X.Org macros 1.8 or later for MAN_SUBSTS set by XORG_MANPAGE_SECTIONS\nm4_ifndef([XORG_MACROS_VERSION],\n          [m4_fatal([must install xorg-macros 1.8 or later before running autoconf/autogen])])\nXORG_MACROS_VERSION(1.8)\nXORG_DEFAULT_OPTIONS\n\n# Checks for programs.\nAC_PROG_LN_S\n\n# Checks for library functions.\nAC_CHECK_FUNCS([explicit_bzero explicit_memset pathconf])\n\n# Obtain compiler/linker options for dependencies\nPKG_CHECK_MODULES(XAU, xproto)\n\n# Checks for typedefs, structures, and compiler characteristics.\nAC_SYS_LARGEFILE\n\nAC_ARG_ENABLE(xthreads,\n              AS_HELP_STRING([--disable-xthreads],\n                [Disable libXau support for Multithreading]),\n              [xthreads=$enableval],[xthreads=yes])\n\nif test \"x$xthreads\" = \"xyes\" ; then\n    AC_DEFINE(XTHREADS,1,[Whether libXau is compiled with thread support])\n    AC_CHECK_LIB(c, gethostbyname_r, [mtsafe=yes])\n    if test \"x$mtsafe\" = \"x\" ; then\n\tAC_CHECK_LIB(nsl, gethostbyname_r, [mtsafe=yes])\n    fi\n    if test \"x$mtsafe\" = \"xyes\" ; then\n\tAC_DEFINE(XUSE_MTSAFE_API, 1,\n\t\t  [Whether libXau needs to use MT safe API's])\n    fi\n\n# XXX incomplete, please fill this in\n    case $host_os in\n    solaris*)\n\tXTHREAD_CFLAGS=\"-D_REENTRANT -D_POSIX_PTHREAD_SEMANTICS\" ;;\n    esac\n    XAU_CFLAGS=\"$XAU_CFLAGS $XTHREAD_CFLAGS\"\nfi\n\n# Allow checking code with lint, sparse, etc.\nXORG_WITH_LINT\nXORG_LINT_LIBRARY([Xau])\nLINT_FLAGS=\"${LINT_FLAGS} ${XAU_CFLAGS}\"\n\nAC_CONFIG_FILES([Makefile\n\t\tman/Makefile\n\t\txau.pc])\nAC_OUTPUT\n",
+  "meson_options.txt": "# SPDX-License-Identifier: MIT\n# Copyright © 2023 Intel Corporation\n\noption(\n  'xthreads',\n  type : 'boolean',\n  value : true,\n  description : 'Whether libXau should be compiled with thread support.'\n)"
+ },
+ "path_count": 49,
+ "paths": [
+  "AUTHORS",
+  "AuDispose.c",
+  "AuFileName.c",
+  "AuGetAddr.c",
+  "AuGetBest.c",
+  "AuLock.c",
+  "AuRead.c",
+  "AuUnlock.c",
+  "AuWrite.c",
+  "Autest.c",
+  "COPYING",
+  "ChangeLog",
+  "INSTALL",
+  "Makefile.am",
+  "Makefile.in",
+  "README",
+  "aclocal.m4",
+  "compile",
+  "config.guess",
+  "config.h.in",
+  "config.sub",
+  "configure",
+  "configure.ac",
+  "depcomp",
+  "include/X11/Xauth.h",
+  "install-sh",
+  "ltmain.sh",
+  "m4/libtool.m4",
+  "m4/ltoptions.m4",
+  "m4/ltsugar.m4",
+  "m4/ltversion.m4",
+  "m4/lt~obsolete.m4",
+  "man/Makefile.am",
+  "man/Makefile.in",
+  "man/Xau.man",
+  "man/XauDisposeAuth.man",
+  "man/XauFileName.man",
+  "man/XauGetAuthByAddr.man",
+  "man/XauGetBestAuthByAddr.man",
+  "man/XauLockAuth.man",
+  "man/XauReadAuth.man",
+  "man/XauUnlockAuth.man",
+  "man/XauWriteAuth.man",
+  "man/meson.build",
+  "meson.build",
+  "meson_options.txt",
+  "missing",
+  "test-driver",
+  "xau.pc.in"
+ ],
+ "paths_digest": "sha256:2a12b362c6316bc46ae1f5535874c63ba939ed1c6dd1a3d286cda818cf39d577",
+ "recipe": "libxau",
+ "recipe_vars": {
+  "HOMEPAGE": "http://www.x.org",
+  "LICENSE": "MIT",
+  "PACKAGECONFIG": "",
+  "S": "${WORKDIR}/sources/libXau-1.0.12",
+  "SRCREV": "INVALID",
+  "SRC_URI": "https://www.x.org/releases//individual/lib/libXau-1.0.12.tar.xz"
+ },
+ "sources": [
+  {
+   "artefact": "libXau-1.0.12.tar.xz",
+   "bytes": 282624,
+   "kind": "archive",
+   "sha256": "sha256:74d0e4dfa3d39ad8939e99bda37f5967aba528211076828464d2777d477fc0fb"
+  }
+ ]
+}

@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:assessment-automation:schema:aaa.integrated-assessment-check/1",
+  "title": "An integrated assessment, checked for being a proposal",
+  "description": "Every entry requires a human. This checks that a proposal is shaped like one and never turns one into a status: a field that reads as a decision is named and refused.\n\nInternal: our pipeline writes this for itself. It is not part of the bundle specification, and no consumer's decision rests on it.",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "aaa.integrated-assessment-check/1"
+    },
+    "model": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "accepted": {
+      "type": "array"
+    },
+    "dropped": {
+      "type": "array"
+    },
+    "with_package_level_action": {
+      "type": "array"
+    },
+    "with_incoherence": {
+      "type": "array"
+    },
+    "fields_that_read_as_a_decision": {
+      "type": "array"
+    },
+    "note": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema",
+    "accepted",
+    "dropped"
+  ],
+  "additionalProperties": false
+}

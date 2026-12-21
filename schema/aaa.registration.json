@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:assessment-automation:schema:aaa.registration/1",
+  "title": "The freeze, and the trigger",
+  "description": "Registration is both: a registered build has everything an assessment needs, and an unregistered one cannot be assessed reproducibly. registration_digest covers every artefact named here, because copying a file into the registry does not attest it.",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "aaa.registration/1"
+    },
+    "build_id": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{16}$"
+    },
+    "registration_digest": {
+      "$ref": "urn:assessment-automation:schema:aaa.common/1#/$defs/digest"
+    },
+    "registered_at": {
+      "$ref": "urn:assessment-automation:schema:aaa.common/1#/$defs/timestamp"
+    },
+    "artefacts": {
+      "type": "object",
+      "description": "role -> path inside the entry. The role is the contract; the file name is not",
+      "additionalProperties": {
+        "type": "string"
+      },
+      "required": [
+        "extraction",
+        "normalized_index"
+      ]
+    },
+    "triggers": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "what this registration is allowed to start"
+    },
+    "note": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema",
+    "build_id",
+    "registration_digest",
+    "registered_at",
+    "artefacts"
+  ],
+  "additionalProperties": false
+}

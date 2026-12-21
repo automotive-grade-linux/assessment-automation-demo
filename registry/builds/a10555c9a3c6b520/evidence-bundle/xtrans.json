@@ -1,0 +1,60 @@
+{
+ "components": [
+  "xtrans"
+ ],
+ "fetched_but_not_listable": [],
+ "git_sources": [],
+ "inline_files": {
+  "COPYING": "Copyright 1993, 1994, 1998, 2002  The Open Group\n\nPermission to use, copy, modify, distribute, and sell this software and its\ndocumentation for any purpose is hereby granted without fee, provided that\nthe above copyright notice appear in all copies and that both that\ncopyright notice and this permission notice appear in supporting\ndocumentation.\n\nThe above copyright notice and this permission notice shall be included\nin all copies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS\nOR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF\nMERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.\nIN NO EVENT SHALL THE OPEN GROUP BE LIABLE FOR ANY CLAIM, DAMAGES OR\nOTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,\nARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR\nOTHER DEALINGS IN THE SOFTWARE.\n\nExcept as contained in this notice, the name of The Open Group shall\nnot be used in advertising or otherwise to promote the sale, use or\nother dealings in this Software without prior written authorization\nfrom The Open Group.\n\n______________________________________________________________________________\n\nCopyright 1993, 1994 NCR Corporation - Dayton, Ohio, USA\n\nAll Rights Reserved\n\nPermission to use, copy, modify, and distribute this software and its\ndocumentation for any purpose and without fee is hereby granted, provided\nthat the above copyright notice appear in all copies and that both that\ncopyright notice and this permission notice appear in supporting\ndocumentation, and that the name NCR not be used in advertising\nor publicity pertaining to distribution of the software without specific,\nwritten prior permission.  NCR makes no representations about the\nsuitability of this software for any purpose.  It is provided \"as is\"\nwithout express or implied warranty.\n\nNCR DISCLAIMS ALL WARRANTIES WITH REGARD TO THIS SOFTWARE,\nINCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS, IN\nNO EVENT SHALL NCR BE LIABLE FOR ANY SPECIAL, INDIRECT OR\nCONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS\nOF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT,\nNEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR IN\nCONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.\n\n______________________________________________________________________________\n\nCopyright (c) 2002, 2025, Oracle and/or its affiliates.\n\nPermission is hereby granted, free of charge, to any person obtaining a\ncopy of this software and associated documentation files (the \"Software\"),\nto deal in the Software without restriction, including without limitation\nthe rights to use, copy, modify, merge, publish, distribute, sublicense,\nand/or sell copies of the Software, and to permit persons to whom the\nSoftware is furnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice (including the next\nparagraph) shall be included in all copies or substantial portions of the\nSoftware.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.  IN NO EVENT SHALL\nTHE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING\nFROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER\nDEALINGS IN THE SOFTWARE.\n\n______________________________________________________________________________\n\n(c) Copyright 1996 by Sebastien Marineau and Holger Veit\n                     <marineau@genie.uottawa.ca>\n                     <Holger.Veit@gmd.de>\n\nPermission is hereby granted, free of charge, to any person obtaining a\ncopy of this software and associated documentation files (the \"Software\"),\nto deal in the Software without restriction, including without limitation\nthe rights to use, copy, modify, merge, publish, distribute, sublicense,\nand/or sell copies of the Software, and to permit persons to whom the\nSoftware is furnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in\nall copies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.  IN NO EVENT SHALL\nHOLGER VEIT  BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,\nWHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF\nOR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n\nExcept as contained in this notice, the name of Sebastien Marineau or\nHolger Veit shall not be used in advertising or otherwise to promote\nthe sale, use or other dealings in this Software without prior written\nauthorization from Holger Veit or Sebastien Marineau.\n\n______________________________________________________________________________\n\nCopyright © 2003 Keith Packard, Noah Levitt\n\nPermission to use, copy, modify, distribute, and sell this software and its\ndocumentation for any purpose is hereby granted without fee, provided that\nthe above copyright notice appear in all copies and that both that\ncopyright notice and this permission notice appear in supporting\ndocumentation, and that the name of Keith Packard not be used in\nadvertising or publicity pertaining to distribution of the software without\nspecific, written prior permission.  Keith Packard makes no\nrepresentations about the suitability of this software for any purpose.  It\nis provided \"as is\" without express or implied warranty.\n\nKEITH PACKARD DISCLAIMS ALL WARRANTIES WITH REGARD TO THIS SOFTWARE,\nINCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS, IN NO\nEVENT SHALL KEITH PACKARD BE LIABLE FOR ANY SPECIAL, INDIRECT OR\nCONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE,\nDATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER\nTORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR\nPERFORMANCE OF THIS SOFTWARE.\n",
+  "configure.ac": "#  Copyright © 2003 Keith Packard, Noah Levitt\n#\n#  Permission to use, copy, modify, distribute, and sell this software and its\n#  documentation for any purpose is hereby granted without fee, provided that\n#  the above copyright notice appear in all copies and that both that\n#  copyright notice and this permission notice appear in supporting\n#  documentation, and that the name of Keith Packard not be used in\n#  advertising or publicity pertaining to distribution of the software without\n#  specific, written prior permission.  Keith Packard makes no\n#  representations about the suitability of this software for any purpose.  It\n#  is provided \"as is\" without express or implied warranty.\n#\n#  KEITH PACKARD DISCLAIMS ALL WARRANTIES WITH REGARD TO THIS SOFTWARE,\n#  INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS, IN NO\n#  EVENT SHALL KEITH PACKARD BE LIABLE FOR ANY SPECIAL, INDIRECT OR\n#  CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE,\n#  DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER\n#  TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR\n#  PERFORMANCE OF THIS SOFTWARE.\n#\n\n# Initialize Autoconf\nAC_PREREQ([2.60])\nAC_INIT([xtrans], [1.6.0],\n        [https://gitlab.freedesktop.org/xorg/lib/libxtrans/-/issues], [xtrans])\nAC_CONFIG_SRCDIR([Makefile.am])\n\n# Initialize Automake\nAM_INIT_AUTOMAKE([foreign dist-xz])\n\n# Require xorg-macros minimum of 1.12 for DocBook external references\nm4_ifndef([XORG_MACROS_VERSION],\n          [m4_fatal([must install xorg-macros 1.12 or later before running autoconf/autogen])])\nXORG_MACROS_VERSION(1.12)\nXORG_DEFAULT_OPTIONS\nXORG_ENABLE_DOCS\nXORG_WITH_XMLTO(0.0.22)\nXORG_WITH_FOP\nXORG_WITH_XSLTPROC\nXORG_CHECK_SGML_DOCTOOLS(1.8)\n\n# Because xtrans is included into other modules rather than being linked\n# with, these defines have to be added to the cflags line\n\n# fchown()\n\nAC_CHECK_FUNC(fchown, [fchown_define=\"-DHAS_FCHOWN\"], [fchown_define=\"\"])\n\nAC_SUBST(fchown_define)\n\n# sticky bit\n#\n# if any system exists without sticky dir bits this\n# needs to be redone with a real autoconf test\n\nsticky_bit_define=\"-DHAS_STICKY_DIR_BIT\"\n\nAC_SUBST(sticky_bit_define)\n\nAC_CONFIG_FILES([Makefile\n\t\tdoc/Makefile\n\t\txtrans.pc])\nAC_OUTPUT\n"
+ },
+ "path_count": 28,
+ "paths": [
+  "AUTHORS",
+  "COPYING",
+  "ChangeLog",
+  "INSTALL",
+  "Makefile.am",
+  "Makefile.in",
+  "README.md",
+  "Xtrans.c",
+  "Xtrans.h",
+  "Xtransint.h",
+  "Xtranslcl.c",
+  "Xtranssock.c",
+  "Xtransutil.c",
+  "aclocal.m4",
+  "compile",
+  "config.guess",
+  "config.sub",
+  "configure",
+  "configure.ac",
+  "doc/Makefile.am",
+  "doc/Makefile.in",
+  "doc/xtrans.xml",
+  "docbook.am",
+  "install-sh",
+  "missing",
+  "transport.c",
+  "xtrans.m4",
+  "xtrans.pc.in"
+ ],
+ "paths_digest": "sha256:bd2209c9064c5f0f126aa82aaefb47e31cad2ea164f961de097f24c831401de4",
+ "recipe": "xtrans",
+ "recipe_vars": {
+  "HOMEPAGE": "http://www.x.org",
+  "LICENSE": "MIT",
+  "PACKAGECONFIG": "",
+  "S": "${WORKDIR}/sources/xtrans-1.6.0",
+  "SRCREV": "INVALID",
+  "SRC_URI": "https://www.x.org/releases//individual/lib/xtrans-1.6.0.tar.xz file://multilibfix.patch"
+ },
+ "sources": [
+  {
+   "artefact": "xtrans-1.6.0.tar.xz",
+   "bytes": 177156,
+   "kind": "archive",
+   "sha256": "sha256:faafea166bf2451a173d9d593352940ec6404145c5d1da5c213423ce4d359e92"
+  }
+ ]
+}

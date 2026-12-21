@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:assessment-automation:schema:aaa.affected-files/1",
+  "title": "Which files a CVE affects, and how that was learned",
+  "description": "The set a completeness gate compares a component's compiled sources against. Provenance travels with every entry because a path published by the CNA as structured data and one a model lifted out of prose are not the same fact, and no amount of tuning makes them equal.",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "aaa.affected-files/1"
+    },
+    "affected_files": {
+      "type": "object",
+      "propertyNames": {
+        "$ref": "urn:assessment-automation:schema:aaa.common/1#/$defs/cveId"
+      },
+      "additionalProperties": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      },
+      "description": "per CVE: which source the paths came from"
+    },
+    "strength": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      },
+      "description": "how strongly that source supports the paths"
+    },
+    "notes": {
+      "type": "object",
+      "additionalProperties": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "description": "why a CVE has the paths it has, or why it has none. A string where a tool wrote it, a list of quoted sentences where a Skill did: a reviewer judges the reading, so the quote travels with the conclusion"
+    },
+    "summary": {
+      "type": "object"
+    },
+    "unresolved": {
+      "type": [
+        "array",
+        "object",
+        "integer"
+      ],
+      "description": "the CVEs no source could answer. Counted, so an empty affected-file set is not readable as 'nothing is affected'"
+    },
+    "unresolved_needs": {
+      "type": [
+        "array",
+        "object",
+        "string"
+      ],
+      "description": "what would be needed to resolve the rest, named rather than counted: 'more work' is not an input anyone can supply"
+    },
+    "prospect_note": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema",
+    "affected_files",
+    "provenance"
+  ],
+  "additionalProperties": false
+}
